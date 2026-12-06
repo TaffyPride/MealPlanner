@@ -1,870 +1,888 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#1a252f">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Meal Planner">
-    <title>Meal Planner</title>
-
-    <link rel="manifest" href="manifest.json">
-
-    <style>
-        :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #0f172a;
-            --accent-color: #e67e22;
-            --accent-active: #d35400;
-            --border-color: #e2e8f0;
-            --muted-color: #64748b;
-            --nav-bg: #1a252f;
-            --subcard-bg: #f8fafc;
-            --box-bg: #f1f5f9;
-            --box-text: #334155;
-            
-            --sat: env(safe-area-inset-top, 0px);
-            --sab: env(safe-area-inset-bottom, 0px);
-        }
-
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f1f5f9;
-            --accent-color: #f39c12;
-            --accent-active: #e67e22;
-            --border-color: #334155;
-            --muted-color: #94a3b8;
-            --nav-bg: #0b131b;
-            --subcard-bg: #0f172a;
-            --box-bg: #334155;
-            --box-text: #f8fafc;
-        }
-
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        button, input, select, label, textarea {
-            touch-action: manipulation;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-            padding-top: var(--sat);
-            padding-bottom: calc(75px + var(--sab));
-            line-height: 1.5;
-            -webkit-user-select: none;
-            user-select: none;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-
-        header {
-            background-color: var(--nav-bg);
-            color: #ffffff;
-            padding: 0.5rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-
-        .header-actions {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 0.25rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .header-btn {
-            background-color: rgba(255, 255, 255, 0.15);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 0.45rem 0.1rem;
-            border-radius: 8px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.15rem;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-            width: 100%;
-        }
-
-        .header-btn:active {
-            background-color: rgba(255, 255, 255, 0.3);
-            transform: scale(0.96);
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 1rem;
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background-color: var(--nav-bg);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 0.25rem var(--sab) 0.25rem;
-            height: calc(65px + var(--sab));
-            z-index: 1000;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-            overflow-x: auto;
-            gap: 0.15rem;
-        }
-
-        .bottom-nav::-webkit-scrollbar {
-            display: none;
-        }
-
-        .tab-btn {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 0.35rem 0.45rem;
-            border-radius: 10px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            flex: 1 0 auto;
-            min-width: 56px;
-            height: 48px;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .tab-btn.active {
-            color: #ffffff;
-            background-color: var(--accent-color);
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-            animation: fadeIn 0.25s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .tab-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 0.5rem 0 1rem 0;
-            gap: 0.5rem;
-        }
-
-        .section-title {
-            font-size: 1.2rem;
-            font-weight: 800;
-            margin: 0;
-            color: var(--text-color);
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-        }
-
-        .meta-pill {
-            display: inline-block;
-            background-color: var(--box-bg);
-            color: var(--accent-color);
-            border: 1px solid var(--border-color);
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.2rem 0.55rem;
-            border-radius: 999px;
-            margin-right: 0.3rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .reset-top-btn {
-            background-color: #ef4444;
-            color: white;
-            border: none;
-            padding: 0.45rem 0.85rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 600;
-            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
-            transition: background-color 0.15s ease;
-            flex-shrink: 0;
-        }
-
-        .reset-top-btn:active {
-            background-color: #dc2626;
-            transform: scale(0.96);
-        }
-
-        .week-actions-bar {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 0.75rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .add-extra-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 0.85rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-        }
-
-        .add-extra-form {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .add-extra-row {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .add-extra-input {
-            flex-grow: 1;
-            padding: 0.6rem 0.75rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            outline: none;
-            background-color: var(--subcard-bg);
-            color: var(--text-color);
-        }
-
-        .add-extra-input:focus {
-            border-color: var(--accent-color);
-            background-color: var(--card-bg);
-        }
-
-        .add-extra-select {
-            padding: 0.6rem 0.5rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 0.85rem;
-            outline: none;
-            background-color: var(--subcard-bg);
-            color: var(--text-color);
-        }
-
-        .add-extra-btn {
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 0.6rem 1rem;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: background 0.15s ease;
-        }
-
-        .add-extra-btn:active {
-            background-color: var(--accent-active);
-        }
-
-        .share-btn {
-            background-color: #0284c7;
-            color: white;
-            border: none;
-            padding: 0.5rem 0.85rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .share-btn:active {
-            background-color: #0369a1;
-        }
-
-        .select-all-btn {
-            background-color: var(--box-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
-            padding: 0.4rem 0.75rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            flex-grow: 1;
-        }
-
-        .reset-week-btn {
-            background-color: #fEE2E2;
-            color: #991B1B;
-            border: 1px solid #FCA5A5;
-            padding: 0.4rem 0.75rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        body.dark-mode .reset-week-btn {
-            background-color: #7F1D1D;
-            color: #FEE2E2;
-            border-color: #991B1B;
-        }
-
-        .delete-item-btn {
-            background: none;
-            border: none;
-            color: #ef4444;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            padding: 0 0.4rem;
-            margin-left: auto;
-            line-height: 1;
-        }
-
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: rgba(0, 0, 0, 0.65);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            backdrop-filter: blur(2px);
-        }
-
-        .modal-overlay.active {
-            display: flex;
-            animation: fadeIn 0.2s ease-out;
-        }
-
-        .modal-card {
-            background-color: var(--card-bg);
-            color: var(--text-color);
-            border-radius: 16px;
-            width: 100%;
-            max-width: 500px;
-            max-height: 80vh;
-            margin: auto;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-
-        .modal-header {
-            padding: 1rem 1.25rem;
-            background-color: var(--subcard-bg);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .modal-header h2 {
-            margin: 0;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--accent-color);
-        }
-
-        .modal-close {
-            background: none;
-            border: none;
-            color: var(--muted-color);
-            font-size: 1.5rem;
-            cursor: pointer;
-            line-height: 1;
-            padding: 0;
-        }
-
-        .modal-body {
-            padding: 1rem;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .cheat-item {
-            background-color: var(--subcard-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 0.75rem;
-        }
-
-        .cheat-item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.25rem;
-            gap: 0.5rem;
-        }
-
-        .cheat-title {
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
-
-        .cheat-badge {
-            background-color: var(--accent-color);
-            color: white;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.15rem 0.5rem;
-            border-radius: 12px;
-            white-space: nowrap;
-        }
-
-        .cheat-desc {
-            font-size: 0.85rem;
-            color: var(--muted-color);
-            margin: 0;
-        }
-
-        .calc-box {
-            background-color: var(--card-bg);
-            border: 2px solid var(--accent-color);
-            border-radius: 12px;
-            padding: 0.85rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
-
-        .calc-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.5rem;
-        }
-
-        .calc-field {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-
-        .calc-field label {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--muted-color);
-            text-transform: uppercase;
-        }
-
-        .calc-input, .calc-select {
-            padding: 0.5rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            background-color: var(--subcard-bg);
-            color: var(--text-color);
-            outline: none;
-            width: 100%;
-        }
-
-        .calc-input:focus, .calc-select:focus {
-            border-color: var(--accent-color);
-        }
-
-        .calc-result-box {
-            background-color: var(--box-bg);
-            border-radius: 8px;
-            padding: 0.65rem;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            text-align: center;
-            margin-top: 0.25rem;
-        }
-
-        .calc-res-item {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .calc-res-label {
-            font-size: 0.7rem;
-            color: var(--muted-color);
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-
-        .calc-res-value {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--accent-color);
-        }
-
-        .staples-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        .staples-grid li {
-            padding: 0.2rem 0;
-        }
-
-        .shopping-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            margin-top: 0.75rem;
-        }
-
-        .category-card {
-            background-color: var(--subcard-bg);
-            border-radius: 12px;
-            padding: 0.85rem;
-            border: 1px solid var(--border-color);
-        }
-
-        .category-card h3 {
-            margin: 0 0 0.5rem 0;
-            font-size: 0.95rem;
-            color: var(--accent-color);
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        li {
-            padding: 0.35rem 0;
-            display: flex;
-            align-items: center;
-        }
-
-        label {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            width: 100%;
-            cursor: pointer;
-            font-size: 0.95rem;
-            -webkit-user-select: none;
-            user-select: none;
-        }
-
-        input[type="checkbox"] {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 24px;
-            height: 24px;
-            border: 2px solid var(--border-color);
-            border-radius: 6px;
-            outline: none;
-            background-color: var(--card-bg);
-            cursor: pointer;
-            flex-shrink: 0;
-            position: relative;
-            transition: all 0.15s ease;
-        }
-
-        input[type="checkbox"]:checked {
-            background-color: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-
-        input[type="checkbox"]:checked::after {
-            content: '';
-            position: absolute;
-            left: 7px;
-            top: 2px;
-            width: 6px;
-            height: 12px;
-            border: solid white;
-            border-width: 0 2.5px 2.5px 0;
-            transform: rotate(45deg);
-        }
-
-        input[type="checkbox"]:checked + span {
-            text-decoration: line-through;
-            color: var(--muted-color);
-        }
-
-        .empty-state {
-            text-align: center;
-            color: var(--muted-color);
-            padding: 2rem 1rem;
-            font-style: italic;
-        }
-
-        .shopping-card {
-            background-color: var(--card-bg);
-            border-radius: 16px;
-            margin-bottom: 1rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-        }
-
-        .shopping-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1rem 1.25rem;
-            cursor: pointer;
-            background-color: var(--card-bg);
-        }
-
-        .shopping-header .section-title {
-            margin: 0;
-            font-size: 1.05rem;
-        }
-
-        .shopping-body {
-            display: none;
-            padding: 0 1rem 1rem 1rem;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .shopping-card.open .shopping-body {
-            display: block;
-            animation: fadeIn 0.2s ease-in-out;
-        }
-
-        .shopping-card.open .chevron {
-            transform: rotate(-135deg);
-        }
-
-        .meal-card {
-            background-color: var(--card-bg);
-            border-radius: 16px;
-            margin-bottom: 0.85rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-        }
-
-        .meal-header {
-            display: flex;
-            align-items: center;
-            padding: 1rem;
-            cursor: pointer;
-            background-color: var(--card-bg);
-            gap: 0.75rem;
-        }
-
-        .meal-header-clickable {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-grow: 1;
-            gap: 0.5rem;
-        }
-
-        .meal-title {
-            font-size: 1.02rem;
-            font-weight: 700;
-            margin: 0;
-            line-height: 1.35;
-            color: var(--text-color);
-        }
-
-        .chevron {
-            width: 12px;
-            height: 12px;
-            border-right: 2px solid var(--muted-color);
-            border-bottom: 2px solid var(--muted-color);
-            transform: rotate(45deg);
-            transition: transform 0.25s ease;
-            flex-shrink: 0;
-            margin-left: 0.5rem;
-        }
-
-        .meal-card.open .chevron {
-            transform: rotate(-135deg);
-        }
-
-        .meal-body {
-            display: none;
-            padding: 0 1rem 1rem 1rem;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .meal-card.open .meal-body {
-            display: block;
-            animation: fadeIn 0.2s ease-in-out;
-        }
-
-        .ingredients-box {
-            background-color: var(--box-bg);
-            border-radius: 10px;
-            padding: 0.75rem;
-            margin-top: 0.75rem;
-            margin-bottom: 0.75rem;
-            font-size: 0.88rem;
-            color: var(--box-text);
-            -webkit-user-select: text;
-            user-select: text;
-        }
-
-        .ingredients-box ul {
-            list-style: none;
-            padding-left: 0;
-            margin-top: 0.3rem;
-        }
-
-        .ingredients-box li {
-            padding: 0.2rem 0;
-            display: flex;
-            align-items: center;
-        }
-
-        .instructions-list ol {
-            padding-left: 1.2rem;
-            margin: 0;
-            -webkit-user-select: text;
-            user-select: text;
-        }
-
-        .instructions-list li {
-            display: list-item;
-            margin-bottom: 0.5rem;
-            font-size: 0.92rem;
-            line-height: 1.45;
-        }
-
-        .rule-note {
-            font-size: 0.85rem;
-            color: var(--muted-color);
-            margin: 0.5rem 0 0 0;
-            line-height: 1.45;
-            -webkit-user-select: text;
-            user-select: text;
-        }
-
-        .rule-note strong {
-            color: var(--text-color);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Waste Meal & Ninja Bread Planner</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Hide native radio buttons */
+    .tab-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-label {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.15s;
+    }
+
+    .tab-label:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    /* Pure CSS Active Tab Highlighting */
+    #radio-v24:checked ~ header .tabs label[for="radio-v24"],
+    #radio-v30:checked ~ header .tabs label[for="radio-v30"],
+    #radio-bread:checked ~ header .tabs label[for="radio-bread"] {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    /* Pure CSS Panel Switching */
+    .tab-panel {
+      display: none;
+    }
+
+    #radio-v24:checked ~ #panel-v24,
+    #radio-v30:checked ~ #panel-v30,
+    #radio-bread:checked ~ #panel-bread {
+      display: block;
+    }
+
+    .banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--accent);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Pure CSS Strikethrough on Checked Rows */
+    tr:has(input[type="checkbox"]:checked) td {
+      text-decoration: line-through;
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .meal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .meal-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .meal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+    }
+
+    .method-box p {
+      margin-bottom: 0.6rem;
+      font-size: 0.92rem;
+    }
+
+    .staples-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .staples-box strong {
+      color: var(--text);
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <!-- Pure CSS Radio State Controllers -->
+    <input type="radio" name="planner-tabs" id="radio-v24" class="tab-radio" checked />
+    <input type="radio" name="planner-tabs" id="radio-v30" class="tab-radio" />
+    <input type="radio" name="planner-tabs" id="radio-bread" class="tab-radio" />
 
-<header>
-    <div class="header-actions">
-        <button class="header-btn" onclick="openAirFryerCheat()">🔥 Air Fry</button>
-        <button class="header-btn" onclick="openCookingCheat()">🍳 Cook</button>
-        <button class="header-btn" onclick="openSauceCheat()">🍯 Sauces</button>
-        <button class="header-btn" onclick="openOvenCheat()">🌡 Oven</button>
-        <button class="header-btn" onclick="toggleTheme()" id="theme_btn">🌙 Night</button>
-    </div>
-</header>
+    <header>
+      <h1>Meal &amp; Air Fryer Planner</h1>
+      <nav class="tabs">
+        <label for="radio-v24" class="tab-label">Wells 15-Min Plan (v24)</label>
+        <label for="radio-v30" class="tab-label">Shepton Meal-Only Plan (v30)</label>
+        <label for="radio-bread" class="tab-label">Ninja Bread &amp; Sourdough (v5)</label>
+      </nav>
+    </header>
 
-<div class="container">
-    <!-- ==================== TAB 1: SHOPPING LIST ==================== -->
-    <div id="shopping" class="tab-content active">
-        <div class="tab-header-row">
-            <h2 class="section-title">🛒 Shopping List</h2>
-            <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
+    <!-- ==================== TAB 1: V24 WELLS 15-MIN PLAN ==================== -->
+    <section id="panel-v24" class="tab-panel">
+      <div class="banner">
+        <div>
+          <strong>Weekly 15-Minute Zero-Waste Dinner Cheat Sheet (v24)</strong>
+          <div style="color: var(--muted); font-size: 0.88rem;">
+            1.5 Portions per Night &bull; &le;6 Ingredients (M2&ndash;7) &bull; &ge;1 of Your 5-a-Day &bull; &le;15 Mins
+          </div>
         </div>
-        
-        <div class="add-extra-card">
-            <div class="add-extra-form">
-                <div class="add-extra-row">
-                    <input type="text" id="extra_item_input" class="add-extra-input" placeholder="Add extra item (e.g. Toothpaste)..." onkeydown="if(event.key==='Enter') addExtraItem()">
-                    <select id="extra_item_cat" class="add-extra-select" onchange="document.getElementById('extra_item_input').focus()">
-                        <option value="pantry">Pantry</option>
-                        <option value="produce">Produce</option>
-                        <option value="chilled">Chilled/Dairy</option>
-                        <option value="meat">Meat</option>
-                    </select>
-                </div>
-                <button class="add-extra-btn" onclick="addExtraItem()">+ Add Extra Item</button>
-            </div>
+        <div>
+          <span class="badge badge-green">Est. Shop: ~&pound;29.85 (&pound;10.15 under &pound;40 cap)</span>
         </div>
+      </div>
 
-        <div class="shopping-card" id="lunch_card">
-            <div class="shopping-header" onclick="toggleCard('lunch_card')">
-                <h2 class="section-title">🥪 Lunch Staples</h2>
-                <span class="chevron"></span>
-            </div>
-            <div class="shopping-body">
-                <ul class="staples-grid">
-                    <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="lunch_milk"><span>Milk</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="lunch_cheese"><span>Cheddar Cheese</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="lunch_ham"><span>Sliced Ham</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="lunch_bread"><span>Bread</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="lunch_mayo"><span>Mayonnaise</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="lunch_mustard"><span>Mustard</span></label></li>
-                </ul>
-                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
-                    <button class="reset-week-btn" onclick="event.stopPropagation(); resetStapleGroup('lunch')">Reset</button>
-                </div>
-            </div>
+      <h2>1. Shopping Checklist &mdash; Morrisons Wells &amp; B&amp;M (14 Items)</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">Done</th>
+              <th>Store</th>
+              <th>Item to Buy</th>
+              <th>Pack Size</th>
+              <th>Est.</th>
+              <th>Exact 1.5-Portion Zero-Waste Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Beef mince</td><td>2x 250g packs (or 500g)</td><td>~&pound;3.20</td><td>250g Night 1 Smash-Meatballs + 250g Night 5 Honey-Soy Bowl (0g waste)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Lincolnshire sausages</td><td>1x 8-pack (~450g)</td><td>~&pound;2.50</td><td>4 sausages Night 3 Pasta + 4 sausages Night 4 Chips &amp; Gravy (0 left)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Bacon lardons</td><td>2x 100g&ndash;125g (or twin-pack)</td><td>~&pound;2.25</td><td>Pack 1 Night 6 Pasta + Pack 2 Night 7 Fried Rice (0g waste)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Free-range eggs</td><td>2 loose eggs (or 6-pack)</td><td>~&pound;0.70</td><td>2 eggs Night 7 Bacon, Egg &amp; Pea Fried Rice (0 left if loose; &pound;1.80 for 6)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Chopped tomatoes</td><td>1x 400g tin</td><td>~&pound;0.49</td><td>300g Night 1 Smash-Meatballs + 100g Night 6 Option 2 (0g waste!)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Chestnut / cup mushrooms</td><td>1x 250g&ndash;300g punnet</td><td>~&pound;1.05</td><td>100g Night 3 + 75g&ndash;120g Night 6 + optional 50g Night 1 (near-0g waste)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Sliced bread</td><td>2x 800g loaves</td><td>~&pound;1.70</td><td>1 loaf fresh + 1 loaf frozen (defrost slices to order = 0g waste)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Sliced cooked ham</td><td>1x 300g&ndash;400g pack</td><td>~&pound;2.50</td><td>Dedicated to ham &amp; cheese lunches across the week</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Whole milk</td><td>4 pints (2,272ml)</td><td>~&pound;1.65</td><td>Drinks &amp; cereal/tea across the week</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Pilgrims Choice Cheddar</td><td>550g block</td><td>~&pound;4.00</td><td>Dedicated to ham &amp; cheese sandwiches across the week</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Morrisons Wells</strong></td><td>Pepsi Max</td><td>24x 330ml crate</td><td>~&pound;8.00</td><td>24-can multipack crate (~33p/can)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>B&amp;M</strong></td><td>Black bin bags / swing sacks</td><td>20&ndash;30 roll</td><td>~&pound;1.00</td><td>B&amp;M heavy-duty roll</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>B&amp;M</strong></td><td>Kitchen roll</td><td>2&ndash;4 jumbo rolls</td><td>~&pound;1.25</td><td>B&amp;M multipack</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>B&amp;M</strong></td><td>Flushable / bathroom wipes</td><td>1&ndash;2 packs</td><td>~&pound;1.05</td><td>B&amp;M bathroom / moist toilet wipes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Freezer, 5-a-Day Veg Target &amp; Zero-Waste Prep Rules</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>5-a-Day Guarantee (&ge;120g/Night)</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">Every dinner delivers at least 1 full NHS 5-a-day portion per person (&ge;80g each = &ge;120g across 1.5 portions) using chopped tomatoes, mushrooms, peas, sofritto &amp; red onion.</p>
         </div>
-
-        <div class="shopping-card" id="staples_card">
-            <div class="shopping-header" onclick="toggleCard('staples_card')">
-                <h2 class="section-title">🧂 Pantry Staples</h2>
-                <span class="chevron"></span>
-            </div>
-            <div class="shopping-body">
-                <ul class="staples-grid">
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="staple_oil"><span>Cooking Oil</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="staple_soysauce"><span>Soy Sauce</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="staple_lea"><span>Lea & Perrins</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="staple_hpbbq"><span>HP Honey BBQ</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="staple_butter"><span>Butter</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="staple_garlic"><span>Garlic Powder</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="staple_gravy"><span>Gravy Granules</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="staple_flour"><span>Plain Flour</span></label></li>
-                    <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="staple_honey"><span>Honey</span></label></li>
-                </ul>                
-                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
-                    <button class="reset-week-btn" onclick="event.stopPropagation(); resetStapleGroup('staple')">Reset</button>
-                </div>
-            </div>
+        <div class="card">
+          <h3>Meat, Lardons &amp; Tin Split</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">Use 250g mince on Nights 1 &amp; 5, split the 8 sausages 4 + 4 across Nights 3 &amp; 4, and use Lardon Pack 1 (Night 6) + Pack 2 &amp; 2 loose eggs (Night 7). Night 6 Option 2 finishes the tomato tin.</p>
         </div>
+        <div class="card">
+          <h3>Chicken, Chips &amp; Bread</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">Cook 255g diced chicken (Night 2) and 250g chips (Night 4) straight from frozen. Freeze the 2nd loaf of sliced bread immediately and defrost slices to order.</p>
+        </div>
+      </div>
 
-        <div class="shopping-card" id="cleaning_card">
-            <div class="shopping-header" onclick="toggleCard('cleaning_card')">
-                <h2 class="section-title">🧽 Cleaning Staples</h2>
-                <span class="chevron"></span>
-            </div>
-            <div class="shopping-body">
-                <ul class="staples-grid">
-                    <li>
+      <h2>3. 7-Night Dinner Instructions (&le;15 Mins &bull; 1.5 Portions)</h2>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>NIGHT 1:</strong> 15-Minute Smash-Meatball &amp; Rich Tomato Spaghetti</div>
+          <div><span class="badge badge-blue">12 Mins Max</span> <span class="badge badge-green">~3x 5-a-Day</span></div>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Beef mince (250g pack, plain)</li>
+            <li>Spaghetti (135g&ndash;150g)</li>
+            <li>Chopped tomatoes (300g)</li>
+            <li>Frozen sofritto (75g)</li>
+            <li>Beef Oxo (&frac34; cube)</li>
+            <li>Honey (1&frac12; tsp / 7.5ml) or Sugar (1 tsp)</li>
+            <li>Beef Bisto (1&frac12; tsp / 6g)</li>
+            <li>Optional: Mushrooms (50g, sliced)</li>
+          </ul>
+          <div class="method-box">
+            <p><strong>Air Fryer:</strong> Season mince with salt &amp; pepper, roll into plain meatballs, air fry at 190&deg;C for 8&ndash;10 mins (shake halfway).</p>
+            <p><strong>Hob:</strong> Boil spaghetti in salted water (10&ndash;12 mins). Fry sofritto (and optional mushrooms) 3 mins, add chopped tomatoes, 75ml water, crumbled Oxo, honey/sugar (cuts tomato tartness) &amp; Beef Bisto (thickens sauce); simmer 7&ndash;8 mins until glossy, then toss together. (375g&ndash;425g veg/tomatoes).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>NIGHT 2:</strong> Crispy Diced Chicken &amp; Sticky Honey-Soy Rice</div>
+          <div><span class="badge badge-blue">14 Mins Max</span> <span class="badge badge-green">1x 5-a-Day</span></div>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Frozen diced chicken (255g)</li>
+            <li>Long grain rice (120g&ndash;135g)</li>
+            <li>Frozen peas (120g)</li>
+            <li>Honey (1&frac12; tbsp / 22.5ml)</li>
+            <li>Dark soy sauce (1&frac12; tbsp / 22.5ml)</li>
+          </ul>
+          <div class="method-box">
+            <p><strong>Air Fryer:</strong> Toss frozen chicken in a splash of oil, salt &amp; pepper; air fry at 190&deg;C for 12&ndash;14 mins (shake at 7 mins).</p>
+            <p><strong>Hob:</strong> Boil rice (10&ndash;12 mins), throwing the 120g peas in for the final 3 mins. Drain, return to pan off the heat, and toss with crispy chicken, honey &amp; dark soy. (120g veg).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>NIGHT 3:</strong> Lincolnshire Sausage &amp; Mushroom-Onion Pasta</div>
+          <div><span class="badge badge-blue">12 Mins Max</span> <span class="badge badge-green">1.3x 5-a-Day</span></div>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Lincolnshire sausages (4 / ~225g)</li>
+            <li>Quick-cook fusilli or rigatoni (150g)</li>
+            <li>Mushrooms (100g, sliced)</li>
+            <li>Frozen red onion (60g)</li>
+            <li>Beef Bisto (11g / 1&frac12; tbsp)</li>
+          </ul>
+          <div class="method-box">
+            <p><strong>Air Fryer:</strong> Cook 4 sausages at 180&deg;C for 12 mins, then slice into coins.</p>
+            <p><strong>Hob:</strong> Boil quick-cook fusilli (3&ndash;5 mins) or rigatoni (10&ndash;12 mins). Fry red onion &amp; 100g mushrooms in a splash of oil for 5 mins, whisk in 225ml water &amp; Bisto, and simmer 3 mins until glossy. Toss with pasta &amp; sausage coins. (160g veg).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>NIGHT 4:</strong> Air-Fried Lincolnshire Sausages, Chips, Peas &amp; Gravy</div>
+          <div><span class="badge badge-blue">15 Mins Max</span> <span class="badge badge-green">1.5x 5-a-Day</span></div>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Lincolnshire sausages (4 / ~225g)</li>
+            <li>Frozen chips (250g)</li>
+            <li>Frozen peas (120g)</li>
+            <li>Beef Bisto (15g / 2 tbsp)</li>
+            <li>Frozen red onion (60g)</li>
+          </ul>
+          <div class="method-box">
+            <p><strong>Air Fryer:</strong> Air fry the remaining 4 sausages at 180&deg;C for 14 mins alongside the 250g frozen chips at 200&deg;C for 15 mins (start chips 2 mins earlier if sharing one basket).</p>
+            <p><strong>Hob:</strong> Boil 120g peas (3 mins). Soften red onion in a small pan (3 mins), whisk in 225ml boiling water &amp; Bisto, and simmer 2 mins until thick. (180g veg).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>NIGHT 5:</strong> Sticky Honey-Soy Beef, Sofritto &amp; Pea Bowl</div>
+          <div><span class="badge badge-blue">12 Mins Max</span> <span class="badge badge-green">1.25x 5-a-Day</span></div>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Beef mince (250g 2nd pack)</li>
+            <li>Long grain rice (120g&ndash;135g)</li>
+            <li>Frozen sofritto (75g)</li>
+            <li>Frozen peas (75g)</li>
+            <li>Honey (1&frac12; tbsp / 22.5ml)</li>
+            <li>Dark soy sauce (1&frac12; tbsp / 22.5ml)</li>
+          </ul>
+          <div class="method-box">
+            <p><strong>Air Fryer:</strong> None needed (cooks on the hob).</p>
+            <p><strong>Hob:</strong> Boil rice (10&ndash;12 mins), throwing the 75g peas in for the final 3 mins. Meanwhile, brown 250g mince &amp; frozen sofritto together (6&ndash;7 mins), drain excess fat, add honey, dark soy &amp; splash of water, and bubble 2 mins. Serve over rice &amp; peas. (150g veg).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>NIGHT 6:</strong> Bacon Lardon &amp; Mushroom Pasta (2 Sauce Choices)</div>
+          <div><span class="badge badge-blue">12 Mins Max</span> <span class="badge badge-green">1&ndash;1.5x 5-a-Day</span></div>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li><strong>Option 1 (Chicken Glaze &mdash; 120g veg):</strong> 150g quick-cook fusilli or rigatoni, 100g&ndash;125g lardons (Pack 1), 120g mushrooms, &frac34; chicken Oxo, 10g (2 tsp) butter.</li>
+            <li><strong>Option 2 (Tomato &amp; Herb &mdash; 175g veg):</strong> 150g quick-cook fusilli or rigatoni, 100g&ndash;125g lardons (Pack 1), 75g mushrooms, 100g leftover chopped tomatoes, &frac34; tsp mixed herbs.</li>
+          </ul>
+          <div class="method-box">
+            <p><strong>Option 1 Hob (Chicken Stock Glaze):</strong> Boil quick-cook fusilli (3&ndash;5 mins) or rigatoni (10&ndash;12 mins), saving 100ml pasta water. Fry lardons 4&ndash;5 mins, add 120g mushrooms 3 mins, crumble in chicken Oxo + 100ml pasta water, bubble 60 secs, swirl in butter off heat &amp; toss with pasta.</p>
+            <p><strong>Option 2 Hob (Tomato, Bacon &amp; Mushroom):</strong> Boil quick-cook fusilli (3&ndash;5 mins) or rigatoni (10&ndash;12 mins), saving 100ml pasta water. Fry lardons 4&ndash;5 mins, add 75g mushrooms 2&ndash;3 mins, pour in remaining 100g chopped tomatoes, &frac34; tsp mixed herbs &amp; 100ml pasta water; simmer 4 mins &amp; toss with pasta.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>NIGHT 7:</strong> Crispy Bacon Lardon, Egg &amp; Pea Fried Rice</div>
+          <div><span class="badge badge-blue">14 Mins Max</span> <span class="badge badge-green">1.25x 5-a-Day</span></div>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Long grain rice (135g)</li>
+            <li>Bacon lardons (100g&ndash;125g / Pack 2)</li>
+            <li>Eggs (2 large eggs, beaten)</li>
+            <li>Frozen sofritto (75g)</li>
+            <li>Frozen peas (75g)</li>
+            <li>Dark soy sauce (1&frac12; tbsp / 22.5ml)</li>
+          </ul>
+          <div class="method-box">
+            <p><strong>Air Fryer:</strong> None needed (cooks on the hob).</p>
+            <p><strong>Hob:</strong> Boil rice (10 mins), throwing 75g peas in for the final 2 mins, then drain well. Meanwhile, fry Pack 2 lardons in a large frying pan (4 mins) until crisp, add sofritto for 3 mins, push aside &amp; scramble 2 beaten eggs (45 secs), then toss in rice, peas &amp; dark soy over high heat for 2 mins. (150g veg).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="staples-box">
+        <strong>Pantry &amp; Home Staples Used (1.5 Portions):</strong> Spaghetti (135g&ndash;150g), Quick-Cook Fusilli or Rigatoni (150g), Long Grain Rice (375g&ndash;405g total), Frozen Diced Chicken (255g), Frozen Chips (250g), Frozen Sofritto (225g), Frozen Peas (390g), Frozen Red Onion (120g), Beef Oxo (&frac34; cube), Chicken Oxo (&frac34; cube if Opt. 1), Beef Bisto (32g total), Butter (10g if Opt. 1), Mixed Herbs (&frac34; tsp if Opt. 2), Dark Soy (4&frac12; tbsp / 67.5ml), Honey (3&frac12; tbsp / 52.5ml, or 3 tbsp + 1 tsp sugar), Oil, Salt &amp; Pepper.
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: V30 SHEPTON MEAL-ONLY PLAN ==================== -->
+    <section id="panel-v30" class="tab-panel">
+      <div class="banner">
+        <div>
+          <strong>Weekly Zero-Waste Food &amp; Shopping Cheat Sheet (v30)</strong>
+          <div style="color: var(--muted); font-size: 0.88rem;">
+            1.5 Portions / Night &bull; Meal-Only Shopping List &bull; Shepton Mallet (Aldi &amp; Tesco)
+          </div>
+        </div>
+        <div>
+          <span class="badge badge-green">Est Total: ~&pound;13.60 (Meal ingredients only)</span>
+        </div>
+      </div>
+
+      <h2>1. Shepton Mallet Meal Shopping Checklist &mdash; Aldi &amp; Tesco (8 Items)</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">Done</th>
+              <th>Store</th>
+              <th>Item to Buy</th>
+              <th>Pack Size</th>
+              <th>Est.</th>
+              <th>Exact Zero-Waste Meal Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input type="checkbox" /></td><td><strong>Aldi Shepton</strong></td><td>Beef or pork mince</td><td>500g (2x 250g)</td><td>~&pound;2.98</td><td>250g Night 2 Ragu Bake + 250g Night 7 Bowl (or 1x 250g if Chicken Night 7)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Aldi Shepton</strong></td><td>Lincolnshire sausages</td><td>1x 8-pack (~454g)</td><td>~&pound;1.99</td><td>4 sausages (~227g) Night 4 Mash + 4 sausages (~227g) Night 5 Pasta</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Aldi Shepton</strong></td><td>Loose jacket potatoes</td><td>~500g (2&ndash;3 potatoes)</td><td>~&pound;0.55</td><td>Full 500g peeled &amp; mashed for Night 4 (0g leftover potatoes)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Aldi Shepton</strong></td><td>Chopped tomatoes</td><td>2x 400g tins</td><td>~&pound;0.74</td><td>400g tin Meatballs (Night 1) + 400g tin Sausage Pasta (Night 5)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Aldi Shepton</strong></td><td>Passata</td><td>2x 500g cartons</td><td>~&pound;1.10</td><td>500g Night 2 Beef Ragu Bake + 500g Night 6 Chicken Ragu Rigatoni</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Aldi Shepton</strong></td><td>Chestnut / cup mushrooms</td><td>250g&ndash;300g punnet</td><td>~&pound;0.99</td><td>75g Night 1 &bull; 40g Night 2 &bull; 40g Night 4 &bull; 40g Night 5 &bull; 40g Night 6</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Aldi Shepton</strong></td><td>Whole milk</td><td>1&ndash;2 pints</td><td>~&pound;1.55</td><td>25ml&ndash;30ml Night 4 Mash (or use existing milk in fridge)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>Tesco Shepton</strong></td><td>Pilgrims Choice Cheddar</td><td>550g block</td><td>&pound;3.70</td><td>Clubcard (&pound;6.73/kg) &bull; 40g&ndash;45g Night 2 bake topping + optional Nights 4&ndash;6</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Freezer &amp; Zero-Waste Prep Rules (1.5-Portion Scaling)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Diced Chicken Breast Fillet</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">Cook straight from frozen (no thawing). 250g&ndash;255g Night 3 + 200g&ndash;220g Night 6 (+ optional 220g&ndash;250g Night 7).</p>
+        </div>
+        <div class="card">
+          <h3>8-Pack Sausages &amp; Meatballs</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">Split 8 sausages cleanly: 4 Night 4 + 4 Night 5 (0 left over). Meatballs: ~75% usual count; air fry 180&deg;C 12&ndash;15m frozen (8&ndash;10m thawed).</p>
+        </div>
+        <div class="card">
+          <h3>2x 250g Mince Packs</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">1 full 250g pack Night 2 + 1 full 250g pack Night 7 (or buy 1x 250g). Zero half-open raw mince packs left in the fridge.</p>
+        </div>
+      </div>
+
+      <h2>3. 7-Night Dinner Instructions &mdash; 1.5 Portions per Night</h2>
+
+      <div class="meal-card">
+        <div class="meal-header"><strong>NIGHT 1: Homemade Meatballs &amp; Spaghetti in Rich Honey-Bisto Tomato Sauce</strong></div>
+        <div class="method-box">
+          <p><strong>Air Fryer:</strong> ~75% usual meatballs at 180&deg;C &bull; 12&ndash;15 mins (8&ndash;10 mins thawed), shake halfway.</p>
+          <p><strong>Hob:</strong> Boil 135g&ndash;150g dry spaghetti (10&ndash;12 mins); reserve 30ml&ndash;45ml pasta water. Fry 75g frozen sofritto, 75g sliced mushrooms &amp; 1 chopped garlic clove in 5ml (1 tsp) oil (4 mins). Add 400g tin chopped tomatoes, 175ml&ndash;200ml water, 1 beef Oxo, &frac34; tsp mixed herbs, 7.5ml (1&frac12; tsp) Lea &amp; Perrins, 7.5ml (1&frac12; tsp) honey &amp; 6g&ndash;10g (1&frac12;&ndash;3 tsp) beef Bisto (mixed in cold water); simmer 8&ndash;10 mins. Swirl in 10g butter off the heat, then toss with spaghetti &amp; pasta water.</p>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header"><strong>NIGHT 2: Cheesy Beef, Mushroom, Pea &amp; Honey-Bisto Ragu Pasta Bake</strong></div>
+        <div class="method-box">
+          <p><strong>Air Fryer:</strong> Divide tossed ragu &amp; rigatoni between 2 small foil trays, top with 40g&ndash;45g grated cheddar; 180&deg;C &bull; 5&ndash;7 mins until golden &amp; bubbling.</p>
+          <p><strong>Hob:</strong> Boil 75g dry rigatoni 2 mins short (10&ndash;11 mins); reserve 30ml pasta water. Brown 250g mince with 75g frozen sofritto, 40g diced mushrooms &amp; 45g frozen peas (6&ndash;7 mins). Stir in 500g passata, 30ml pasta water, &frac34; beef Oxo, &frac34; tsp mixed herbs, 7.5ml (1&frac12; tsp) Lea &amp; Perrins, 7.5ml (1&frac12; tsp) honey &amp; 6g (1&frac12; tsp) beef Bisto; simmer 7&ndash;8 mins, toss with pasta &amp; air fry.</p>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header"><strong>NIGHT 3: Crispy Diced Chicken, Chips &amp; Extra-Thick Honey-Soy Sauce</strong></div>
+        <div class="method-box">
+          <p><strong>Air Fryer:</strong> Toss 250g&ndash;255g frozen diced chicken in 5ml (1 tsp) oil, salt &amp; pepper (single layer); 190&deg;C &bull; 12&ndash;14 mins (shake at 7m). Cook 225g&ndash;260g frozen chips at 200&deg;C &bull; 15&ndash;18 mins.</p>
+          <p><strong>Hob:</strong> Boil 80g&ndash;110g frozen peas (3 mins). Simmer 225ml water, 1 chicken Oxo, 15ml (1 tbsp) honey, 15ml (1 tbsp) dark soy &amp; 5ml (1 tsp) white rice vinegar; whisk in 14g&ndash;15g (3&frac12;&ndash;4 level tsp) Bisto mixed with 20ml cold water, boil 60&ndash;90 secs until thick &amp; spoon-coating, then swirl in 4g butter off the heat.</p>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header"><strong>NIGHT 4: Lincolnshire Sausages, Mash &amp; Mushroom-Onion Gravy</strong></div>
+        <div class="method-box">
+          <p><strong>Air Fryer:</strong> 4 sausages (~227g) on foil at 180&deg;C &bull; 14&ndash;16 mins, turn halfway.</p>
+          <p><strong>Hob:</strong> Peel &amp; cut 500g loose jacket potatoes into even chunks, boil (15&ndash;18 mins); mash with 15g butter (from home stock), 25ml&ndash;30ml whole milk &amp; optional 20g grated cheese / herbs. Boil 90g frozen peas (3 mins). Fry 60g frozen red onion &amp; 40g sliced mushrooms in 5ml (1 tsp) oil (5 mins), add 225ml water, &frac34; beef Oxo, 7.5ml (1&frac12; tsp) Lea &amp; Perrins &amp; 11g (1&frac12; tbsp) Bisto; simmer 4&ndash;5 mins.</p>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header"><strong>NIGHT 5: Tomato, Mushroom &amp; Lincolnshire Sausage Pasta</strong></div>
+        <div class="method-box">
+          <p><strong>Air Fryer:</strong> 4 sausages (~227g) at 180&deg;C &bull; 12 mins, then slice into coins.</p>
+          <p><strong>Hob:</strong> Boil 75g dry conchiglie or fusilli (10&ndash;12 mins); reserve 45ml&ndash;60ml pasta water. Fry 75g frozen sofritto &amp; 40g sliced mushrooms in 5ml (1 tsp) oil with 5ml (1 tsp) Lea &amp; Perrins (4 mins), add sliced sausages, 400g tin chopped tomatoes (whole tin), &frac34; tsp mixed herbs &amp; 45ml&ndash;60ml pasta water; simmer 6&ndash;8 mins until reduced &amp; rich, toss with pasta.</p>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header"><strong>NIGHT 6: Stovetop Diced Chicken, Mushroom, Pea &amp; Honey-Bisto Ragu Rigatoni</strong></div>
+        <div class="method-box">
+          <p><strong>Air Fryer:</strong> Optional &mdash; cook 200g&ndash;220g frozen diced chicken at 190&deg;C &bull; 10&ndash;12 mins while making sauce, OR pan-fry straight in the hob pan.</p>
+          <p><strong>Hob:</strong> Boil 150g dry rigatoni (12&ndash;13 mins); reserve 45ml pasta water. Brown 200g&ndash;220g diced chicken (thawed or air-fried) with 75g frozen sofritto, 40g diced mushrooms &amp; 45g frozen peas in 5ml oil (6 mins). Stir in 500g passata, 45ml pasta water, &frac34; chicken or beef Oxo, &frac34; tsp mixed herbs, 7.5ml (1&frac12; tsp) Lea &amp; Perrins, 7.5ml (1&frac12; tsp) honey &amp; 6g (1&frac12; tsp) Bisto; simmer 8 mins, toss with rigatoni.</p>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>NIGHT 7: Sticky Honey-Soy Beef Mince OR Diced Chicken, Sofritto, Pea &amp; Sweetcorn Rice Bowl</strong></div>
+          <span class="badge badge-amber">&starf; Choice Night</span>
+        </div>
+        <div class="method-box">
+          <p><strong>Air Fryer:</strong> <em>Beef option:</em> None needed. | <em>Chicken option:</em> Toss 220g&ndash;250g frozen diced chicken in 5ml (1 tsp) oil, salt, pepper &amp; mixed herbs; 190&deg;C &bull; 12&ndash;14 mins (shake halfway), then dice post-cook.</p>
+          <p><strong>Hob (Thicker Glaze for Both):</strong> Boil 100g&ndash;135g dry long grain rice (10&ndash;12 mins).<br>
+          <em>Beef:</em> Brown 250g mince &amp; 75g frozen sofritto (6&ndash;7 mins), drain fat; add 200ml water, 2 beef Oxo, generous honey (~15&ndash;20ml), 10ml (2 tsp) dark soy, 5ml (1 tsp) white rice vinegar &amp; ~60g peas + sweetcorn (2 mins); mini-whisk 1&frac12; tbsp (~14&ndash;15g) beef Bisto into 15ml cold water paste then thin with 15&ndash;20ml cold water, bubble 60&ndash;90 secs (no butter).<br>
+          <em>Chicken:</em> Soften 75g sofritto &amp; ~60g peas + sweetcorn (3&ndash;4 mins); simmer with 200ml water, 1&frac12;&ndash;2 chicken Oxo, generous honey, 2 tsp dark soy &amp; 1 tsp vinegar (2 mins); mini-whisk 1&frac12; tbsp (~14&ndash;15g) chicken/beef Bisto into 15ml cold water paste then thin with 15&ndash;20ml cold water, bubble 60&ndash;90 secs, toss diced air-fried chicken through &amp; serve over rice (no butter).</p>
+        </div>
+      </div>
+
+      <div class="staples-box">
+        <strong>Pantry &amp; Home Staples Used:</strong> Spaghetti (135g&ndash;150g), Conchiglie/Fusilli (75g), Rigatoni (225g), Long Grain Rice (100g&ndash;135g), Butter (~29g), Chicken &amp; Beef Oxo, Chicken &amp; Beef Bisto, Mixed Herbs, Dark Soy, White Rice Vinegar, Lea &amp; Perrins, Honey, Oil, Salt &amp; Pepper, Frozen Sofritto (375g), Peas &amp; Sweetcorn (315g&ndash;350g) &amp; Red Onion (60g).
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: NINJA BREAD & SOURDOUGH ==================== -->
+    <section id="panel-bread" class="tab-panel">
+      <div class="banner">
+        <div>
+          <strong>Ninja Dual Zone Air Fryer &mdash; Complete Bread &amp; Sourdough Cheat Sheet (v5)</strong>
+          <div style="color: var(--muted); font-size: 0.88rem;">
+            9 Single-Basket Recipes + 7-Day Sourdough Starter Guide &bull; Metric Weights &bull; Butter-Free
+          </div>
+        </div>
+      </div>
+
+      <h2>Quick Reference Summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Recipe</th>
+              <th>Crisper Plate</th>
+              <th>Temp &amp; Mode</th>
+              <th>Total Cook Time</th>
+              <th>Shelf Life</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. Classic Soft-Crust Loaf</td><td><span class="badge badge-amber">REMOVE</span></td><td>Bake @ 170&deg;C</td><td>18 min + 5&ndash;7 min flipped</td><td>4&ndash;5 days</td></tr>
+            <tr><td>2. Crackly Tiger Bread Loaf</td><td><span class="badge badge-amber">REMOVE</span></td><td>Bake @ 170&deg;C</td><td>18&ndash;20 min + 5 min flipped</td><td>4&ndash;5 days</td></tr>
+            <tr><td>3. 3-Ing. True Sourdough Boule</td><td><span class="badge badge-amber">REMOVE</span></td><td>Bake @ 180&deg;/165&deg;C</td><td>20 min (steam) + 8&ndash;10 min</td><td>5&ndash;7 days</td></tr>
+            <tr><td>4. 3-Ing. No-Starter Quick Loaf</td><td><span class="badge badge-amber">REMOVE</span></td><td>Bake @ 160&deg;C</td><td>20 min + 5&ndash;8 min flipped</td><td>2&ndash;3 days</td></tr>
+            <tr><td>5. Tender Irish Soda Bread</td><td><span class="badge badge-amber">REMOVE</span></td><td>Bake @ 160&deg;C</td><td>20 min + 5&ndash;8 min flipped</td><td>2&ndash;3 days</td></tr>
+            <tr><td>6. Soft Flatbreads (No Yeast)</td><td><span class="badge badge-green">KEEP IN</span></td><td>Air Fry @ 200&deg;C</td><td>3&ndash;4 min each (flip halfway)</td><td>3&ndash;4 days</td></tr>
+            <tr><td>7. Cheesy Bread Rolls (4)</td><td><span class="badge badge-amber">REMOVE</span></td><td>Bake @ 165&deg;C</td><td>8 min + 4&ndash;6 min w/ cheese</td><td>3&ndash;4 days (fridge)</td></tr>
+            <tr><td>8. Tiger / Giraffe Rolls (4)</td><td><span class="badge badge-amber">REMOVE</span></td><td>Bake @ 170&deg;C</td><td>13&ndash;15 min (paste on top)</td><td>4&ndash;5 days</td></tr>
+            <tr><td>9. Garlic &amp; Herb Knots (6)</td><td><span class="badge badge-amber">REMOVE</span></td><td>Bake @ 165&deg;C</td><td>11&ndash;13 min (brush w/ oil)</td><td>4&ndash;5 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>9 Single-Basket Recipes</h2>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>1. Classic Soft-Crust Loaf (Extended 4&ndash;5 Day Freshness)</strong></div>
+          <span class="badge badge-blue">Prep: 10m | Rise: 45&ndash;60m | Bake: 23&ndash;25m | Plate: Remove</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Strong white bread flour: 250g (+ dusting)</li>
+            <li>Instant / fast-action yeast: 4g (1 level tsp)</li>
+            <li>Salt: 4g (&frac34; tsp)</li>
+            <li>Warm water (~38&deg;C): 165ml</li>
+            <li>Freshness trio: 1 tbsp olive/veg oil + 1 tsp honey + 1 tsp apple cider vinegar</li>
+          </ul>
+          <ol>
+            <li>Mix flour, yeast, and salt in a bowl. Stir in warm water, oil, honey, and vinegar until a soft dough forms.</li>
+            <li>Knead on a lightly floured surface for 6&ndash;8 mins until smooth and elastic. Shape into a tight round ball.</li>
+            <li>Place on baking parchment, cover with a damp tea towel, and prove in a warm spot for 45&ndash;60 mins until doubled.</li>
+            <li>Slash top with a sharp knife, lift into basket via parchment edges, and Bake at 170&deg;C for 18 mins.</li>
+            <li>Lift out, peel off parchment, flip loaf upside down into basket, and Bake at 170&deg;C for 5&ndash;7 mins until hollow when tapped.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>2. Crackly Tiger Bread Loaf (Extended 4&ndash;5 Day Freshness)</strong></div>
+          <span class="badge badge-blue">Prep: 12m | Rise: 45&ndash;60m | Bake: 23&ndash;25m | Plate: Remove</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li><strong>Base loaf dough:</strong> 250g flour, 4g yeast, 4g salt, 165ml warm water, 1 tbsp oil, 1 tsp honey, 1 tsp cider vinegar</li>
+            <li><strong>Tiger paste:</strong> 25g rice flour, 2g (&frac12; tsp) yeast, 2g (&frac12; tsp) sugar, 1 tsp veg oil, 25ml warm water</li>
+          </ul>
+          <ol>
+            <li>Make and knead base loaf dough, shape into a tight oval or round boule on parchment, and prove for 45&ndash;60 mins.</li>
+            <li>15 mins before baking, whisk tiger paste ingredients until thick like double cream and let stand to froth slightly.</li>
+            <li>Spread a thick, even layer of paste over the top and upper sides of the proved loaf (do not slash).</li>
+            <li>Lower into basket via parchment and Bake at 170&deg;C for 18&ndash;20 mins until paste cracks and turns deep golden-brown.</li>
+            <li>Carefully lift out, peel off parchment, flip upside down, and Bake at 170&deg;C for 5 mins to crisp the base.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>3. 3-Ingredient True Sourdough Boule ('Just... 3' Style &mdash; 5&ndash;7 Day Shelf Life)</strong></div>
+          <span class="badge badge-blue">Prep: 15m | Bulk + Chill: 12&ndash;16h | Bake: 28&ndash;30m | Plate: Remove + 2 Ice Cubes</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Strong white bread flour: 250g (+ dusting)</li>
+            <li>Warm water: 165ml</li>
+            <li>Fine sea salt: 5g</li>
+            <li>Active sourdough starter: 50g (fed &amp; bubbly)</li>
+          </ul>
+          <ol>
+            <li>Whisk starter into warm water until milky, stir in flour until combined, cover, and rest 30 mins (autolyse).</li>
+            <li>Pinch in salt. Perform 3&ndash;4 sets of stretch-and-folds every 30 mins over 2 hrs, then rest at room temp 2&ndash;4 hrs until puffy (+50%).</li>
+            <li>Shape into a tight ball, place seam-up in a flour-dusted bowl lined with a tea towel, cover, and chill 8&ndash;12 hrs overnight.</li>
+            <li>Turn cold dough onto parchment, slash top, lower into basket, drop 2 ice cubes under parchment for steam, and Bake at 180&deg;C for 20 mins.</li>
+            <li>Peel off parchment, flip loaf upside down, and Bake at 165&deg;C for 8&ndash;10 mins until hollow underneath. Cool 45 mins before slicing.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>4. 3-Ingredient No-Starter Quick Loaf (No Kneading, No Rise)</strong></div>
+          <span class="badge badge-blue">Prep: 5m | Rise: None | Bake: 25&ndash;28m | Plate: Remove</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Self-raising flour: 250g</li>
+            <li>Buttermilk: 180ml (or 180ml milk + 1 tsp white vinegar/lemon juice)</li>
+            <li>Fine sea salt: 3g (&frac12; tsp)</li>
+          </ul>
+          <ol>
+            <li>Whisk flour and salt in a bowl, pour in buttermilk (or soured milk), and mix quickly with a fork just until a soft, sticky dough forms.</li>
+            <li>Pat gently into a round disc (~4cm thick) on a square of baking parchment and cut a deep cross into the top.</li>
+            <li>Lower into basket and Bake at 160&deg;C for 20 mins, then flip upside down and Bake at 160&deg;C for 5&ndash;8 mins until cooked through.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>5. Tender Irish Soda Bread (Extended 2&ndash;3 Day Freshness)</strong></div>
+          <span class="badge badge-blue">Prep: 5m | Rise: None | Bake: 25&ndash;28m | Plate: Remove</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Self-raising flour: 250g</li>
+            <li>Salt: 3g (&frac12; tsp)</li>
+            <li>Soured milk: 175ml milk + 1 tsp white or cider vinegar (or 175ml buttermilk)</li>
+            <li>Freshness boost: 1 tbsp olive/veg oil + 1 tsp honey</li>
+          </ul>
+          <ol>
+            <li>Stir vinegar into milk and leave 5 mins to sour (skip if using buttermilk). Whisk flour and salt together in a bowl.</li>
+            <li>Pour in soured milk, oil, and honey; mix quickly with a fork until just combined into a soft, sticky dough&mdash;do not overwork.</li>
+            <li>Shape gently into a round disc (~4cm thick), place on parchment, and cut a deep cross into the top.</li>
+            <li>Lower into basket and Bake at 160&deg;C for 20 mins, then flip upside down and Bake at 160&deg;C for 5&ndash;8 mins until cooked through.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>6. Soft Flatbreads (No Yeast, No Rise &mdash; 3&ndash;4 Day Shelf Life)</strong></div>
+          <span class="badge badge-green">Prep: 5m | Rise: None | Cook: 3&ndash;4m each | Plate: Keep In</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Self-raising flour: 150g (+ rolling)</li>
+            <li>Natural Greek-style yogurt: 145g (or thick soya yogurt)</li>
+            <li>Freshness boost: 2 tsp olive/veg oil + &frac12; tsp honey</li>
+          </ul>
+          <ol>
+            <li>Mix flour, yogurt, oil, and honey together until a soft ball forms, then knead lightly for 1&ndash;2 mins until smooth.</li>
+            <li>Divide into 3 or 4 pieces and roll each out to 3&ndash;4mm thick so they fit flat inside the basket.</li>
+            <li>Place one flatbread directly on the crisper plate and Air Fry at 200&deg;C for 3&ndash;4 mins, flipping halfway, until puffed and golden-spotted. Repeat with remaining dough.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>7. Cheesy-Topped Bread Rolls (Makes 4)</strong></div>
+          <span class="badge badge-blue">Prep: 10m | Rise: 45&ndash;60m | Bake: 12&ndash;14m | Plate: Remove</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li>Strong white bread flour: 250g (+ dusting)</li>
+            <li>Instant / fast-action yeast: 4g (1 level tsp)</li>
+            <li>Salt: 4g (&frac34; tsp)</li>
+            <li>Warm water (~38&deg;C): 155ml</li>
+            <li>Freshness trio: 1 tbsp olive/veg oil + 1 tsp honey + 1 tsp apple cider vinegar</li>
+            <li>Topping: 60g grated mature cheddar (+ splash milk/water to brush)</li>
+          </ul>
+          <ol>
+            <li>Mix flour, yeast, and salt, then stir in warm water, oil, honey, and vinegar. Knead on a lightly floured surface for 6&ndash;8 mins until smooth.</li>
+            <li>Divide into 4 equal balls (~105g each), place on baking parchment with a 1&ndash;2cm gap between them, cover, and prove 45&ndash;60 mins until doubled.</li>
+            <li>Lift into basket via parchment and Bake at 165&deg;C for 8 mins until pale golden and set.</li>
+            <li>Brush tops lightly with water or milk, pile on grated cheddar (press gently so fan doesn't blow it off), and Bake at 165&deg;C for 4&ndash;6 mins until bubbling.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>8. Tiger / Giraffe Rolls (Makes 4 &mdash; 4&ndash;5 Day Shelf Life)</strong></div>
+          <span class="badge badge-blue">Prep: 12m | Rise: 45&ndash;60m | Bake: 13&ndash;15m | Plate: Remove</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li><strong>Base roll dough:</strong> 250g flour, 4g yeast, 4g salt, 155ml warm water, 1 tbsp oil, 1 tsp honey, 1 tsp cider vinegar</li>
+            <li><strong>Tiger paste:</strong> 25g rice flour, 2g (&frac12; tsp) yeast, 2g (&frac12; tsp) sugar, 1 tsp veg oil, 25ml warm water</li>
+          </ul>
+          <ol>
+            <li>Knead base dough for 6&ndash;8 mins, divide into 4 balls (~105g each), place on parchment with 1&ndash;2cm gaps, cover, and prove for 45&ndash;60 mins.</li>
+            <li>15 mins before baking, whisk tiger paste ingredients until thick like double cream and let stand to froth.</li>
+            <li>Spread a generous layer of paste over the tops of all 4 proved rolls.</li>
+            <li>Lift into basket via parchment and Bake at 170&deg;C for 13&ndash;15 mins until the tops crackle and turn deep golden brown.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>9. Garlic &amp; Herb Tear-and-Share Knots (Makes 6 &mdash; 4&ndash;5 Day Shelf Life)</strong></div>
+          <span class="badge badge-blue">Prep: 12m | Rise: 35&ndash;45m | Bake: 11&ndash;13m | Plate: Remove</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li><strong>Base roll dough:</strong> 250g flour, 4g yeast, 4g salt, 155ml warm water, 1 tbsp oil, 1 tsp honey, 1 tsp cider vinegar</li>
+            <li><strong>Garlic herb glaze:</strong> 1&frac12; tbsp olive oil, 1 crushed garlic clove (or &frac12; tsp granules), &frac12; tsp dried mixed herbs</li>
+          </ul>
+          <ol>
+            <li>Knead base dough for 6&ndash;8 mins, divide into 6 equal pieces (~70g each), roll each into a 20cm rope, and tie into a loose knot.</li>
+            <li>Arrange on baking parchment so they sit snugly together, cover with a damp tea towel, and prove for 35&ndash;45 mins until puffy.</li>
+            <li>Mix olive oil, garlic, and herbs. Brush half over the proved knots, lower into basket, and Bake at 165&deg;C for 11&ndash;13 mins until golden.</li>
+            <li>Brush immediately with the remaining garlic oil as soon as they come out of the basket.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2>7-Day Sourdough Starter From Scratch (Just Flour &amp; Water)</h2>
+      <div class="meal-card">
+        <div class="meal-header">
+          <div><strong>Equipment:</strong> Clean 500ml+ glass jar, loosely covered (never airtight) &bull; <strong>Temp:</strong> Warm spot (21&ndash;25&deg;C)</div>
+          <span class="badge badge-green">Ready in 7 Days</span>
+        </div>
+        <div class="meal-grid">
+          <ul>
+            <li><strong>Day 1 starter mix:</strong> 50g wholemeal bread flour (or rye) + 50ml lukewarm water</li>
+            <li><strong>Days 2&ndash;7 daily feed:</strong> Strong white bread flour + lukewarm water (1:1:1 ratio by weight)</li>
+            <li><strong>Water tip:</strong> Use filtered water, or tap water left out 1 hr so chlorine evaporates</li>
+            <li><strong>Readiness test:</strong> Doubles in 4&ndash;6 hrs after feeding, smells pleasantly tangy/yogurty, and floats in water</li>
+          </ul>
+          <ol>
+            <li><strong>Day 1 (Mix):</strong> Stir 50g wholemeal flour and 50ml lukewarm water in a clean jar until smooth. Cover loosely with a lid or cloth and leave 24 hrs.</li>
+            <li><strong>Day 2 (First Feed):</strong> Stir well. Discard all but 50g of the starter, then mix in 50g strong white bread flour + 50ml lukewarm water. Cover loosely.</li>
+            <li><strong>Day 3 (Bubbles Appear):</strong> You may see a burst of activity ('false rise') or liquid on top&mdash;pour off any liquid, keep 50g starter, and feed 50g flour + 50ml water.</li>
+            <li><strong>Days 4&ndash;5 (Build Strength):</strong> Discard down to 50g each day and feed 50g flour + 50ml water. Activity often dips briefly on Day 4&mdash;keep feeding.</li>
+            <li><strong>Days 6&ndash;7 (Ready to Bake):</strong> Keep 50g starter and feed 50g flour + 50ml water (feed every 12 hrs if very warm). Once it doubles reliably in 4&ndash;6 hrs with lots of bubbles, scoop out 50g at peak rise for Recipe 3.</li>
+            <li><strong>Ongoing Storage:</strong> Keep remaining starter in the fridge and feed once a week (50g starter + 50g flour + 50ml water). Warm at room temp and feed 4&ndash;6 hrs before baking.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="staples-box">
+        <strong>Quick Baking &amp; Storage Reminders:</strong> Loaves and rolls are done when the base sounds hollow when tapped, or an instant-read thermometer hits 90&deg;C&ndash;95&deg;C in the centre. Always leave a 2&ndash;3cm gap around parchment edges so hot air circulates freely. Cool completely before sealing in a bread bin or airtight container (store cheesy rolls in the fridge).
+      </div>
+    </section>
+  </div>
+</body>
+</html>
