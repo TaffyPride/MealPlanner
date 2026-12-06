@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#1a252f">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,7 +10,10 @@
     <meta name="apple-mobile-web-app-title" content="Meal Planner">
     <title>Meal Planner</title>
 
+    <meta name="description" content="Meal menus, a combined shopping list and cooking cheat sheets.">
     <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <style>
         :root {
@@ -62,8 +65,6 @@
             padding-top: var(--sat);
             padding-bottom: calc(75px + var(--sab));
             line-height: 1.5;
-            -webkit-user-select: none;
-            user-select: none;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -742,6 +743,25 @@
             font-size: 0.92rem;
             line-height: 1.45;
         }
+
+        /* --- accessibility / usability additions --- */
+        button, .header-btn, .tab-btn, .meal-header-clickable, .shopping-header, .chevron {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        :focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+        .meal-header-clickable, .shopping-header { cursor: pointer; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -871,7 +891,7 @@
     <div id="week1" class="tab-content">
         <div class="tab-header-row">
             <h2 class="section-title">⚡ Quick Meals</h2>
-            <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
+            <button class="reset-top-btn" onclick="resetSingleWeek('week1')">Reset</button>
         </div>
 
         <div class="shopping-card" id="shop_w1">
@@ -1136,7 +1156,7 @@
     <div id="week2" class="tab-content">
         <div class="tab-header-row">
             <h2 class="section-title">🍲 Comfort Meals</h2>
-            <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
+            <button class="reset-top-btn" onclick="resetSingleWeek('week2')">Reset</button>
         </div>
 
         <div class="shopping-card" id="shop_w2">
@@ -1428,7 +1448,7 @@
     <div id="holiday" class="tab-content">
         <div class="tab-header-row">
             <h2 class="section-title">🏕️ Holiday Meals</h2>
-            <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
+            <button class="reset-top-btn" onclick="resetSingleWeek('holiday')">Reset</button>
         </div>
 
         <div class="shopping-card" id="shop_holiday">
@@ -1674,7 +1694,7 @@
     <div id="dessert" class="tab-content">
         <div class="tab-header-row">
             <h2 class="section-title">🍞 Bread & Sourdough</h2>
-            <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
+            <button class="reset-top-btn" onclick="resetSingleWeek('dessert')">Reset</button>
         </div>
 
         <h2 class="section-title" style="margin-bottom:0.75rem;">Air Fryer Bread Recipes</h2>
@@ -1841,7 +1861,8 @@
                     <ul>
                         <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i1"><span>150g Self-Raising Flour (+ rolling)</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="bread_d6_i2"><span>145g Natural Greek-Style Yogurt (or thick soya yogurt)</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i3"><span>2 tsp Olive/Veg Oil + ½ tsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i3"><span>2 tsp Olive/Veg Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i3b"><span>½ tsp Honey</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
@@ -2308,22 +2329,7 @@
     }
 
     function showNetworkToast(message) {
-        let toast = document.getElementById('network_toast');
-        if (!toast) {
-            toast = document.createElement('div');
-            toast.id = 'network_toast';
-            toast.style.cssText = `
-                position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
-                background: var(--nav-bg); color: #fff; padding: 0.5rem 1rem;
-                border-radius: 20px; font-size: 0.8rem; font-weight: 600;
-                z-index: 3000; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-                transition: opacity 0.3s ease; opacity: 0; pointer-events: none;
-            `;
-            document.body.appendChild(toast);
-        }
-        toast.textContent = message;
-        toast.style.opacity = '1';
-        setTimeout(() => { toast.style.opacity = '0'; }, 2500);
+        showToast(message);
     }
 
     window.addEventListener('online', () => showNetworkToast('Back online 🌐'));
@@ -2337,41 +2343,41 @@
 
     function openAirFryerCheat() {
         triggerHaptic();
-        document.getElementById('air_fryer_modal').classList.add('active');
+        openModal('air_fryer_modal');
         calculateAirFryer();
     }
 
     function closeAirFryerCheat(event) {
-        document.getElementById('air_fryer_modal').classList.remove('active');
+        closeModal('air_fryer_modal');
     }
 
     function openCookingCheat() {
         triggerHaptic();
-        document.getElementById('cooking_modal').classList.add('active');
+        openModal('cooking_modal');
         calculateRiceWater();
     }
 
     function closeCookingCheat(event) {
-        document.getElementById('cooking_modal').classList.remove('active');
+        closeModal('cooking_modal');
     }
 
     function openSauceCheat() {
         triggerHaptic();
-        document.getElementById('sauce_modal').classList.add('active');
+        openModal('sauce_modal');
     }
 
     function closeSauceCheat(event) {
-        document.getElementById('sauce_modal').classList.remove('active');
+        closeModal('sauce_modal');
     }
 
     function openOvenCheat() {
         triggerHaptic();
-        document.getElementById('oven_modal').classList.add('active');
+        openModal('oven_modal');
         calculateAirFryer();
     }
 
     function closeOvenCheat(event) {
-        document.getElementById('oven_modal').classList.remove('active');
+        closeModal('oven_modal');
     }
 
     const GAS_TO_CONVENTIONAL = {
@@ -2499,12 +2505,14 @@
         contents.forEach(content => content.classList.remove('active'));
 
         const buttons = document.querySelectorAll('.tab-btn');
-        buttons.forEach(btn => btn.classList.remove('active'));
+        buttons.forEach(btn => { btn.classList.remove('active'); btn.removeAttribute('aria-current'); });
 
         document.getElementById(weekId).classList.add('active');
         element.classList.add('active');
-        
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        element.setAttribute('aria-current', 'page');
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
 
     function toggleCard(cardId) {
@@ -2514,13 +2522,14 @@
             card.classList.toggle('open');
             const isOpen = card.classList.contains('open');
             localStorage.setItem('collapse_' + cardId, isOpen);
+            card.querySelectorAll('[aria-expanded]').forEach(h => h.setAttribute('aria-expanded', String(isOpen)));
         }
     }
 
     const DAY_NAMES = { d1: 'Mon', d2: 'Tue', d3: 'Wed', d4: 'Thu', d5: 'Fri', d6: 'Sat', d7: 'Sun', d8: 'Sun' };
 
     function parseIngredientDetails(rawText) {
-        let cleanText = rawText.replace(/\s*\(.*?\)/g, '').trim();
+        let cleanText = normaliseFractions(rawText).replace(/\s*\(.*?\)/g, '').trim();
         const matchUnit = cleanText.match(/^([\d\.\/]+)\s*(g|kg|ml|l|tbsp|tsp|cup|cups)\b/i);
         let amount = 0;
         let unit = 'g';
@@ -2572,15 +2581,15 @@
 
         let baseName = cleanText
             .replace(/^([\d\.\/]+)\s*(?:g|kg|ml|l|tbsp|tsp|cup|cups|tin|tins|head|heads|bulb|bulbs|x|slice|slices|slices|cloves|clove|bunch)?\b/i, '')
-            .replace(/\b(diced|sliced|cubed|shredded|batons|wedges|thin|grated|cooked and cooled|cooked|beaten)\b/i, '')
+            .replace(/(^|[^-\w])(diced|sliced|cubed|shredded|batons|wedges|thin|grated|cooked and cooled|cooked|beaten)\b(?!-)/i, '$1')
             .trim();
-        baseName = baseName.replace(/\b\w/g, c => c.toUpperCase()) || rawText;
+        baseName = baseName.replace(/\s+/g, ' ').trim().replace(/\b\w/g, c => c.toUpperCase()) || rawText;
         
         return { baseName, amount, unit };
     }
 
     function getNormalizedKey(cat, baseName) {
-        let name = baseName.toLowerCase().trim();
+        let name = baseName.toLowerCase().replace(/\s+/g, ' ').trim();
         
         const map = {
             'baking potato': 'potatoes',
@@ -2610,12 +2619,11 @@
             'banana': 'bananas'
         };
 
-        if (map[name]) {
-            name = map[name];
-        } else {
-            if (name.endsWith('s') && !name.endsWith('ss') && !name.endsWith('pois')) {
-                name = name.slice(0, -1);
-            }
+        if (map[name]) name = map[name];
+        if (name.endsWith('oes')) {
+            name = name.slice(0, -2);            // tomatoes -> tomato, potatoes -> potato
+        } else if (name.endsWith('s') && !name.endsWith('ss') && !name.endsWith('pois')) {
+            name = name.slice(0, -1);
         }
 
         return cat + '_' + name;
@@ -2676,11 +2684,14 @@
     function toggleSelectAll(weekId) {
         triggerHaptic();
         const weekTab = document.getElementById(weekId);
-        const checkboxes = weekTab.querySelectorAll('.meal-card .ing-check');
-        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
-        checkboxes.forEach(cb => {
+        if (!weekTab) return;
+        // The weekly summary ticks are what feed the shopping list.
+        const summary = weekTab.querySelectorAll('.summary-auto-check');
+        const targets = summary.length ? summary : weekTab.querySelectorAll('.meal-card .ing-check');
+        const allChecked = Array.from(targets).every(cb => cb.checked);
+        targets.forEach(cb => {
             cb.checked = !allChecked;
-            localStorage.setItem(cb.id, !allChecked);
+            localStorage.setItem(cb.id, String(!allChecked));
         });
         renderShoppingTab();
     }
@@ -2689,15 +2700,16 @@
         triggerHaptic();
         const menuNames = { week1: 'Quick', week2: 'Comfort', holiday: 'Holiday', dessert: 'Bread' };
         const menuName = menuNames[weekId] || 'Menu';
-        if (confirm(`Reset all checkboxes for ${menuName}?`)) {
-            const weekTab = document.getElementById(weekId);
-            const checkboxes = weekTab.querySelectorAll('.ing-check');
-            checkboxes.forEach(cb => {
-                cb.checked = false;
-                localStorage.removeItem(cb.id);
-            });
-            renderShoppingTab();
-        }
+        const weekTab = document.getElementById(weekId);
+        if (!weekTab) return;
+        const snapshot = snapshotStorage();
+        // Clear both the meal-card ticks and the summary ticks that feed the shopping list.
+        weekTab.querySelectorAll('.ing-check, .summary-auto-check').forEach(cb => {
+            cb.checked = false;
+            localStorage.removeItem(cb.id);
+        });
+        renderShoppingTab();
+        showToast(`${menuName} selections cleared`, 'Undo', () => restoreStorage(snapshot));
     }
 
     function resetStapleGroup(prefix) {
@@ -2940,14 +2952,18 @@
         });
 
         if (!hasItems) {
-            alert('Shopping list is currently empty!');
+            showToast('Shopping list is currently empty');
             return;
         }
 
         if (navigator.share) {
             navigator.share({ title: 'Shopping List', text: textList }).catch(() => {});
         } else {
-            navigator.clipboard.writeText(textList).then(() => alert(`Copied ${itemCount} items to clipboard!`)).catch(() => alert('Failed to copy.'));
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textList).then(() => showToast(`Copied ${itemCount} items to clipboard`)).catch(() => showToast('Couldn’t copy the list'));
+            } else {
+                showToast('Copying isn’t supported here');
+            }
         }
     }
 
@@ -2984,13 +3000,157 @@
 
     function clearAllCheckboxes() {
         triggerHaptic();
-        if (confirm('Reset all checked items, custom items, and clear shopping list?')) {
-            document.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
-            localStorage.clear();
-            applySavedTheme();
-            renderShoppingTab();
-        }
+        const snapshot = snapshotStorage();
+        // Keep the theme and which cards are expanded; clear everything else.
+        Object.keys(snapshot)
+            .filter(k => !/^(theme_mode|collapse_)/.test(k))
+            .forEach(k => localStorage.removeItem(k));
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+        renderShoppingTab();
+        showToast('Shopping list cleared', 'Undo', () => restoreStorage(snapshot));
     }
+
+    // ------------------------------------------------------------------
+    // Additions: toasts + undo, modal handling, accessibility, fractions
+    // ------------------------------------------------------------------
+    let toastTimer = null;
+
+    function showToast(message, actionLabel, onAction, duration) {
+        let toast = document.getElementById('app_toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'app_toast';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            toast.style.cssText = 'position:fixed;left:50%;bottom:calc(80px + var(--sab));transform:translateX(-50%);' +
+                'max-width:calc(100% - 2rem);display:flex;align-items:center;gap:0.75rem;background:var(--nav-bg);' +
+                'color:#fff;padding:0.55rem 1rem;border-radius:20px;font-size:0.85rem;font-weight:600;z-index:3000;' +
+                'box-shadow:0 4px 12px rgba(0,0,0,0.25);transition:opacity 0.3s ease;opacity:0;pointer-events:none;';
+            document.body.appendChild(toast);
+        }
+        toast.textContent = '';
+        const msg = document.createElement('span');
+        msg.textContent = message;
+        toast.appendChild(msg);
+
+        const hasAction = !!(actionLabel && onAction);
+        if (hasAction) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = actionLabel;
+            btn.style.cssText = 'background:none;border:0;color:var(--accent-color);font:inherit;font-weight:800;' +
+                'text-decoration:underline;padding:0.25rem 0.1rem;cursor:pointer;';
+            btn.addEventListener('click', () => {
+                clearTimeout(toastTimer);
+                toast.style.opacity = '0';
+                toast.style.pointerEvents = 'none';
+                onAction();
+            });
+            toast.appendChild(btn);
+        }
+        toast.style.opacity = '1';
+        toast.style.pointerEvents = hasAction ? 'auto' : 'none';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.pointerEvents = 'none';
+        }, duration || (hasAction ? 8000 : 2500));
+    }
+
+    function snapshotStorage() {
+        const snap = {};
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            snap[k] = localStorage.getItem(k);
+        }
+        return snap;
+    }
+
+    function syncCheckboxesFromStorage() {
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            if (cb.id) cb.checked = localStorage.getItem(cb.id) === 'true';
+        });
+    }
+
+    function restoreStorage(snap) {
+        localStorage.clear();
+        Object.keys(snap).forEach(k => localStorage.setItem(k, snap[k]));
+        syncCheckboxesFromStorage();
+        applySavedTheme();
+        renderShoppingTab();
+    }
+
+    let lastFocusBeforeModal = null;
+
+    function openModal(id) {
+        const overlay = document.getElementById(id);
+        if (!overlay) return;
+        lastFocusBeforeModal = document.activeElement;
+        overlay.classList.add('active');
+        const closeBtn = overlay.querySelector('.modal-close');
+        if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal(id) {
+        const overlay = document.getElementById(id);
+        if (!overlay) return;
+        overlay.classList.remove('active');
+        if (lastFocusBeforeModal && lastFocusBeforeModal.focus) lastFocusBeforeModal.focus();
+        lastFocusBeforeModal = null;
+    }
+
+    document.addEventListener('keydown', (e) => {
+        const open = document.querySelector('.modal-overlay.active');
+        if (!open) return;
+        if (e.key === 'Escape') { closeModal(open.id); return; }
+        if (e.key === 'Tab') {                       // keep keyboard focus inside the open dialog
+            const f = open.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+            if (!f.length) return;
+            const first = f[0], last = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+    });
+
+    function enhanceAccessibility() {
+        document.querySelectorAll('.meal-header-clickable, .shopping-header').forEach(h => {
+            const card = h.closest('.meal-card, .shopping-card');
+            h.setAttribute('role', 'button');
+            h.setAttribute('tabindex', '0');
+            h.setAttribute('aria-expanded', String(!!card && card.classList.contains('open')));
+            h.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); }
+            });
+        });
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            const card = overlay.querySelector('.modal-card');
+            const title = overlay.querySelector('.modal-header h2');
+            if (!card) return;
+            card.setAttribute('role', 'dialog');
+            card.setAttribute('aria-modal', 'true');
+            if (title) {
+                title.id = title.id || (overlay.id + '_title');
+                card.setAttribute('aria-labelledby', title.id);
+            }
+        });
+        document.querySelectorAll('.modal-close').forEach(b => b.setAttribute('aria-label', 'Close'));
+        const nav = document.querySelector('.bottom-nav');
+        if (nav) nav.setAttribute('aria-label', 'Main sections');
+        const active = document.querySelector('.tab-btn.active');
+        if (active) active.setAttribute('aria-current', 'page');
+    }
+
+    // "½ tsp", "1½ cups", "1 1/2 cups" -> decimals so quantities parse correctly
+    function normaliseFractions(text) {
+        const FR = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125 };
+        const fmt = (n) => String(+n.toFixed(2));
+        return text
+            .replace(/(\d+)\s*([½¼¾⅓⅔⅛])/g, (_, n, f) => fmt(parseInt(n, 10) + FR[f]))
+            .replace(/[½¼¾⅓⅔⅛]/g, (f) => fmt(FR[f]))
+            .replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, w, a, b) => fmt(parseInt(w, 10) + a / b));
+    }
+
+    document.addEventListener('DOMContentLoaded', enhanceAccessibility);
 </script>
 
 </body>
