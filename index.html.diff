@@ -20,17 +20,255 @@
  
      <style>
          :root {
-@@ -62,8 +65,6 @@
+@@ -28,6 +31,11 @@
+             
+             --sat: env(safe-area-inset-top, 0px);
+             --sab: env(safe-area-inset-bottom, 0px);
++
++            /* Text size: 0.75 = 25% smaller than before. Raise it (e.g. 0.85) to make text bigger.
++               --fs-min stops small labels shrinking below a readable size. */
++            --fs: 0.75;
++            --fs-min: 0.6875rem;
+         }
+ 
+         body.dark-mode {
+@@ -62,8 +70,7 @@
              padding-top: var(--sat);
              padding-bottom: calc(75px + var(--sab));
              line-height: 1.5;
 -            -webkit-user-select: none;
 -            user-select: none;
++            font-size: max(var(--fs-min), calc(1rem * var(--fs)));
              transition: background-color 0.25s ease, color 0.25s ease;
          }
  
-@@ -742,6 +743,25 @@
-             font-size: 0.92rem;
+@@ -91,7 +98,7 @@
+             border: 1px solid rgba(255, 255, 255, 0.25);
+             padding: 0.45rem 0.1rem;
+             border-radius: 8px;
+-            font-size: 0.7rem;
++            font-size: max(var(--fs-min), calc(0.7rem * var(--fs)));
+             font-weight: 600;
+             cursor: pointer;
+             display: flex;
+@@ -133,7 +140,7 @@
+             background: none;
+             border: none;
+             color: #94a3b8;
+-            font-size: 0.75rem;
++            font-size: max(var(--fs-min), calc(0.75rem * var(--fs)));
+             font-weight: 600;
+             padding: 0.4rem 0.1rem;
+             border-radius: 10px;
+@@ -175,7 +182,7 @@
+         }
+ 
+         .section-title {
+-            font-size: 1.25rem;
++            font-size: max(var(--fs-min), calc(1.25rem * var(--fs)));
+             font-weight: 800;
+             margin: 0;
+             color: var(--text-color);
+@@ -191,7 +198,7 @@
+             padding: 0.45rem 0.85rem;
+             border-radius: 8px;
+             cursor: pointer;
+-            font-size: 0.8rem;
++            font-size: max(var(--fs-min), calc(0.8rem * var(--fs)));
+             font-weight: 600;
+             box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+             transition: background-color 0.15s ease;
+@@ -233,7 +240,7 @@
+             padding: 0.6rem 0.75rem;
+             border: 1px solid var(--border-color);
+             border-radius: 8px;
+-            font-size: 0.95rem;
++            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+             outline: none;
+             background-color: var(--subcard-bg);
+             color: var(--text-color);
+@@ -248,7 +255,7 @@
+             padding: 0.6rem 0.5rem;
+             border: 1px solid var(--border-color);
+             border-radius: 8px;
+-            font-size: 0.85rem;
++            font-size: max(var(--fs-min), calc(0.85rem * var(--fs)));
+             outline: none;
+             background-color: var(--subcard-bg);
+             color: var(--text-color);
+@@ -261,7 +268,7 @@
+             padding: 0.6rem 1rem;
+             border-radius: 8px;
+             font-weight: 700;
+-            font-size: 0.9rem;
++            font-size: max(var(--fs-min), calc(0.9rem * var(--fs)));
+             cursor: pointer;
+             transition: background 0.15s ease;
+         }
+@@ -277,7 +284,7 @@
+             padding: 0.5rem 0.85rem;
+             border-radius: 8px;
+             font-weight: 600;
+-            font-size: 0.85rem;
++            font-size: max(var(--fs-min), calc(0.85rem * var(--fs)));
+             cursor: pointer;
+             display: inline-flex;
+             align-items: center;
+@@ -295,7 +302,7 @@
+             border: 1px solid var(--border-color);
+             padding: 0.4rem 0.75rem;
+             border-radius: 6px;
+-            font-size: 0.8rem;
++            font-size: max(var(--fs-min), calc(0.8rem * var(--fs)));
+             font-weight: 600;
+             cursor: pointer;
+             flex-grow: 1;
+@@ -307,7 +314,7 @@
+             border: 1px solid #FCA5A5;
+             padding: 0.4rem 0.75rem;
+             border-radius: 6px;
+-            font-size: 0.8rem;
++            font-size: max(var(--fs-min), calc(0.8rem * var(--fs)));
+             font-weight: 600;
+             cursor: pointer;
+         }
+@@ -322,7 +329,7 @@
+             background: none;
+             border: none;
+             color: #ef4444;
+-            font-size: 1.1rem;
++            font-size: max(var(--fs-min), calc(1.1rem * var(--fs)));
+             font-weight: bold;
+             cursor: pointer;
+             padding: 0 0.4rem;
+@@ -376,7 +383,7 @@
+ 
+         .modal-header h2 {
+             margin: 0;
+-            font-size: 1.15rem;
++            font-size: max(var(--fs-min), calc(1.15rem * var(--fs)));
+             font-weight: 800;
+             color: var(--accent-color);
+         }
+@@ -385,7 +392,7 @@
+             background: none;
+             border: none;
+             color: var(--muted-color);
+-            font-size: 1.5rem;
++            font-size: max(var(--fs-min), calc(1.5rem * var(--fs)));
+             cursor: pointer;
+             line-height: 1;
+             padding: 0;
+@@ -415,20 +422,20 @@
+ 
+         .cheat-title {
+             font-weight: 700;
+-            font-size: 0.95rem;
++            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+         }
+ 
+         .cheat-badge {
+             background-color: var(--accent-color);
+             color: white;
+-            font-size: 0.75rem;
++            font-size: max(var(--fs-min), calc(0.75rem * var(--fs)));
+             font-weight: 700;
+             padding: 0.15rem 0.5rem;
+             border-radius: 12px;
+         }
+ 
+         .cheat-desc {
+-            font-size: 0.85rem;
++            font-size: max(var(--fs-min), calc(0.85rem * var(--fs)));
+             color: var(--muted-color);
+             margin: 0;
+         }
+@@ -456,7 +463,7 @@
+         }
+ 
+         .calc-field label {
+-            font-size: 0.75rem;
++            font-size: max(var(--fs-min), calc(0.75rem * var(--fs)));
+             font-weight: 700;
+             color: var(--muted-color);
+             text-transform: uppercase;
+@@ -466,7 +473,7 @@
+             padding: 0.5rem;
+             border: 1px solid var(--border-color);
+             border-radius: 8px;
+-            font-size: 0.95rem;
++            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+             font-weight: 600;
+             background-color: var(--subcard-bg);
+             color: var(--text-color);
+@@ -495,14 +502,14 @@
+         }
+ 
+         .calc-res-label {
+-            font-size: 0.7rem;
++            font-size: max(var(--fs-min), calc(0.7rem * var(--fs)));
+             color: var(--muted-color);
+             text-transform: uppercase;
+             font-weight: 700;
+         }
+ 
+         .calc-res-value {
+-            font-size: 1.15rem;
++            font-size: max(var(--fs-min), calc(1.15rem * var(--fs)));
+             font-weight: 800;
+             color: var(--accent-color);
+         }
+@@ -534,7 +541,7 @@
+ 
+         .category-card h3 {
+             margin: 0 0 0.5rem 0;
+-            font-size: 0.95rem;
++            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+             color: var(--accent-color);
+             text-transform: uppercase;
+             letter-spacing: 0.03em;
+@@ -558,7 +565,7 @@
+             gap: 0.75rem;
+             width: 100%;
+             cursor: pointer;
+-            font-size: 0.95rem;
++            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+             -webkit-user-select: none;
+             user-select: none;
+         }
+@@ -627,7 +634,7 @@
+ 
+         .shopping-header .section-title {
+             margin: 0;
+-            font-size: 1.05rem;
++            font-size: max(var(--fs-min), calc(1.05rem * var(--fs)));
+         }
+ 
+         .shopping-body {
+@@ -672,7 +679,7 @@
+         }
+ 
+         .meal-title {
+-            font-size: 1.02rem;
++            font-size: max(var(--fs-min), calc(1.02rem * var(--fs)));
+             font-weight: 700;
+             margin: 0;
+             line-height: 1.35;
+@@ -711,7 +718,7 @@
+             padding: 0.75rem;
+             margin-top: 0.75rem;
+             margin-bottom: 0.75rem;
+-            font-size: 0.88rem;
++            font-size: max(var(--fs-min), calc(0.88rem * var(--fs)));
+             color: var(--box-text);
+             -webkit-user-select: text;
+             user-select: text;
+@@ -739,9 +746,38 @@
+         .instructions-list li {
+             display: list-item;
+             margin-bottom: 0.5rem;
+-            font-size: 0.92rem;
++            font-size: max(var(--fs-min), calc(0.92rem * var(--fs)));
              line-height: 1.45;
          }
 +
@@ -52,10 +290,20 @@
 +                scroll-behavior: auto !important;
 +            }
 +        }
++
++        /* iOS Safari zooms the page when you focus a field whose text is under 16px,
++           so keep fields at 16px on iOS only. */
++        @supports (-webkit-touch-callout: none) {
++            .add-extra-input, .add-extra-select, .calc-input, .calc-select { font-size: 16px; }
++        }
++        /* Smaller glyphs, same-size tap targets (negative margins keep the layout unchanged). */
++        .modal-close { padding: 0.65rem; margin: -0.65rem; border-radius: 10px; }
++        .modal-card:focus { outline: none; }
++        .delete-item-btn { padding: 0.65rem 0.5rem; margin-block: -0.65rem; }
      </style>
  </head>
  <body>
-@@ -871,7 +891,7 @@
+@@ -871,7 +907,7 @@
      <div id="week1" class="tab-content">
          <div class="tab-header-row">
              <h2 class="section-title">⚡ Quick Meals</h2>
@@ -64,7 +312,7 @@
          </div>
  
          <div class="shopping-card" id="shop_w1">
-@@ -1136,7 +1156,7 @@
+@@ -1136,7 +1172,7 @@
      <div id="week2" class="tab-content">
          <div class="tab-header-row">
              <h2 class="section-title">🍲 Comfort Meals</h2>
@@ -73,7 +321,7 @@
          </div>
  
          <div class="shopping-card" id="shop_w2">
-@@ -1428,7 +1448,7 @@
+@@ -1428,7 +1464,7 @@
      <div id="holiday" class="tab-content">
          <div class="tab-header-row">
              <h2 class="section-title">🏕️ Holiday Meals</h2>
@@ -82,7 +330,7 @@
          </div>
  
          <div class="shopping-card" id="shop_holiday">
-@@ -1674,7 +1694,7 @@
+@@ -1674,7 +1710,7 @@
      <div id="dessert" class="tab-content">
          <div class="tab-header-row">
              <h2 class="section-title">🍞 Bread & Sourdough</h2>
@@ -91,7 +339,7 @@
          </div>
  
          <h2 class="section-title" style="margin-bottom:0.75rem;">Air Fryer Bread Recipes</h2>
-@@ -1841,7 +1861,8 @@
+@@ -1841,7 +1877,8 @@
                      <ul>
                          <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i1"><span>150g Self-Raising Flour (+ rolling)</span></label></li>
                          <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="bread_d6_i2"><span>145g Natural Greek-Style Yogurt (or thick soya yogurt)</span></label></li>
@@ -101,7 +349,7 @@
                      </ul>
                  </div>
                  <div class="instructions-list">
-@@ -2308,22 +2329,7 @@
+@@ -2308,22 +2345,7 @@
      }
  
      function showNetworkToast(message) {
@@ -125,7 +373,7 @@
      }
  
      window.addEventListener('online', () => showNetworkToast('Back online 🌐'));
-@@ -2337,41 +2343,41 @@
+@@ -2337,41 +2359,41 @@
  
      function openAirFryerCheat() {
          triggerHaptic();
@@ -175,7 +423,7 @@
      }
  
      const GAS_TO_CONVENTIONAL = {
-@@ -2499,12 +2505,14 @@
+@@ -2499,12 +2521,14 @@
          contents.forEach(content => content.classList.remove('active'));
  
          const buttons = document.querySelectorAll('.tab-btn');
@@ -193,7 +441,7 @@
      }
  
      function toggleCard(cardId) {
-@@ -2514,13 +2522,14 @@
+@@ -2514,13 +2538,14 @@
              card.classList.toggle('open');
              const isOpen = card.classList.contains('open');
              localStorage.setItem('collapse_' + cardId, isOpen);
@@ -209,7 +457,7 @@
          const matchUnit = cleanText.match(/^([\d\.\/]+)\s*(g|kg|ml|l|tbsp|tsp|cup|cups)\b/i);
          let amount = 0;
          let unit = 'g';
-@@ -2572,15 +2581,15 @@
+@@ -2572,15 +2597,15 @@
  
          let baseName = cleanText
              .replace(/^([\d\.\/]+)\s*(?:g|kg|ml|l|tbsp|tsp|cup|cups|tin|tins|head|heads|bulb|bulbs|x|slice|slices|slices|cloves|clove|bunch)?\b/i, '')
@@ -228,7 +476,7 @@
          
          const map = {
              'baking potato': 'potatoes',
-@@ -2610,12 +2619,11 @@
+@@ -2610,12 +2635,11 @@
              'banana': 'bananas'
          };
  
@@ -246,7 +494,7 @@
          }
  
          return cat + '_' + name;
-@@ -2676,11 +2684,14 @@
+@@ -2676,11 +2700,14 @@
      function toggleSelectAll(weekId) {
          triggerHaptic();
          const weekTab = document.getElementById(weekId);
@@ -265,7 +513,7 @@
          });
          renderShoppingTab();
      }
-@@ -2689,15 +2700,16 @@
+@@ -2689,15 +2716,16 @@
          triggerHaptic();
          const menuNames = { week1: 'Quick', week2: 'Comfort', holiday: 'Holiday', dessert: 'Bread' };
          const menuName = menuNames[weekId] || 'Menu';
@@ -291,7 +539,7 @@
      }
  
      function resetStapleGroup(prefix) {
-@@ -2940,14 +2952,18 @@
+@@ -2940,14 +2968,18 @@
          });
  
          if (!hasItems) {
@@ -312,7 +560,7 @@
          }
      }
  
-@@ -2984,13 +3000,157 @@
+@@ -2984,13 +3016,158 @@
  
      function clearAllCheckboxes() {
          triggerHaptic();
@@ -345,10 +593,10 @@
 +            toast.setAttribute('aria-live', 'polite');
 +            toast.style.cssText = 'position:fixed;left:50%;bottom:calc(80px + var(--sab));transform:translateX(-50%);' +
 +                'max-width:calc(100% - 2rem);display:flex;align-items:center;gap:0.75rem;background:var(--nav-bg);' +
-+                'color:#fff;padding:0.55rem 1rem;border-radius:20px;font-size:0.85rem;font-weight:600;z-index:3000;' +
++                'color:#fff;padding:0.55rem 1rem;border-radius:20px;font-size:max(var(--fs-min), calc(0.85rem * var(--fs)));font-weight:600;z-index:3000;' +
 +                'box-shadow:0 4px 12px rgba(0,0,0,0.25);transition:opacity 0.3s ease;opacity:0;pointer-events:none;';
 +            document.body.appendChild(toast);
-+        }
+         }
 +        toast.textContent = '';
 +        const msg = document.createElement('span');
 +        msg.textContent = message;
@@ -385,7 +633,7 @@
 +            snap[k] = localStorage.getItem(k);
 +        }
 +        return snap;
-+    }
+     }
 +
 +    function syncCheckboxesFromStorage() {
 +        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
@@ -408,8 +656,8 @@
 +        if (!overlay) return;
 +        lastFocusBeforeModal = document.activeElement;
 +        overlay.classList.add('active');
-+        const closeBtn = overlay.querySelector('.modal-close');
-+        if (closeBtn) closeBtn.focus();
++        const card = overlay.querySelector('.modal-card');
++        if (card) { card.setAttribute('tabindex', '-1'); card.focus(); }   // focus the dialog itself
 +    }
 +
 +    function closeModal(id) {
@@ -428,9 +676,10 @@
 +            const f = open.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
 +            if (!f.length) return;
 +            const first = f[0], last = f[f.length - 1];
-+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
++            const dialog = open.querySelector('.modal-card');
++            if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { e.preventDefault(); last.focus(); }
 +            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-         }
++        }
 +    });
 +
 +    function enhanceAccessibility() {
@@ -469,7 +718,7 @@
 +            .replace(/(\d+)\s*([½¼¾⅓⅔⅛])/g, (_, n, f) => fmt(parseInt(n, 10) + FR[f]))
 +            .replace(/[½¼¾⅓⅔⅛]/g, (f) => fmt(FR[f]))
 +            .replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, w, a, b) => fmt(parseInt(w, 10) + a / b));
-     }
++    }
 +
 +    document.addEventListener('DOMContentLoaded', enhanceAccessibility);
  </script>
