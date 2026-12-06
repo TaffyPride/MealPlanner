@@ -483,7 +483,7 @@
             border-radius: 8px;
             padding: 0.65rem;
             display: flex;
-            justify-style: space-around;
+            justify-content: space-around;
             align-items: center;
             text-align: center;
             margin-top: 0.25rem;
@@ -862,7 +862,7 @@
             </div>
         </div>
         <div id="shopping_empty" class="empty-state">
-            No items selected. Select ingredients from Quick, Comfort, Holiday, Dessert, staple items, or add custom items above!
+            No items selected. Select ingredients from Quick, Comfort, Holiday, Bread, staple items, or add custom items above!
         </div>
     </div>
 
@@ -912,7 +912,7 @@
         <div class="meal-card" id="card_w1_d1">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d1')">
-                    <h3 class="meal-title">1. Crispy Air-Fried Chicken Thighs with Steamed Rice & Peas</h3>
+                    <h3 class="meal-title">1. 15-Minute Smash-Meatball & Rich Tomato Spaghetti</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -920,21 +920,23 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d1_i1"><span>300g Chicken Thighs</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i2"><span>150g White Rice</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d1_i3"><span>150g Frozen Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i4"><span>1 tbsp Oil</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i5"><span>Salt</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i6"><span>Pepper</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i7"><span>Garlic Powder</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d1_i1"><span>250g Beef Mince</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i2"><span>150g Spaghetti</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i3"><span>300g Chopped Tomatoes</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d1_i4"><span>75g Frozen Sofritto</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i5"><span>1 Beef Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i6"><span>1.5 tsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i7"><span>6g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d1_i8"><span>50g Mushrooms (optional)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i9"><span>Salt & Pepper</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Prep Chicken:</strong> Pat 300g chicken thighs completely dry with kitchen towel. Rub evenly with 1 tbsp cooking oil, 1 tsp garlic powder, salt, and black pepper.</li>
-                        <li><strong>Air Fry Chicken:</strong> Place the chicken thighs in Zone 1 (Air Fry @ 200°C for 18–20 minutes) flipping them halfway through to ensure an extra-crispy skin.</li>
-                        <li><strong>Cook Rice:</strong> Rinse 150g white rice under cold water until it runs clear. Combine in a saucepan with 300ml cold water and a pinch of salt. Bring to a rolling boil over medium-high heat, cover tightly with a lid, reduce heat to the lowest setting, and simmer for 10 minutes. Turn off the heat and leave covered to steam for 5 more minutes.</li>
-                        <li><strong>Steam Veg:</strong> Steam or boil 150g frozen peas for 4–5 minutes until tender. Fluff the rice with a fork and serve alongside the crispy chicken and hot vegetables.</li>
+                        <li><strong>Air Fry Meatballs:</strong> Season 250g beef mince with salt and pepper, roll into plain meatballs, and place in Zone 1 (Air Fry @ 190°C for 8–10 minutes), shaking halfway through.</li>
+                        <li><strong>Boil Spaghetti:</strong> Boil 150g spaghetti in salted water for 10–12 minutes until al dente, then drain.</li>
+                        <li><strong>Make Rich Tomato Sauce:</strong> Fry 75g frozen sofritto (and optional 50g sliced mushrooms) in a pan for 3 minutes. Add 300g chopped tomatoes, 75ml water, ¾ crumbled beef stock cube, 1½ tsp honey (or 1 tsp sugar to balance tartness), and 6g (1½ tsp) beef gravy granules. Simmer for 7–8 minutes until thick and glossy.</li>
+                        <li><strong>Combine & Serve:</strong> Toss the drained spaghetti and air-fried meatballs straight into the rich tomato sauce to coat evenly.</li>
                     </ol>
                 </div>
             </div>
@@ -945,7 +947,7 @@
         <div class="meal-card" id="card_w1_d2">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d2')">
-                    <h3 class="meal-title">2. Broccoli, Bacon & Cheese Pasta Bake</h3>
+                    <h3 class="meal-title">2. Crispy Diced Chicken & Sticky Honey-Soy Rice</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -953,22 +955,20 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i1"><span>150g Pasta</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i2"><span>15g Plain Flour</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d2_i3"><span>100g Bacon</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d2_i4"><span>150g Broccoli</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i5"><span>100g Cheese</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i6"><span>15g Butter</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i7"><span>200ml Milk</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i8"><span>2 tsp Lea & Perrins</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i1"><span>255g Frozen Diced Chicken</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i2"><span>135g White Rice</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i3"><span>120g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i4"><span>1.5 tbsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i5"><span>1.5 tbsp Soy Sauce</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i6"><span>1 tsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i7"><span>Salt & Pepper</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Boil Pasta & Broccoli:</strong> Bring a large pot of salted water to a boil. Add 150g pasta and cook for 5 minutes. Chop 150g broccoli into small florets, add them into the boiling pasta water for the final 3 minutes of cooking, then drain thoroughly.</li>
-                        <li><strong>Fry Bacon:</strong> Dice 100g bacon and fry in a pan over medium heat for about 5 minutes until crispy and golden brown. Set aside.</li>
-                        <li><strong>Make Cheese Sauce:</strong> In a saucepan, melt 15g butter over medium heat. Stir in 15g plain flour and cook for 1 minute, stirring constantly. Gradually whisk in 200ml milk a little at a time to prevent lumps, stirring until smooth and thickened. Turn off the heat and stir in 2 tsp Lea & Perrins and 70g of cheddar cheese until fully melted and smooth.</li>
-                        <li><strong>Assemble & Bake:</strong> Combine the cooked pasta, broccoli, and crispy bacon with the cheese sauce in an ovenproof or air-fryer safe dish. Scatter the remaining 30g cheddar cheese over the top. Place the dish in Zone 1 (Air Fry @ 180°C for 6–8 minutes) until the cheese is bubbling and golden brown.</li>
+                        <li><strong>Air Fry Chicken:</strong> Toss 255g frozen diced chicken in a splash of oil, salt, and pepper. Place in Zone 1 (Air Fry @ 190°C for 12–14 minutes), shaking at 7 minutes until golden and crisp.</li>
+                        <li><strong>Boil Rice & Peas:</strong> Boil 135g white rice for 10–12 minutes, throwing 120g frozen peas into the boiling water for the final 3 minutes.</li>
+                        <li><strong>Glaze & Serve:</strong> Drain the rice and peas well, return to the pan off the heat, and toss together with the crispy chicken, 1½ tbsp honey, and 1½ tbsp dark soy sauce until sticky and coated.</li>
                     </ol>
                 </div>
             </div>
@@ -979,7 +979,7 @@
         <div class="meal-card" id="card_w1_d3">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d3')">
-                    <h3 class="meal-title">3. Chicken & Mixed Veg Egg Fried Rice</h3>
+                    <h3 class="meal-title">3. Lincolnshire Sausage & Mushroom-Onion Pasta</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -987,19 +987,20 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d3_i1"><span>300g Chicken Thighs</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i2"><span>150g White Rice</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i3"><span>15ml Soy Sauce</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d3_i4"><span>2 Eggs</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d3_i5"><span>150g Frozen Mixed Veg</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d3_i1"><span>4 Pork Sausages</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i2"><span>150g Pasta (Quick-Cook Fusilli or Rigatoni)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d3_i3"><span>100g Mushrooms</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d3_i4"><span>60g Frozen Red Onion</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i5"><span>11g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i6"><span>1 tsp Oil</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Cook Chicken:</strong> Dice 300g chicken thighs into small bite-sized pieces. Place them in Zone 1 (Air Fry @ 190°C for 12 minutes) until golden brown and cooked through. Remove and set aside.</li>
-                        <li><strong>Scramble Eggs:</strong> In a skillet or pan on the hob, heat a tiny splash of oil, pour in 2 beaten eggs, and scramble quickly until just set. Break them up into small pieces with a spatula.</li>
-                        <li><strong>Stir-Fry Rice & Veg:</strong> Add 150g frozen mixed vegetables and 150g cold cooked white rice straight into the pan with the eggs. Increase heat to high and stir-fry vigorously for 3–4 minutes, breaking up any clumps of rice.</li>
-                        <li><strong>Combine & Finish:</strong> Toss the cooked chicken back into the skillet along with 15ml soy sauce. Toss everything together over high heat for 2 minutes until piping hot and evenly coated, then serve.</li>
+                        <li><strong>Air Fry Sausages:</strong> Place 4 Lincolnshire sausages in Zone 1 (Air Fry @ 180°C for 12 minutes) until browned and cooked through, then slice into coins.</li>
+                        <li><strong>Boil Pasta:</strong> Boil 150g quick-cook fusilli (3–5 minutes) or rigatoni (10–12 minutes) in salted water, then drain.</li>
+                        <li><strong>Make Mushroom & Onion Gravy:</strong> Fry 60g frozen red onion and 100g sliced mushrooms in a splash of oil for 5 minutes until softened. Whisk in 225ml water and 11g (1½ tbsp) beef gravy granules, then simmer for 3 minutes until glossy.</li>
+                        <li><strong>Combine & Serve:</strong> Toss the drained pasta and sliced sausage coins straight into the rich mushroom-onion gravy.</li>
                     </ol>
                 </div>
             </div>
@@ -1010,7 +1011,7 @@
         <div class="meal-card" id="card_w1_d4">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d4')">
-                    <h3 class="meal-title">4. Pork Chops, Roast Carrots & Honey Parsnips, Mash & Gravy</h3>
+                    <h3 class="meal-title">4. Air-Fried Lincolnshire Sausages, Chips, Peas & Gravy</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1018,24 +1019,18 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d4_i1"><span>2 Pork Chops</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d4_i2"><span>600g Potato</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d4_i3"><span>150g Parsnip</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d4_i4"><span>2 Carrot</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d4_i5"><span>100g Broccoli</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i6"><span>100g Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i7"><span>40g Butter</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d4_i9"><span>1 tbsp Honey</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d4_i10"><span>1 tbsp Oil</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d4_i11"><span>20g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d4_i1"><span>4 Pork Sausages</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i2"><span>250g Frozen Chips</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i3"><span>120g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d4_i4"><span>15g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i5"><span>60g Frozen Red Onion</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Air Fry Pork Chops:</strong> Season 2 pork chops generously with salt and pepper. Place the pork chops flat into Zone 1 (Roast @ 190°C for 12–14 minutes), turning the chops over halfway through to cook evenly. Rest chops for 3 minutes before serving.</li>
-                        <li><strong>Roast Veg in Air Fryer:</strong> Peel and slice 2 carrots and 150g parsnips into batons. Toss in 1 tbsp oil, 1 tbsp honey, salt, and pepper. Place in Zone 2 (Roast @ 180°C for 12–15 minutes) to cook until tender and caramelised.</li>
-                        <li><strong>Make Mash:</strong> Peel and cube 600g potatoes, boil in salted water for 15 minutes until tender, and drain. Mash thoroughly with 40g butter, a splash of cooking water if needed, salt, and pepper.</li>
-                        <li><strong>Boil Greens & Gravy:</strong> Boil 100g broccoli and 100g peas for 4 minutes until vibrant and tender. Whisk 20g beef gravy granules into 250ml boiling water and serve alongside.</li>
+                        <li><strong>Air Fry Sausages & Chips:</strong> Place the remaining 4 Lincolnshire sausages in Zone 1 (Air Fry @ 180°C for 14 minutes) alongside 250g frozen chips in Zone 2 (Air Fry @ 200°C for 15 minutes). Start chips 2 minutes earlier if sharing one basket.</li>
+                        <li><strong>Boil Peas:</strong> Boil 120g frozen peas in water for 3 minutes until tender, then drain.</li>
+                        <li><strong>Make Onion Gravy & Serve:</strong> Soften 60g frozen red onion in a small pan for 3 minutes, whisk in 225ml boiling water and 15g (2 tbsp) beef gravy granules, and simmer for 2 minutes until thick. Serve over the sausages, chips, and peas.</li>
                     </ol>
                 </div>
             </div>
@@ -1046,7 +1041,7 @@
         <div class="meal-card" id="card_w1_d5">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d5')">
-                    <h3 class="meal-title">5. Cheesy Sausage, Mash & Onion Gravy Bake</h3>
+                    <h3 class="meal-title">5. Sticky Honey-Soy Beef, Sofritto & Pea Bowl</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1054,21 +1049,19 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d5_i1"><span>4 Pork Sausages</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d5_i2"><span>600g Potato</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d5_i3"><span>2 Onions</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d5_i4"><span>40g Butter</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d5_i6"><span>80g Cheese</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d5_i7"><span>100g Frozen Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i8"><span>20g Gravy Granules</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i9"><span>1tbsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d5_i1"><span>250g Beef Mince</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i2"><span>135g White Rice</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d5_i3"><span>75g Frozen Sofritto</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d5_i4"><span>75g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i5"><span>1.5 tbsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i6"><span>1.5 tbsp Soy Sauce</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Cook Sausages & Potatoes:</strong> Place 4 pork sausages in Zone 1 (Air Fry @ 180°C for 12–14 minutes) until browned and cooked through, then slice into bite-sized pieces. Meanwhile, boil 600g potatoes for 15 minutes and mash with 40g butter and a splash of hot water.</li>
-                        <li><strong>Make Onion Gravy & Peas:</strong> Thinly slice 2 onions (or use 300g frozen diced onion) and fry gently in 1 tbsp oil over medium-low heat for 10–12 minutes until soft and caramelized. Stir in 20g beef gravy granules dissolved in 250ml boiling water and simmer for 2 minutes. Boil or steam 100g frozen peas until tender.</li>
-                        <li><strong>Bake:</strong> Layer the sliced sausages and rich onion gravy at the bottom of an air-fryer safe dish. Spread the creamy mash over the top, scatter 80g grated cheese across the surface, place the dish in Zone 1 (Air Fry @ 190°C for 6–8 minutes) until bubbling and golden, then serve with the peas.</li>
+                        <li><strong>Boil Rice & Peas:</strong> Boil 135g white rice for 10–12 minutes, throwing 75g frozen peas into the boiling water for the final 3 minutes, then drain well.</li>
+                        <li><strong>Brown Beef & Sofritto:</strong> Meanwhile, fry the second 250g pack of beef mince and 75g frozen sofritto together in a pan over medium-high heat for 6–7 minutes until browned, then drain any excess fat.</li>
+                        <li><strong>Glaze & Serve:</strong> Stir 1½ tbsp honey, 1½ tbsp dark soy sauce, and a splash of water into the beef, bubble for 2 minutes until sticky, and serve spooned over the rice and peas.</li>
                     </ol>
                 </div>
             </div>
@@ -1079,7 +1072,7 @@
         <div class="meal-card" id="card_w1_d6">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d6')">
-                    <h3 class="meal-title">6. Traditional Spaghetti Bolognese</h3>
+                    <h3 class="meal-title">6. Bacon Lardon & Mushroom Pasta (2 Sauce Choices)</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1087,27 +1080,20 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d6_i1"><span>250g Beef Mince</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d6_i2"><span>1 Onion</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d6_i3"><span>1 Carrot</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d6_i4"><span>1 clove Garlic</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i5"><span>150g Spaghetti</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i6"><span>1 tin Chopped Tomato</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i7"><span>1 Beef Stock Cube</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i8"><span>300ml Water</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i9"><span>1 tbsp Lea & Perrins</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i10"><span>Salt</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i11"><span>Pepper</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i12"><span>1 tbsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i1"><span>150g Pasta (Quick-Cook Fusilli or Rigatoni)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d6_i2"><span>125g Smoked Lardons</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d6_i3"><span>120g Mushrooms (75g if Opt. 2)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i4"><span>1 Chicken Stock Cube (Opt. 1)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d6_i5"><span>10g Butter (Opt. 1)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i6"><span>100g Chopped Tomatoes (Opt. 2)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i7"><span>Dried Herbs (Opt. 2)</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Prep the Base (Soffritto):</strong> Finely dice the onion (or use 150g frozen diced onion) and carrot. Mince the garlic.</li>
-                        <li><strong>Build the Sauce:</strong> In a skillet over medium heat, brown 250g beef mince with the onion, carrot, and garlic. Stir in 1 tbsp tomato purée and cook for 1 minute. Pour in the 1 tin chopped tomatoes, the 300ml beef stock, and 1 tbsp Lea & Perrins. Season with a good pinch of salt and black pepper.</li>
-                        <li><strong>The Long Simmer:</strong> Bring it to a gentle bubble, then turn the heat down to low. Let it simmer uncovered for 15 to 20 minutes, stirring occasionally. Tip: If it starts looking a little dry while simmering, splash in a tiny bit more water — this ensures you end up with plenty of loose, glossy sauce.</li>
-                        <li><strong>Cook the Pasta:</strong> While the sauce finishes simmering, boil 1.5 litres of salted water and cook 150g spaghetti according to packet instructions (about 9 minutes) until al dente. Drain, reserving a tiny splash of the starchy pasta water.</li>
-                        <li><strong>Combine:</strong> Toss the drained spaghetti directly into the bubbling meat sauce. Pour in that reserved splash of pasta water and toss vigorously for 1 minute so the rich sauce hugs every single strand of spaghetti.</li>
+                        <li><strong>Boil Pasta:</strong> Boil 150g quick-cook fusilli (3–5 minutes) or rigatoni (10–12 minutes) in salted water, saving 100ml of the starchy pasta water before draining.</li>
+                        <li><strong>Option 1 — Chicken Stock Glaze:</strong> Fry 125g bacon lardons for 4–5 minutes until crisp, add 120g sliced mushrooms for 3 minutes, crumble in ¾ chicken stock cube with the 100ml pasta water, bubble for 60 seconds, swirl in 10g butter off the heat, and toss with the pasta.</li>
+                        <li><strong>Option 2 — Tomato & Herb Sauce (Finishes Tin):</strong> Fry 125g bacon lardons for 4–5 minutes, add 75g sliced mushrooms for 2–3 minutes, pour in the remaining 100g chopped tomatoes, ¾ tsp mixed dried herbs, and 100ml pasta water; simmer for 4 minutes and toss with the pasta.</li>
                     </ol>
                 </div>
             </div>
@@ -1118,7 +1104,7 @@
         <div class="meal-card" id="card_w1_d7">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d7')">
-                    <h3 class="meal-title">7. Loaded Bacon & Sweetcorn Jacket Potatoes</h3>
+                    <h3 class="meal-title">7. Crispy Bacon Lardon, Egg & Pea Fried Rice</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1126,18 +1112,19 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d7_i1"><span>2 Baking Potato</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d7_i2"><span>200g Bacon</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i3"><span>150g Sweetcorn</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i4"><span>80g Cheese</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i5"><span>15g Butter</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d7_i1"><span>135g White Rice</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d7_i2"><span>125g Smoked Lardons</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i3"><span>2 Eggs</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i4"><span>75g Frozen Sofritto</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i5"><span>75g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d7_i6"><span>1.5 tbsp Soy Sauce</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Prep:</strong> Take 2 large potatoes, prick all over with a fork. Microwave on HIGH for 6–8 minutes until soft in the middle. Dice the bacon.</li>
-                        <li><strong>Air Fry Jackets:</strong> Rub potato skins with oil and salt. Place one potato in Zone 1 and one in Zone 2 (Air Fry @ 200°C for 18–22 minutes) until insides are fluffy and skins are extra crisp.</li>
-                        <li><strong>Fry Filling & Load:</strong> Fry 200g diced bacon until crisp, then stir in 150g sweetcorn for 2 minutes to warm through. Split open the baked potatoes, mash the insides slightly with 15g butter, and load with the bacon, sweetcorn, and 80g cheese.</li>
+                        <li><strong>Boil Rice & Peas:</strong> Boil 135g white rice for 10 minutes, throwing 75g frozen peas into the water for the final 2 minutes, then drain well.</li>
+                        <li><strong>Crisp Lardons & Sofritto:</strong> Meanwhile, fry the second 125g pack of bacon lardons in a large frying pan for 4 minutes until crisp, then add 75g frozen sofritto and fry for 3 minutes until softened.</li>
+                        <li><strong>Scramble Eggs & Toss:</strong> Push the bacon and sofritto to one side of the pan, pour in 2 beaten eggs, and scramble for 45 seconds until just set. Toss in the drained rice, peas, and 1½ tbsp dark soy sauce over high heat for 2 minutes until piping hot.</li>
                     </ol>
                 </div>
             </div>
@@ -1185,12 +1172,11 @@
 
         <h2 class="section-title" style="margin-bottom:0.75rem;">Meal Instructions</h2>
 
-		<!-- Comfort Meal 1: Creamy Mustard Chicken and Mushrooms -->
-		
+        <!-- Comfort Meal 1: Homemade Meatballs & Spaghetti -->
         <div class="meal-card" id="card_w2_d1">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w2_d1')">
-                    <h3 class="meal-title">1. Creamy Mustard Chicken and Mushrooms with Spring Onion Mash and Peas</h3>
+                    <h3 class="meal-title">1. Homemade Meatballs & Spaghetti in Rich Honey-Bisto Tomato Sauce</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1198,37 +1184,37 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d1_i1"><span>300g Chicken Breast</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d1_i2"><span>600g Potato</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d1_i3"><span>1 Bunch Spring Onions</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d1_i4"><span>150g Mushrooms</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d1_i5"><span>1 clove Garlic</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d1_i6"><span>40g Butter</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i7"><span>15g Plain Flour</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d1_i8"><span>200ml Milk</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i9"><span>1 Chicken Stock Cube</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i10"><span>1 tbsp Wholegrain Mustard</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d1_i11"><span>150g Frozen Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i12"><span>1 tbsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d1_i1"><span>300g Frozen Meatballs (~75% usual count)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i2"><span>150g Spaghetti</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i3"><span>400g Chopped Tomatoes</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d1_i4"><span>75g Frozen Sofritto</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d1_i5"><span>75g Mushrooms</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d1_i6"><span>1 clove Garlic</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i7"><span>1 Beef Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i8"><span>1.5 tsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i9"><span>1.5 tsp Lea & Perrins</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i10"><span>8g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d1_i11"><span>10g Butter</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i12"><span>Dried Herbs</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d1_i13"><span>1 tsp Oil</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Prep & Boil:</strong> Peel and chop 600g potatoes into chunks. Boil in salted water (approx. 1.5 litres) for 15–20 minutes until tender.</li>
-                        <li><strong>Cook Chicken & Veg:</strong> Heat 1 tbsp oil in a frying pan over medium-high heat. Season 300g diced chicken breast with salt and pepper, then fry until golden and cooked through. Add sliced mushrooms and minced garlic, cooking until soft. Remove everything from the pan and set aside in a bowl.</li>
-                        <li><strong>Make the Roux & Sauce:</strong> In the same pan over medium-low heat, melt 15g of the butter, stir in 15g plain flour for 1 minute, then gradually whisk in 200ml milk and 50ml water until smooth and thickened. Crumble in half a chicken stock cube and stir in 1 tbsp wholegrain mustard.</li>
-                        <li><strong>Combine, Mash & Serve:</strong> Return the cooked chicken, mushrooms, and any resting juices back into the rich sauce and simmer until piping hot. Drain potatoes, mash with the remaining butter and sliced spring onions, and serve alongside the peas (boiled or microwaved with 2 tbsp water).</li>
+                        <li><strong>Air Fry Meatballs:</strong> Place ~75% of your usual meatball count into Zone 1 (Air Fry @ 180°C for 12–15 minutes from frozen, or 8–10 minutes thawed), shaking halfway through.</li>
+                        <li><strong>Boil Spaghetti:</strong> Boil 135g–150g dry spaghetti in salted water for 10–12 minutes until al dente, reserving 30ml–45ml of the starchy pasta water before draining.</li>
+                        <li><strong>Make Honey-Bisto Tomato Sauce:</strong> Fry 75g frozen sofritto, 75g sliced mushrooms, and 1 chopped garlic clove in 5ml (1 tsp) oil for 4 minutes. Add 400g chopped tomatoes, 175ml–200ml water, 1 crumbled beef stock cube, ¾ tsp mixed dried herbs, 7.5ml (1½ tsp) Lea & Perrins, 7.5ml (1½ tsp) honey, and 6g–10g (1½–3 tsp) beef gravy granules mixed into a smooth paste with cold water; simmer for 8–10 minutes.</li>
+                        <li><strong>Finish & Toss:</strong> Swirl 10g butter into the sauce off the heat, then toss together with the drained spaghetti, reserved pasta water, and air-fried meatballs.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Comfort Meal 2: Sausages and Onion Gravy -->
-		
+        <!-- Comfort Meal 2: Cheesy Beef, Mushroom, Pea & Honey-Bisto Ragu Pasta Bake -->
         <div class="meal-card" id="card_w2_d2">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w2_d2')">
-                    <h3 class="meal-title">2. Sausages & Homemade Onion Gravy with Spinach Mash & Roasted Carrots</h3>
+                    <h3 class="meal-title">2. Cheesy Beef, Mushroom, Pea & Honey-Bisto Ragu Pasta Bake</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1236,35 +1222,35 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d2_i1"><span>4 Sausages</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d2_i2"><span>2 Onions</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d2_i3"><span>2 Carrot</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d2_i4"><span>600g Potato</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d2_i5"><span>100g Baby Spinach</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d2_i5_b"><span>40g Butter</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i6"><span>1 Beef Stock Cube</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i7"><span>1 tbsp Balsamic Vinegar</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i8"><span>1 tbsp Redcurrant Jelly</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i9"><span>1 tbsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d2_i1"><span>250g Beef Mince</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i2"><span>75g Pasta (Rigatoni)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i3"><span>500g Passata</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d2_i4"><span>75g Frozen Sofritto</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d2_i5"><span>40g Mushrooms</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d2_i6"><span>45g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d2_i7"><span>45g Cheddar Cheese</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i8"><span>1 Beef Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i9"><span>1.5 tsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i10"><span>1.5 tsp Lea & Perrins</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i11"><span>6g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d2_i12"><span>Dried Herbs</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Roast Carrots:</strong> Peel and cut 300g carrots into batons, toss with 1 tbsp oil, salt, and pepper, and roast at 200°C for 20–25 minutes.</li>
-                        <li><strong>Cook Sausages & Onions:</strong> Place 4 sausages in a frying pan or oven tray and cook until browned and thoroughly cooked. In a separate pan, slice and fry 2 onions (or use 300g frozen diced onion) gently until soft and caramelised.</li>
-                        <li><strong>Make Gravy:</strong> Dissolve 1 beef stock cube in 150ml boiling water. Add 1 tbsp balsamic vinegar, 1 tbsp redcurrant jelly, and the beef stock directly to the onions. Simmer until rich and glossy.</li>
-                        <li><strong>Mash & Serve:</strong> Boil 600g potatoes in salted water for 15 minutes until tender, then mash them incorporating 40g butter and 100g fresh baby spinach until it wilts into the hot mash. Serve the sausages smothered in the onion gravy, with the roasted carrots and spinach mash on the side.</li>
+                        <li><strong>Par-Boil Rigatoni:</strong> Boil 75g dry rigatoni 2 minutes short of packet time (10–11 minutes), reserving 30ml pasta water before draining.</li>
+                        <li><strong>Make Honey-Bisto Ragu:</strong> Brown 250g mince with 75g frozen sofritto, 40g diced mushrooms, and 45g frozen peas for 6–7 minutes. Stir in 500g passata, 30ml pasta water, ¾ crumbled beef stock cube, ¾ tsp mixed dried herbs, 7.5ml (1½ tsp) Lea & Perrins, 7.5ml (1½ tsp) honey, and 6g (1½ tsp) beef gravy granules; simmer for 7–8 minutes.</li>
+                        <li><strong>Assemble & Air Fry:</strong> Toss the pasta into the rich ragu, divide between 2 small foil trays, scatter 40g–45g grated cheddar over the top, and place in Zone 1 (Air Fry @ 180°C for 5–7 minutes) until golden and bubbling.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Comfort Meal 3: Bacon and Mushroom Risotto -->
-		
+        <!-- Comfort Meal 3: Crispy Diced Chicken, Chips & Extra-Thick Honey-Soy Sauce -->
         <div class="meal-card" id="card_w2_d3">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w2_d3')">
-                    <h3 class="meal-title">3. Bacon and Mushroom Risotto with Peas, Leeks and Italian Style Cheese</h3>
+                    <h3 class="meal-title">3. Crispy Diced Chicken, Chips & Extra-Thick Honey-Soy Sauce</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1272,33 +1258,34 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d3_i1"><span>150g Smoked Lardons</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d3_i2"><span>1 clove Garlic</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d3_i3"><span>180g Risotto Rice</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d3_i4"><span>1 Vegetable Stock Cube</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d3_i5"><span>1 Leek</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d3_i6"><span>150g Mushrooms</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d3_i7"><span>100g Frozen Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d3_i8"><span>50g Grated Hard Italian Cheese</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d3_i1"><span>255g Frozen Diced Chicken</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d3_i2"><span>250g Frozen Chips</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d3_i3"><span>100g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d3_i4"><span>1 Chicken Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d3_i5"><span>1 tbsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d3_i6"><span>1 tbsp Soy Sauce</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d3_i7"><span>1 tsp Rice Vinegar</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d3_i8"><span>15g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d3_i9"><span>4g Butter</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d3_i10"><span>1 tsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d3_i11"><span>Salt & Pepper</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Crisp the Bacon:</strong> In a large pan or saucepan, fry 150g smoked lardons until crisp. Remove with a slotted spoon (leave the fat in the pan) and set aside.</li>
-                        <li><strong>Start Risotto Base:</strong> In the same pan, soften a chopped leek, 150g sliced mushrooms, and 1 minced garlic clove. Add 180g risotto rice and stir for 1 minute until translucent.</li>
-                        <li><strong>Cook the Rice:</strong> Dissolve 1 vegetable stock cube in 600ml warm water. Gradually add the stock to the rice a ladle at a time, stirring continuously and letting it absorb before adding the next, until the rice is creamy and tender (about 20–25 minutes). Stir in 100g peas and a splash of water for the last few minutes if needed.</li>
-                        <li><strong>Finish & Serve:</strong> Stir half the crispy bacon and a generous handful of 50g grated Italian cheese into the risotto. Top with the remaining bacon and extra cheese to serve.</li>
+                        <li><strong>Air Fry Chicken & Chips:</strong> Toss 250g–255g frozen diced chicken in 5ml (1 tsp) oil, salt, and pepper, spread in a single layer in Zone 1 (Air Fry @ 190°C for 12–14 minutes, shaking at 7 minutes). Cook 225g–260g frozen chips in Zone 2 (Air Fry @ 200°C for 15–18 minutes).</li>
+                        <li><strong>Boil Peas:</strong> Boil 80g–110g frozen peas in water for 3 minutes until tender, then drain.</li>
+                        <li><strong>Make Extra-Thick Honey-Soy Sauce:</strong> Simmer 225ml water, 1 chicken stock cube, 15ml (1 tbsp) honey, 15ml (1 tbsp) dark soy sauce, and 5ml (1 tsp) white rice vinegar. Whisk in 14g–15g (3½–4 level tsp) gravy granules mixed with 20ml cold water, boil for 60–90 seconds until thick and spoon-coating, then swirl in 4g butter off the heat.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Comfort Meal 4: Philly Cheesesteak Inspired Beef Rice Bowl -->
-		
+        <!-- Comfort Meal 4: Lincolnshire Sausages, Mash & Mushroom-Onion Gravy -->
         <div class="meal-card" id="card_w2_d4">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w2_d4')">
-                    <h3 class="meal-title">4. Philly Cheesesteak Inspired Beef Rice Bowl with Bell Pepper, Mushrooms & Onion</h3>
+                    <h3 class="meal-title">4. Lincolnshire Sausages, Mash & Mushroom-Onion Gravy</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1306,33 +1293,34 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d4_i1"><span>150g White Rice</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d4_i2"><span>1 Onion</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d4_i3"><span>1 Bell Pepper</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d4_i4"><span>150g Mushrooms</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d4_i5"><span>1 clove Garlic</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d4_i6"><span>1 Beef Stock Cube</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d4_i7"><span>250g Beef Mince</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d4_i8"><span>1 tbsp Worcestershire Sauce</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d4_i9"><span>80g Mature Cheddar Cheese</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d4_i1"><span>4 Pork Sausages</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d4_i2"><span>500g Potatoes</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d4_i3"><span>90g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d4_i4"><span>60g Frozen Red Onion</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d4_i5"><span>40g Mushrooms</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d4_i6"><span>15g Butter</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d4_i7"><span>30ml Milk</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d4_i8"><span>1 Beef Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d4_i9"><span>1.5 tsp Lea & Perrins</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d4_i10"><span>11g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d4_i11"><span>1 tsp Oil</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Cook Rice:</strong> Rinse 150g white rice, combine with 300ml cold water and a pinch of salt in a saucepan, bring to a boil, cover tightly, reduce to lowest heat for 10 minutes, then rest off the heat for 5 minutes.</li>
-                        <li><strong>Sauté Veg:</strong> Slice 1 onion (or use 150g frozen diced onion), 1 bell pepper, and 150g mushrooms. Fry them in a hot pan with a little oil until caramelised and tender. Add 1 minced garlic clove towards the end.</li>
-                        <li><strong>Cook Beef:</strong> Add 250g beef mince to the pan, browning it thoroughly. Stir in 50ml water mixed with half a beef stock cube, and 1 tbsp Worcestershire sauce. Let it reduce slightly into a rich coating sauce.</li>
-                        <li><strong>Assemble:</strong> Spoon the rice into bowls, top with the cheesy Philly-style beef and vegetable mix, and scatter over 80g grated cheddar cheese (it will melt from the heat of the meat).</li>
+                        <li><strong>Air Fry Sausages:</strong> Place 4 Lincolnshire sausages (~227g) on foil in Zone 1 (Air Fry @ 180°C for 14–16 minutes), turning halfway through.</li>
+                        <li><strong>Make Mash & Peas:</strong> Peel and cut 500g loose jacket potatoes into even chunks, boil for 15–18 minutes until tender, drain, and mash with 15g butter, 25ml–30ml whole milk, and optional 20g grated cheddar or herbs. Boil 90g frozen peas for 3 minutes.</li>
+                        <li><strong>Make Mushroom-Onion Gravy:</strong> Fry 60g frozen red onion and 40g sliced mushrooms in 5ml (1 tsp) oil for 5 minutes. Add 225ml water, ¾ crumbled beef stock cube, 7.5ml (1½ tsp) Lea & Perrins, and 11g (1½ tbsp) beef gravy granules; simmer for 4–5 minutes until glossy and serve over the sausages and mash.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Comfort Meal 5: Hunter's Chicken with Maris Piper Mash & Greens -->
+        <!-- Comfort Meal 5: Tomato, Mushroom & Lincolnshire Sausage Pasta -->
         <div class="meal-card" id="card_w2_d5">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w2_d5')">
-                    <h3 class="meal-title">5. Hunter’s Chicken with Maris Piper Mash, Tenderstem Broccoli & Peas</h3>
+                    <h3 class="meal-title">5. Tomato, Mushroom & Lincolnshire Sausage Pasta</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1340,34 +1328,31 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d5_i1"><span>300g Chicken Breast</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d5_i2"><span>100g Smoked Bacon Lardons</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d5_i3"><span>600g Potatoes (Maris Piper)</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d5_i4"><span>150g Tenderstem Broccoli</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d5_i5"><span>100g Frozen Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d5_i6"><span>70g Cheddar Cheese</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d5_i7"><span>40g Butter</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d5_i9"><span>3 tbsp HP Honey BBQ Sauce</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d5_i10"><span>1 tbsp Oil</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d5_i11"><span>20g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d5_i1"><span>4 Pork Sausages</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d5_i2"><span>75g Pasta (Quick-Cook Fusilli or Rigatoni)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d5_i3"><span>400g Chopped Tomatoes</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d5_i4"><span>75g Frozen Sofritto</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d5_i5"><span>40g Mushrooms</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d5_i6"><span>1 tsp Lea & Perrins</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d5_i7"><span>Dried Herbs</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d5_i8"><span>1 tsp Oil</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Prep & Air Fry Chicken:</strong> Rub 300g chicken breasts with 1 tbsp oil, salt, and pepper. Air fry at 200°C for 14–16 minutes until nearly cooked through. Meanwhile, crisp up 100g smoked bacon lardons in a pan or air fryer basket and set aside.</li>
-                        <li><strong>Glaze & Melt:</strong> Brush a generous layer of HP Honey BBQ sauce over each chicken breast, top with the crispy bacon lardons, and scatter 70g grated cheddar cheese over the top. Return to the air fryer at 180°C for 3–4 minutes until the cheese is melted and bubbling.</li>
-                        <li><strong>Make Mash & Veg:</strong> Peel and chop 600g Maris Piper potatoes, boil for 15 minutes until tender, then drain and mash with 40g butter and a splash of hot water. Steam or air fry the Tenderstem broccoli and boil the peas.</li>
-                        <li><strong>Serve:</strong> Plate the buttery mash, top with the sticky Hunter's chicken, add your Tenderstem broccoli and peas, and serve with a jug of rich gravy on the side.</li>
+                        <li><strong>Air Fry Sausages:</strong> Cook the remaining 4 Lincolnshire sausages (~227g) in Zone 1 (Air Fry @ 180°C for 12 minutes), then slice into coins.</li>
+                        <li><strong>Boil Pasta:</strong> Boil 75g dry pasta in salted water for 10–12 minutes (or 3–5 minutes for quick-cook fusilli), reserving 45ml–60ml of the pasta water before draining.</li>
+                        <li><strong>Simmer Sauce & Toss:</strong> Fry 75g frozen sofritto and 40g sliced mushrooms in 5ml (1 tsp) oil with 5ml (1 tsp) Lea & Perrins for 4 minutes. Add the sliced sausages, the whole 400g tin of chopped tomatoes, ¾ tsp mixed dried herbs, and 45ml–60ml pasta water; simmer for 6–8 minutes until reduced and rich, then toss with the pasta.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Comfort Meal 6: Cottage Pie Yorkshire Pudding Bake -->
+        <!-- Comfort Meal 6: Stovetop Diced Chicken, Mushroom, Pea & Honey-Bisto Ragu Rigatoni -->
         <div class="meal-card" id="card_w2_d6">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w2_d6')">
-                    <h3 class="meal-title">6. Cottage Pie Yorkshire Pudding Bake</h3>
+                    <h3 class="meal-title">6. Stovetop Diced Chicken, Mushroom, Pea & Honey-Bisto Ragu Rigatoni</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1375,37 +1360,35 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d6_i1"><span>4 Yorkshire Puddings</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d6_i2"><span>500g Beef Mince</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d6_i3"><span>600g Potato</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d6_i4"><span>2 Carrot</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d6_i5"><span>100g Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d6_i5_b"><span>40g Butter</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d6_i6"><span>80g Cheese</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i7"><span>500ml Beef Stock</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i8"><span>20g Gravy Granules</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i9"><span>Dried Thyme</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i10"><span>Rosemary</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i11"><span>Salt & Pepper</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d6_i1"><span>220g Frozen Diced Chicken</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i2"><span>150g Pasta (Rigatoni)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i3"><span>500g Passata</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d6_i4"><span>75g Frozen Sofritto</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d6_i5"><span>40g Mushrooms</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d6_i6"><span>45g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i7"><span>1 Chicken Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i8"><span>1.5 tsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i9"><span>1.5 tsp Lea & Perrins</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i10"><span>6g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i11"><span>Dried Herbs</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d6_i12"><span>1 tsp Oil</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Cook Filling:</strong> In a pan, brown 500g beef mince with diced carrots, dried thyme, rosemary, salt, and pepper. Stir in 500ml beef stock and gravy granules, then simmer on low until thick and rich.</li>
-                        <li><strong>Make Mash:</strong> Peel and boil 600g potatoes for 15 minutes, drain, and mash thoroughly with 40g butter and a splash of hot water.</li>
-                        <li><strong>Crisp Puddings:</strong> Place 4 frozen Yorkshire puddings into the air fryer at 190°C for 3–4 minutes to warm and crisp up.</li>
-                        <li><strong>Assemble & Bake:</strong> Spoon the rich beef mince filling into each warmed Yorkshire pudding, top generously with mash and a handful of cheese. Air fry at 180°C for 4–5 minutes until the cheese is melted and bubbling.</li>
+                        <li><strong>Boil Rigatoni:</strong> Boil 150g dry rigatoni in salted water for 12–13 minutes, reserving 45ml pasta water before draining.</li>
+                        <li><strong>Cook Chicken & Veg:</strong> Optionally air fry 200g–220g frozen diced chicken at 190°C for 10–12 minutes while making the sauce, OR brown 200g–220g thawed diced chicken straight in the hob pan with 75g frozen sofritto, 40g diced mushrooms, and 45g frozen peas in 5ml (1 tsp) oil for 6 minutes.</li>
+                        <li><strong>Simmer Ragu & Toss:</strong> Stir in 500g passata, 45ml pasta water, ¾ crumbled chicken or beef stock cube, ¾ tsp mixed dried herbs, 7.5ml (1½ tsp) Lea & Perrins, 7.5ml (1½ tsp) honey, and 6g (1½ tsp) gravy granules; simmer for 8 minutes, then toss with the rigatoni.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Comfort Meal 7: Sticky Honey Garlic Chicken & Rice Bake -->
-
+        <!-- Comfort Meal 7: Sticky Honey-Soy Beef Mince OR Diced Chicken Rice Bowl -->
         <div class="meal-card" id="card_w2_d7">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w2_d7')">
-                    <h3 class="meal-title">7. Sticky Honey Garlic Chicken & Rice Bake</h3>
+                    <h3 class="meal-title">7. Sticky Honey-Soy Beef Mince OR Diced Chicken, Sofritto, Pea & Sweetcorn Rice Bowl</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1413,29 +1396,26 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d7_i1"><span>400g Chicken Thighs</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i2"><span>150g White Rice</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i3"><span>300ml Chicken Stock</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d7_i4"><span>1 Carrot</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d7_i5"><span>1/2 Onion</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d7_i6"><span>2 Green Onions</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d7_i7"><span>15g Butter</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i8"><span>100ml Honey</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i9"><span>60ml Soy Sauce</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w2_d7_i10"><span>4 cloves Garlic</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i11"><span>2 tbsp Ketchup</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i12"><span>1 tbsp Rice Vinegar</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i13"><span>1 tsp Grated Ginger</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i14"><span>1 tsp Cornstarch</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i15"><span>1 tbsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w2_d7_i1"><span>250g Beef Mince (or 250g Diced Chicken)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i2"><span>135g White Rice</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d7_i3"><span>75g Frozen Sofritto</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d7_i4"><span>30g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w2_d7_i5"><span>30g Sweetcorn</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i6"><span>2 Beef Stock Cubes (or Chicken Stock)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i7"><span>1 tbsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i8"><span>2 tsp Soy Sauce</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i9"><span>1 tsp Rice Vinegar</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i10"><span>15g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i11"><span>1 tsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i12"><span>Dried Herbs</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w2_d7_i13"><span>Salt & Pepper</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Prep Chicken & Sauce:</strong> Season 400g chicken thighs with salt, pepper, and garlic powder (omitting paprika). In a bowl, whisk together 100ml honey, 60ml soy sauce, minced garlic, ketchup, rice vinegar, ginger, and cornstarch mixed with a splash of water.</li>
-                        <li><strong>Bake Base:</strong> In an air-fryer or ovenproof baking dish, combine 150g uncooked white rice, 300ml chicken stock, diced carrot, chopped onion (or frozen diced onion), and butter.</li>
-                        <li><strong>Assemble & Bake:</strong> Nestle the seasoned chicken thighs right on top of the rice and vegetable mixture. Pour the sticky honey garlic sauce evenly over the chicken and rice.</li>
-                        <li><strong>Air Fry / Cook:</strong> Cover tightly with foil and bake or air fry at 190°C for 35 minutes, then remove the foil and cook for another 10–15 minutes until the rice is tender and the chicken glaze is sticky and caramelized. Garnish with chopped green onions.</li>
+                        <li><strong>Boil Rice:</strong> Boil 100g–135g dry long grain rice in salted water for 10–12 minutes until tender, then drain.</li>
+                        <li><strong>Beef Option (Hob Only):</strong> Brown 250g beef mince and 75g frozen sofritto for 6–7 minutes and drain excess fat. Add 200ml water, 2 crumbled beef stock cubes, generous honey (~15ml–20ml), 10ml (2 tsp) dark soy sauce, 5ml (1 tsp) white rice vinegar, and ~60g frozen peas + sweetcorn (simmer 2 minutes). Mini-whisk 14g–15g (1½ tbsp) beef gravy granules into 15ml cold water paste, thin with 15ml–20ml cold water, stir in, and bubble for 60–90 seconds until thick and glossy (no butter). Serve over the rice.</li>
+                        <li><strong>Chicken Option (Air Fryer + Hob):</strong> Toss 220g–250g frozen diced chicken in 5ml (1 tsp) oil, salt, pepper, and mixed herbs; air fry at 190°C for 12–14 minutes (shake halfway), then dice post-cook. On the hob, soften 75g sofritto and ~60g peas + sweetcorn for 3–4 minutes, simmer with 200ml water, 1½–2 chicken stock cubes, generous honey, 2 tsp dark soy, and 1 tsp rice vinegar for 2 minutes, thicken with the 14g–15g gravy granule slurry for 60–90 seconds, toss the diced chicken through, and serve over the rice.</li>
                     </ol>
                 </div>
             </div>
@@ -1484,11 +1464,11 @@
 
         <h2 class="section-title" style="margin-bottom:0.75rem;">Meal Instructions</h2>
 
-        <!-- Holiday Meal 1: Cream-Free Chicken & Mushroom Pasta -->
+        <!-- Holiday Meal 1: Mon 21st Dinner -->
         <div class="meal-card" id="card_holiday_d1">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_holiday_d1')">
-                    <h3 class="meal-title">1. Cream-Free Chicken & Mushroom Pasta</h3>
+                    <h3 class="meal-title">1. Mon 21st Dinner: Crispy Bacon & Sweetcorn Carbonara Rigatoni</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1496,35 +1476,29 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d1_i1"><span>400g Chicken breast or thighs</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d1_i2"><span>200g Sliced mushrooms</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d1_i3"><span>1 Medium onion</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d1_i4"><span>2 Garlic cloves</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d1_i5"><span>200g Dried pasta</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d1_i6"><span>400g Tinned chopped tomatoes</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d1_i7"><span>30g Tomato puree</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d1_i8"><span>15ml Olive oil</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d1_i9"><span>Dried herbs</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d1_i10"><span>Salt & pepper</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d1_i1"><span>250g Pasta (Rigatoni)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d1_i2"><span>100g Smoked Lardons</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d1_i3"><span>2 Eggs</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d1_i4"><span>80g Cheddar Cheese</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d1_i5"><span>100g Sweetcorn</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d1_i6"><span>Black Pepper</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li>Boil dried pasta in a separate saucepan of salted water until al dente, then drain.</li>
-                        <li>In your frying pan, fry diced chicken in olive oil until golden, then remove.</li>
-                        <li>Sauté mushrooms and onions (or frozen diced onion) in the same pan until soft.</li>
-                        <li>Add garlic, tinned tomatoes, tomato puree, herbs, and simmer for 8–10 mins.</li>
-                        <li>Stir the chicken and cooked pasta directly into the sauce until piping hot.</li>
+                        <li><strong>Boil Rigatoni:</strong> Boil 250g rigatoni (half pack) in salted water for 10 minutes until al dente, reserving a splash of pasta water before draining.</li>
+                        <li><strong>Crisp Lardons & Corn:</strong> Meanwhile, fry 100g bacon lardons (half pack) until crisp; add 100g sweetcorn (half tin) for 1 minute.</li>
+                        <li><strong>Toss Carbonara:</strong> Off the heat, toss the drained pasta with 2 beaten eggs, 80g grated cheddar, generous black pepper, and a splash of pasta water until glossy and creamy.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Holiday Meal 2: Chicken, Veg & Potato Stew / Hotpot -->
+        <!-- Holiday Meal 2: Tue 22nd Dinner -->
         <div class="meal-card" id="card_holiday_d2">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_holiday_d2')">
-                    <h3 class="meal-title">2. Chicken, Veg & Potato Stew / Hotpot</h3>
+                    <h3 class="meal-title">2. Tue 22nd Dinner: Smash-Meatball & Sofritto Spaghetti</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1532,35 +1506,29 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d2_i1"><span>400g Chicken thighs</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d2_i2"><span>600g Potatoes</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d2_i3"><span>200g Carrots</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d2_i4"><span>1 Medium onion</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d2_i5"><span>1 Chicken stock cube</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d2_i6"><span>15ml Vegetable oil</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d2_i7"><span>20g Plain flour</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d2_i8"><span>15ml Worcestershire sauce</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d2_i9"><span>Dried thyme or rosemary</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d2_i10"><span>Salt & pepper</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d2_i1"><span>250g Spaghetti</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d2_i2"><span>250g Beef Mince</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d2_i3"><span>150g Fresh Sofritto Mix</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d2_i4"><span>250g Passata</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d2_i5"><span>1 tsp Garlic Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d2_i6"><span>60g Cheddar Cheese</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li>Brown diced chicken chunks in a large saucepan, then remove and set aside.</li>
-                        <li>Sauté chopped onions (or frozen diced onion) and carrots in the same pan.</li>
-                        <li>Dust with plain flour and stir well for 1 minute.</li>
-                        <li>Gradually add made chicken stock, raw potato chunks, chicken, and seasonings.</li>
-                        <li>Cover and simmer on low for 20–25 mins until potatoes are tender and gravy thickens.</li>
+                        <li><strong>Boil Spaghetti:</strong> Boil 250g spaghetti in salted water until tender, then drain.</li>
+                        <li><strong>Smash Meatballs:</strong> Form 250g beef mince (half pack) into small balls and flatten directly in a hot pan alongside 150g soffritto mix (half pack), frying for 6 minutes until browned.</li>
+                        <li><strong>Simmer & Serve:</strong> Pour in 250g passata (half carton) and 1 tsp garlic granules, simmer for 5 minutes, and toss with the drained spaghetti and 60g grated cheddar.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Holiday Meal 3: Honey BBQ Sausage & Onion Skillet -->
+        <!-- Holiday Meal 3: Wed 23rd Dinner -->
         <div class="meal-card" id="card_holiday_d3">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_holiday_d3')">
-                    <h3 class="meal-title">3. Honey BBQ Sausage & Onion Skillet</h3>
+                    <h3 class="meal-title">3. Wed 23rd Dinner: Cheesy Baked Sausage & Pea Pasta</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1568,32 +1536,29 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d3_i1"><span>400g Pork sausages</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d3_i2"><span>300g Onions</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d3_i3"><span>250g Bell peppers</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d3_i4"><span>120ml HP Honey BBQ sauce</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d3_i5"><span>15ml Tomato puree</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d3_i6"><span>200ml Beef or chicken stock</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d3_i7"><span>180g Rice</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d3_i1"><span>250g Pasta (Rigatoni)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d3_i2"><span>6 Pork Sausages</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d3_i3"><span>150g Fresh Sofritto Mix</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d3_i4"><span>250g Passata</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d3_i5"><span>140g Tinned Petit Pois</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d3_i6"><span>100g Cheddar Cheese</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li>Slice sausages into rounds and brown them in your pan, then remove.</li>
-                        <li>Sauté sliced onions (or frozen diced onion) and peppers in the remaining pan juices until soft.</li>
-                        <li>Stir in a generous splash of BBQ sauce, tomato puree, and 200ml stock.</li>
-                        <li>Return the sausages to the pan and simmer until the sauce is glossy and thick.</li>
-                        <li>Boil fresh rice on the side, then serve hot together.</li>
+                        <li><strong>Boil Pasta:</strong> Boil the remaining 250g rigatoni in salted water until al dente, then drain.</li>
+                        <li><strong>Fry Sausage & Veg:</strong> Squeeze meat from 6 pork sausages into chunks and fry with the remaining 150g soffritto mix until browned.</li>
+                        <li><strong>Grill & Bubble:</strong> Stir in the remaining 250g passata, drained 140g tinned petit pois, and cooked pasta; scatter remaining grated cheddar over the top and grill for 3–4 minutes until golden and bubbling.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Holiday Meal 4: Hearty Beef Bolognese & Pasta -->
+        <!-- Holiday Meal 4: Thu 24th Dinner -->
         <div class="meal-card" id="card_holiday_d4">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_holiday_d4')">
-                    <h3 class="meal-title">4. Hearty Beef Bolognese & Pasta</h3>
+                    <h3 class="meal-title">4. Thu 24th Dinner: Bacon, Egg & Sweetcorn Fried Rice</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1601,36 +1566,28 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d4_i1"><span>400g 5% fat beef mince</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i2"><span>200g Dried pasta</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d4_i3"><span>1 Medium onion</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d4_i4"><span>100g Carrot</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d4_i5"><span>2 Garlic cloves</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i6"><span>400g Tinned chopped tomatoes</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i7"><span>30g Tomato puree</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i8"><span>15ml Worcestershire sauce</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i9"><span>15ml Olive oil</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i10"><span>Italian dried herbs</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i11"><span>Salt & pepper</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i1"><span>250g Basmati Micro Rice Pouch</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d4_i2"><span>100g Smoked Lardons</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d4_i3"><span>2 Eggs</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i4"><span>100g Sweetcorn</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d4_i5"><span>1 bunch Spring Onions</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d4_i6"><span>1.5 tbsp Soy Sauce</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li>Boil dried pasta in a separate saucepan of salted water until tender, then drain.</li>
-                        <li>Brown the beef mince with diced onion (or frozen diced onion), grated carrot, and garlic in your main pan.</li>
-                        <li>Stir in tinned tomatoes, tomato puree, Worcestershire sauce, and Italian herbs.</li>
-                        <li>Simmer the ragù uncovered on low for 15–20 mins until rich and thick.</li>
-                        <li>Toss the drained pasta straight into the rich beef sauce to serve.</li>
+                        <li><strong>Fry Lardons & Eggs:</strong> Fry the remaining 100g bacon lardons until crisp, push to one side of the pan, and scramble 2 beaten eggs.</li>
+                        <li><strong>Toss Fried Rice:</strong> Toss in the 250g basmati micro rice pouch, remaining 100g sweetcorn, sliced spring onions, and 1½ tbsp soy sauce over high heat for 3–4 minutes until piping hot.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Holiday Meal 5: Rich Beef & Veg Pot with Mash -->
+        <!-- Holiday Meal 5: Fri 25th Breakfast -->
         <div class="meal-card" id="card_holiday_d5">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_holiday_d5')">
-                    <h3 class="meal-title">5. Rich Beef & Veg Pot with Mash</h3>
+                    <h3 class="meal-title">5. Fri 25th Breakfast: Christmas Full English Breakfast</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1638,27 +1595,73 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d5_i1"><span>400g 5% fat beef mince</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d5_i2"><span>1 Medium onion</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d5_i3"><span>200g Carrots</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d5_i4"><span>2 Garlic cloves</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d5_i5"><span>400g Tinned chopped tomatoes</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d5_i6"><span>1 Beef stock cube or gravy granules</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d5_i7"><span>15ml Worcestershire sauce</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d5_i8"><span>15ml Tomato puree</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d5_i9"><span>15ml Cooking oil</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d5_i10"><span>Italian herbs or thyme</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d5_i11"><span>Salt & pepper</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d5_i12"><span>700g Potato</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d5_i14"><span>40g Butter/spread</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d5_i1"><span>300g Back Bacon Rashers</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d5_i2"><span>10 Pork Sausages</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d5_i3"><span>4 Eggs</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d5_i4"><span>400g Tinned Baked Beans</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d5_i5"><span>4 slices White Bread</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d5_i6"><span>20g Butter</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li>Peel and chop potatoes, then boil in a saucepan of salted water until tender; drain and mash with a generous dollop of butter/spread and a splash of hot water.</li>
-                        <li>Meanwhile, brown beef mince with diced onion (or frozen diced onion), grated carrots, and garlic in your main pan.</li>
-                        <li>Stir in tinned tomatoes, beef stock, Worcestershire sauce, tomato puree, and herbs; simmer 20 mins until thick.</li>
-                        <li>Spoon the rich beef mixture into bowls and top generously with your fresh homemade mash.</li>
+                        <li><strong>Grill or Fry Meats:</strong> Grill or pan-fry 300g back bacon rashers and the remaining 10 pork sausages until browned and cooked through.</li>
+                        <li><strong>Eggs, Beans & Toast:</strong> Fry or scramble 4 eggs, warm the 400g tin of baked beans gently on the hob, and serve alongside buttered toast.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Holiday Meal 6: Fri 25th Dinner -->
+        <div class="meal-card" id="card_holiday_d6">
+            <div class="meal-header">
+                <div class="meal-header-clickable" onclick="toggleCard('card_holiday_d6')">
+                    <h3 class="meal-title">6. Fri 25th Dinner: Zero-Prep Roast Dinner & Pigs in Blankets</h3>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+            <div class="meal-body">
+                <div class="ingredients-box">
+                    <strong>Ingredients:</strong>
+                    <ul>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d6_i1"><span>800g Chilled Chicken Dinner Trays (2x 400g)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d6_i2"><span>12 Classic Pigs in Blankets (222g)</span></label></li>
+                    </ul>
+                </div>
+                <div class="instructions-list">
+                    <ol>
+                        <li><strong>Bake Trays & Pigs in Blankets:</strong> Place both 400g chilled chicken roast dinner trays (already complete with meat, roast potatoes, veg, stuffing, Yorkshire pudding, and gravy) in the caravan oven alongside the 12 pigs in blankets.</li>
+                        <li><strong>Serve Hot:</strong> Bake for 25–30 minutes following packet instructions until piping hot and golden.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Holiday Meal 7: Daily Lunches & Snacks -->
+        <div class="meal-card" id="card_holiday_d7">
+            <div class="meal-header">
+                <div class="meal-header-clickable" onclick="toggleCard('card_holiday_d7')">
+                    <h3 class="meal-title">7. Daily Lunches & Snacks (Mon–Sat Packed Lunches)</h3>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+            <div class="meal-body">
+                <div class="ingredients-box">
+                    <strong>Ingredients:</strong>
+                    <ul>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d7_i1"><span>800g Medium White Loaf</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="holiday_d7_i2"><span>250g Wafer-Thin Ham</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="holiday_d7_i3"><span>160g Cheddar Cheese</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d7_i4"><span>6 Multipack Crisps</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d7_i5"><span>6 Apples</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="holiday_d7_i6"><span>6 Bananas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="holiday_d7_i7"><span>4 Chocolate Bars</span></label></li>
+                    </ul>
+                </div>
+                <div class="instructions-list">
+                    <ol>
+                        <li><strong>Pack Daily Lunches:</strong> Make ham and mature cheddar sandwiches on medium white bread for Monday–Thursday day trips (Llandudno, Anglesey, and Colwyn Bay).</li>
+                        <li><strong>Boxing Day Travel Snacks:</strong> Keep remaining bread, crisps, apples, bananas, and chocolate bars handy for a quick snack on Saturday morning before driving to Wigan and Wells.</li>
                     </ol>
                 </div>
             </div>
@@ -1666,149 +1669,304 @@
 
     </div>
 
-    <!-- DESSERT TAB -->
+    <!-- BREAD & SOURDOUGH TAB -->
 	
     <div id="dessert" class="tab-content">
         <div class="tab-header-row">
-            <h2 class="section-title">🍰 Dessert & Sweet Treats</h2>
+            <h2 class="section-title">🍞 Bread & Sourdough</h2>
             <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
         </div>
 
-        <div class="shopping-card" id="shop_dessert">
-            <div class="shopping-header" onclick="toggleCard('shop_dessert')">
-                <h2 class="section-title">🛒 Ingredients</h2>
-                <span class="chevron"></span>
-            </div>
-            <div class="shopping-body">
-                <div class="week-actions-bar">
-                    <button class="select-all-btn" onclick="toggleSelectAll('dessert')">Select All</button>
-                    <button class="reset-week-btn" onclick="resetSingleWeek('dessert')">Reset</button>
-                </div>
-                <div class="shopping-grid">
-                    <div class="category-card">
-                        <h3>Meat & Poultry</h3>
-                        <ul id="dessert_summary_meat"></ul>
-                    </div>
-                    <div class="category-card">
-                        <h3>Produce</h3>
-                        <ul id="dessert_summary_produce"></ul>
-                    </div>
-                    <div class="category-card">
-                        <h3>Chilled, Dairy & Frozen</h3>
-                        <ul id="dessert_summary_chilled"></ul>
-                    </div>
-                    <div class="category-card">
-                        <h3>Pantry</h3>
-                        <ul id="dessert_summary_pantry"></ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <h2 class="section-title" style="margin-bottom:0.75rem;">Air Fryer Bread Recipes</h2>
 
-        <h2 class="section-title" style="margin-bottom:0.75rem;">Meal Instructions</h2>
-
-        <!-- Dessert Meal 1: Apple Crumble Baked Oats -->
-        <div class="meal-card" id="card_dessert_d1">
+        <!-- Bread 1: Classic Soft-Crust Loaf -->
+        <div class="meal-card" id="card_bread_d1">
             <div class="meal-header">
-                <div class="meal-header-clickable" onclick="toggleCard('card_dessert_d1')">
-                    <h3 class="meal-title">1. Apple Crumble Baked Oats (Serves 2)</h3>
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d1')">
+                    <h3 class="meal-title">1. Classic Soft-Crust Loaf (Bake @ 170°C • 23–25m)</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
             <div class="meal-body">
                 <div class="ingredients-box">
-                    <strong>Ingredients:</strong>
+                    <strong>Ingredients (Remove Crisper Plate):</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d1_i1"><span>75g Rolled Oats</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="dessert_d1_i2"><span>1 Banana</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="dessert_d1_i3"><span>1 Egg</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d1_i4"><span>25g Vanilla Protein Powder</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="dessert_d1_i5"><span>140ml Milk</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="dessert_d1_i6"><span>1 Cooking Apple</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d1_i7"><span>0.5 cup Granola</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d1_i1"><span>250g Strong White Bread Flour (+ dusting)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d1_i2"><span>4g Instant / Fast-Action Yeast (1 level tsp)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d1_i3"><span>4g Salt (¾ tsp)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d1_i4"><span>165ml Warm Water (~38°C)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d1_i5"><span>1 tbsp Olive/Veg Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d1_i6"><span>1 tsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d1_i7"><span>1 tsp Apple Cider Vinegar</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Stew Apples:</strong> Dice 1 cooking apple and add to a pan with 1 tbsp water, ½ tbsp honey or brown sugar, and ½ tsp cinnamon. Simmer for 4–5 minutes until soft, then spoon into an air-fryer-safe baking dish.</li>
-                        <li><strong>Blend Batter:</strong> In a bowl or blender, mash ½ banana and mix with 75g rolled oats, 1 egg, 25g vanilla protein powder, 140ml milk, ½ tsp baking powder, and ½ tsp cinnamon until smooth.</li>
-                        <li><strong>Assemble:</strong> Pour the oat batter over the stewed apples, and scatter ½ cup granola evenly across the top for the crumble layer.</li>
-                        <li><strong>Air Fry:</strong> Place in your air fryer and bake at 180°C for 16–18 minutes until the centre is set and the granola is golden and crisp.</li>
+                        <li><strong>Mix Dough:</strong> Mix flour, yeast, and salt in a bowl. Stir in warm water, oil, honey, and cider vinegar until a soft dough forms.</li>
+                        <li><strong>Knead & Shape:</strong> Knead on a lightly floured surface for 6–8 mins until smooth and elastic, then shape into a tight round ball.</li>
+                        <li><strong>Prove:</strong> Place on baking parchment, cover with a damp tea towel, and prove in a warm spot for 45–60 mins until doubled.</li>
+                        <li><strong>Bake & Flip:</strong> Slash top with a sharp knife, lower into basket via parchment sling (crisper plate removed), and Bake at 170°C for 18 mins. Lift out, peel off parchment, flip upside down into basket, and Bake at 170°C for 5–7 mins until hollow when tapped.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Dessert Meal 2: Traditional Air-Fryer Welsh Bara Brith -->
-        <div class="meal-card" id="card_dessert_d2">
+        <!-- Bread 2: Crackly Tiger Bread Loaf -->
+        <div class="meal-card" id="card_bread_d2">
             <div class="meal-header">
-                <div class="meal-header-clickable" onclick="toggleCard('card_dessert_d2')">
-                    <h3 class="meal-title">2. Traditional Air-Fryer Welsh Bara Brith (Makes 1 Loaf)</h3>
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d2')">
+                    <h3 class="meal-title">2. Crackly Tiger Bread Loaf (Bake @ 170°C • 23–25m)</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
             <div class="meal-body">
                 <div class="ingredients-box">
-                    <strong>Ingredients:</strong>
+                    <strong>Ingredients (Remove Crisper Plate):</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i1"><span>300ml Black Tea</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i2"><span>300g Mixed Dried Fruit</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i3"><span>75g Sultanas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i4"><span>75g Currants</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i5"><span>50g Glace Cherries</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i6"><span>100g Dark Brown Sugar</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i7"><span>3 tbsp Black Treacle</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="dessert_d2_i8"><span>1 Egg</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i9"><span>250g Self-Raising Flour</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i10"><span>1 tsp Mixed Spice</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i11"><span>1 tbsp Ground Cinnamon</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i12"><span>1 tsp Ground Ginger</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i13"><span>1/3 tbsp Nutmeg</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i14"><span>Sea Salt</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="dessert_d2_i15"><span>1 Orange</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d2_i16"><span>3 tbsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d2_i1"><span>250g Strong White Bread Flour</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d2_i2"><span>6g Instant Yeast (4g dough + 2g paste)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d2_i3"><span>4g Salt</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d2_i4"><span>190ml Warm Water (165ml dough + 25ml paste)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d2_i5"><span>4 tsp Veg Oil (1 tbsp dough + 1 tsp paste)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d2_i6"><span>1 tsp Honey + 1 tsp Apple Cider Vinegar</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d2_i7"><span>25g Rice Flour + 2g Sugar (Tiger Paste)</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Soak Fruit:</strong> Pour 300ml hot black tea over 300g mixed dried fruit, 75g sultanas, 75g currants, and 50g halved glace cherries. Stir through 100g dark brown sugar and 3 tbsp black treacle, cover, and leave to soak for at least 4 hours (preferably overnight).</li>
-                        <li><strong>Make Batter:</strong> Into the soaked fruit mixture and remaining liquid, stir in 1 beaten egg, 250g self-raising flour, 1 tsp mixed spice, 1 tbsp ground cinnamon, 1 tsp ground ginger, 1/3 tbsp nutmeg, zest of 1 orange, and a generous pinch of sea salt until fully combined.</li>
-                        <li><strong>Prep Tin:</strong> Line an air-fryer safe 2lb loaf tin with baking paper and pour in the batter.</li>
-                        <li><strong>Covered Air Fry:</strong> Cover top of loaf tin loosely with foil to shield the top from drying out or scorching. Air fry at 150°C for 45 minutes.</li>
-                        <li><strong>Uncovered Bake & Glaze:</strong> Carefully remove foil cover and air fry for an additional 15–20 minutes at 150°C until a skewer inserted into the centre comes out clean. Brush top with 3 tbsp honey while warm and cool completely before slicing.</li>
+                        <li><strong>Make & Prove Dough:</strong> Make and knead base loaf dough, shape into a tight oval or round boule on parchment, and prove for 45–60 mins.</li>
+                        <li><strong>Whisk Tiger Paste:</strong> 15 mins before baking, whisk 25g rice flour, 2g (½ tsp) yeast, 2g (½ tsp) sugar, 1 tsp veg oil, and 25ml warm water until thick like double cream; let stand to froth slightly.</li>
+                        <li><strong>Coat & Bake:</strong> Spread a thick, even layer of paste over the top and upper sides of the proved loaf (do not slash). Lower into basket via parchment and Bake at 170°C for 18–20 mins until paste cracks and turns deep golden-brown.</li>
+                        <li><strong>Crisp Base:</strong> Carefully lift out, peel off parchment, flip upside down, and Bake at 170°C for 5 mins.</li>
                     </ol>
                 </div>
             </div>
         </div>
 
-        <!-- Dessert Meal 3: Traditional Air-Fryer Welsh Cakes -->
-        <div class="meal-card" id="card_dessert_d3">
+        <!-- Bread 3: 3-Ingredient True Sourdough Boule -->
+        <div class="meal-card" id="card_bread_d3">
             <div class="meal-header">
-                <div class="meal-header-clickable" onclick="toggleCard('card_dessert_d3')">
-                    <h3 class="meal-title">3. Traditional Air-Fryer Welsh Cakes (Makes 12–14 Cakes)</h3>
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d3')">
+                    <h3 class="meal-title">3. 3-Ingredient True Sourdough Boule (Bake @ 180°/165°C • 28–30m)</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
             <div class="meal-body">
                 <div class="ingredients-box">
-                    <strong>Ingredients:</strong>
+                    <strong>Ingredients (Remove Crisper Plate + 2 Ice Cubes):</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d3_i1"><span>225g Self-Raising Flour</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="dessert_d3_i2"><span>100g Butter</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d3_i3"><span>75g Caster Sugar</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d3_i4"><span>75g Currants</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="dessert_d3_i5"><span>1/2 tsp Mixed Spice</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="dessert_d3_i6"><span>1 Egg</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="dessert_d3_i7"><span>30ml Milk</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d3_i1"><span>250g Strong White Bread Flour (+ dusting)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d3_i2"><span>165ml Warm Water</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d3_i3"><span>5g Fine Sea Salt</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d3_i4"><span>50g Active Sourdough Starter (fed & bubbly)</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Make Dough:</strong> Sift 225g self-raising flour and ½ tsp mixed spice into a bowl. Rub in 100g cold butter until crumbly, then stir through 75g caster sugar and 75g currants.</li>
-                        <li><strong>Bring Together:</strong> Stir in 1 beaten egg (and up to 30ml milk if dry) to form a soft dough without over-working.</li>
-                        <li><strong>Roll & Cut:</strong> On a floured surface, roll dough to 8mm thick and cut into rounds using a 6cm fluted cutter.</li>
-                        <li><strong>Air Fry:</strong> Preheat air fryer to 170°C. Line basket with baking paper, arrange cakes in a single layer, and air fry at 170°C for 7–8 minutes, flipping carefully halfway through.</li>
-                        <li><strong>Finish:</strong> Toss immediately in extra caster sugar while warm and serve.</li>
+                        <li><strong>Autolyse:</strong> Whisk 50g starter into 165ml warm water until milky, stir in 250g flour until combined, cover, and rest 30 mins.</li>
+                        <li><strong>Stretch & Fold:</strong> Pinch in 5g salt. Perform 3–4 sets of stretch-and-folds every 30 mins over 2 hrs, then rest at room temp 2–4 hrs until puffy (+50%).</li>
+                        <li><strong>Cold Retard:</strong> Shape into a tight ball, place seam-up in a flour-dusted bowl lined with a tea towel, cover, and chill 8–12 hrs overnight.</li>
+                        <li><strong>Steam Bake & Flip:</strong> Turn cold dough onto parchment, slash top, lower into basket, drop 2 ice cubes under parchment for steam, and Bake at 180°C for 20 mins. Peel off parchment, flip upside down, and Bake at 165°C for 8–10 mins until hollow underneath. Cool 45 mins before slicing.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bread 4: 3-Ingredient No-Starter Quick Loaf -->
+        <div class="meal-card" id="card_bread_d4">
+            <div class="meal-header">
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d4')">
+                    <h3 class="meal-title">4. 3-Ingredient No-Starter Quick Loaf (Bake @ 160°C • 25–28m)</h3>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+            <div class="meal-body">
+                <div class="ingredients-box">
+                    <strong>Ingredients (No Kneading, No Rise • Remove Crisper Plate):</strong>
+                    <ul>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d4_i1"><span>250g Self-Raising Flour</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="bread_d4_i2"><span>180ml Buttermilk (or 180ml Milk + 1 tsp Vinegar/Lemon)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d4_i3"><span>3g Fine Sea Salt (½ tsp)</span></label></li>
+                    </ul>
+                </div>
+                <div class="instructions-list">
+                    <ol>
+                        <li><strong>Mix Quick Dough:</strong> Whisk 250g self-raising flour and 3g salt in a bowl, pour in 180ml buttermilk (or soured milk), and mix quickly with a fork just until a soft, sticky dough forms.</li>
+                        <li><strong>Shape & Score:</strong> Pat gently into a round disc (~4cm thick) on a square of baking parchment and cut a deep cross into the top.</li>
+                        <li><strong>Bake & Flip:</strong> Lower into basket and Bake at 160°C for 20 mins, then flip upside down and Bake at 160°C for 5–8 mins until cooked through.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bread 5: Tender Irish Soda Bread -->
+        <div class="meal-card" id="card_bread_d5">
+            <div class="meal-header">
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d5')">
+                    <h3 class="meal-title">5. Tender Irish Soda Bread (Bake @ 160°C • 25–28m)</h3>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+            <div class="meal-body">
+                <div class="ingredients-box">
+                    <strong>Ingredients (No Rise • Remove Crisper Plate):</strong>
+                    <ul>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d5_i1"><span>250g Self-Raising Flour</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d5_i2"><span>3g Salt (½ tsp)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="bread_d5_i3"><span>175ml Milk + 1 tsp White/Cider Vinegar (or Buttermilk)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d5_i4"><span>1 tbsp Olive/Veg Oil + 1 tsp Honey</span></label></li>
+                    </ul>
+                </div>
+                <div class="instructions-list">
+                    <ol>
+                        <li><strong>Sour Milk:</strong> Stir 1 tsp vinegar into 175ml milk and leave 5 mins to sour (skip if using buttermilk). Whisk 250g self-raising flour and 3g salt together in a bowl.</li>
+                        <li><strong>Combine Gently:</strong> Pour in soured milk, 1 tbsp oil, and 1 tsp honey; mix quickly with a fork until just combined into a soft, sticky dough—do not overwork.</li>
+                        <li><strong>Bake & Flip:</strong> Shape gently into a round disc (~4cm thick) on parchment, cut a deep cross into the top, lower into basket, and Bake at 160°C for 20 mins. Flip upside down and Bake at 160°C for 5–8 mins until cooked through.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bread 6: Soft Flatbreads -->
+        <div class="meal-card" id="card_bread_d6">
+            <div class="meal-header">
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d6')">
+                    <h3 class="meal-title">6. Soft Flatbreads — No Yeast (Air Fry @ 200°C • 3–4m each)</h3>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+            <div class="meal-body">
+                <div class="ingredients-box">
+                    <strong>Ingredients (Keep Crisper Plate In):</strong>
+                    <ul>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i1"><span>150g Self-Raising Flour (+ rolling)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="bread_d6_i2"><span>145g Natural Greek-Style Yogurt (or thick soya yogurt)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i3"><span>2 tsp Olive/Veg Oil + ½ tsp Honey</span></label></li>
+                    </ul>
+                </div>
+                <div class="instructions-list">
+                    <ol>
+                        <li><strong>Mix & Knead:</strong> Mix 150g self-raising flour, 145g yogurt, 2 tsp oil, and ½ tsp honey together until a soft ball forms, then knead lightly for 1–2 mins until smooth.</li>
+                        <li><strong>Roll Out:</strong> Divide into 3 or 4 pieces and roll each out to 3–4mm thick so they fit flat inside the basket.</li>
+                        <li><strong>Air Fry:</strong> Place one flatbread directly on the crisper plate and Air Fry at 200°C for 3–4 mins, flipping halfway, until puffed and golden-spotted. Repeat with remaining dough.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bread 7: Cheesy-Topped Bread Rolls -->
+        <div class="meal-card" id="card_bread_d7">
+            <div class="meal-header">
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d7')">
+                    <h3 class="meal-title">7. Cheesy-Topped Bread Rolls — Makes 4 (Bake @ 165°C • 12–14m)</h3>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+            <div class="meal-body">
+                <div class="ingredients-box">
+                    <strong>Ingredients (Remove Crisper Plate):</strong>
+                    <ul>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d7_i1"><span>250g Strong White Bread Flour (+ dusting)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d7_i2"><span>4g Instant Yeast + 4g Salt</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d7_i3"><span>155ml Warm Water (~38°C)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d7_i4"><span>1 tbsp Oil + 1 tsp Honey + 1 tsp Apple Cider Vinegar</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="bread_d7_i5"><span>60g Grated Mature Cheddar (+ splash milk/water)</span></label></li>
+                    </ul>
+                </div>
+                <div class="instructions-list">
+                    <ol>
+                        <li><strong>Knead & Prove:</strong> Mix flour, yeast, and salt, then stir in 155ml warm water, oil, honey, and vinegar; knead 6–8 mins until smooth. Divide into 4 equal balls (~105g each), place on baking parchment with a 1–2cm gap between them, cover, and prove 45–60 mins until doubled.</li>
+                        <li><strong>Initial Bake:</strong> Lift into basket via parchment and Bake at 165°C for 8 mins until pale golden and set.</li>
+                        <li><strong>Add Cheese & Finish:</strong> Brush tops lightly with water or milk, pile on 60g grated cheddar (press gently so the fan doesn't blow it off), and Bake at 165°C for 4–6 mins until bubbling.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bread 8: Tiger / Giraffe Rolls -->
+        <div class="meal-card" id="card_bread_d8">
+            <div class="meal-header">
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d8')">
+                    <h3 class="meal-title">8. Tiger / Giraffe Rolls — Makes 4 (Bake @ 170°C • 13–15m)</h3>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+            <div class="meal-body">
+                <div class="ingredients-box">
+                    <strong>Ingredients (Remove Crisper Plate):</strong>
+                    <ul>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d8_i1"><span>250g Strong White Bread Flour</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d8_i2"><span>6g Instant Yeast (4g dough + 2g paste) + 4g Salt</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d8_i3"><span>180ml Warm Water (155ml dough + 25ml paste)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d8_i4"><span>4 tsp Oil + 1 tsp Honey + 1 tsp Cider Vinegar</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d8_i5"><span>25g Rice Flour + 2g Sugar (Tiger Paste)</span></label></li>
+                    </ul>
+                </div>
+                <div class="instructions-list">
+                    <ol>
+                        <li><strong>Shape & Prove Rolls:</strong> Knead base dough for 6–8 mins, divide into 4 balls (~105g each), place on parchment with 1–2cm gaps, cover, and prove for 45–60 mins.</li>
+                        <li><strong>Make Tiger Paste:</strong> 15 mins before baking, whisk 25g rice flour, 2g (½ tsp) yeast, 2g (½ tsp) sugar, 1 tsp veg oil, and 25ml warm water until thick like double cream; let stand to froth.</li>
+                        <li><strong>Coat & Bake:</strong> Spread a generous layer of paste over the tops of all 4 proved rolls, lift into basket via parchment, and Bake at 170°C for 13–15 mins until the tops crackle and turn deep golden brown.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bread 9: Garlic & Herb Tear-and-Share Knots -->
+        <div class="meal-card" id="card_bread_d9">
+            <div class="meal-header">
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d9')">
+                    <h3 class="meal-title">9. Garlic & Herb Tear-and-Share Knots — Makes 6 (Bake @ 165°C • 11–13m)</h3>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+            <div class="meal-body">
+                <div class="ingredients-box">
+                    <strong>Ingredients (Remove Crisper Plate):</strong>
+                    <ul>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d9_i1"><span>250g Strong White Bread Flour</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d9_i2"><span>4g Instant Yeast + 4g Salt + 155ml Warm Water</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d9_i3"><span>2.5 tbsp Olive Oil (1 tbsp dough + 1.5 tbsp glaze)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d9_i4"><span>1 tsp Honey + 1 tsp Apple Cider Vinegar</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="bread_d9_i5"><span>1 clove Garlic (or ½ tsp Garlic Granules)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d9_i6"><span>½ tsp Dried Mixed Herbs</span></label></li>
+                    </ul>
+                </div>
+                <div class="instructions-list">
+                    <ol>
+                        <li><strong>Tie Knots & Prove:</strong> Knead base dough for 6–8 mins, divide into 6 equal pieces (~70g each), roll each into a 20cm rope, and tie into a loose knot. Arrange on baking parchment sitting snugly together, cover with a damp tea towel, and prove for 35–45 mins until puffy.</li>
+                        <li><strong>Glaze & Bake:</strong> Mix 1½ tbsp olive oil, crushed garlic, and ½ tsp mixed herbs. Brush half over the proved knots, lower into basket, and Bake at 165°C for 11–13 mins until golden.</li>
+                        <li><strong>Final Brush:</strong> Brush immediately with the remaining garlic oil as soon as they come out of the basket.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guide 10: 7-Day Sourdough Starter From Scratch -->
+        <div class="meal-card" id="card_bread_d10">
+            <div class="meal-header">
+                <div class="meal-header-clickable" onclick="toggleCard('card_bread_d10')">
+                    <h3 class="meal-title">10. Guide: 7-Day Sourdough Starter From Scratch (Just Flour & Water)</h3>
+                    <span class="chevron"></span>
+                </div>
+            </div>
+            <div class="meal-body">
+                <div class="ingredients-box">
+                    <strong>What You Need (Clean 500ml+ Glass Jar • Warm Spot 21–25°C):</strong>
+                    <ul>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d10_i1"><span>50g Wholemeal Bread Flour (or Rye) — Day 1 Mix</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d10_i2"><span>300g Strong White Bread Flour — Days 2–7 Daily Feeds</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d10_i3"><span>350ml Lukewarm Filtered/Dechlorinated Water</span></label></li>
+                    </ul>
+                </div>
+                <div class="instructions-list">
+                    <ol>
+                        <li><strong>Day 1 (Mix):</strong> Stir 50g wholemeal flour and 50ml lukewarm water in a clean jar until smooth. Cover loosely with a lid or cloth (never airtight) and leave 24 hrs.</li>
+                        <li><strong>Day 2 (First Feed):</strong> Stir well. Discard all but 50g of the starter, then mix in 50g strong white bread flour + 50ml lukewarm water (1:1:1 ratio). Cover loosely.</li>
+                        <li><strong>Day 3 (Bubbles Appear):</strong> You may see a burst of activity ('false rise') or liquid on top—pour off any liquid, keep 50g starter, and feed 50g flour + 50ml water.</li>
+                        <li><strong>Days 4–5 (Build Strength):</strong> Discard down to 50g each day and feed 50g flour + 50ml water. Activity often dips briefly on Day 4—keep feeding.</li>
+                        <li><strong>Days 6–7 (Ready to Bake):</strong> Keep 50g starter and feed 50g flour + 50ml water (feed every 12 hrs if very warm). Once it doubles reliably in 4–6 hrs, smells pleasantly tangy/yogurty, and floats in water, scoop out 50g at peak rise for Recipe 3.</li>
+                        <li><strong>Ongoing Storage & Baking Tips:</strong> Keep remaining starter in the fridge and feed once a week (50g starter + 50g flour + 50ml water). Loaves and rolls are done when the base sounds hollow when tapped or hits 90°C–95°C internally; always leave a 2–3cm gap around parchment edges for airflow.</li>
                     </ol>
                 </div>
             </div>
@@ -2135,7 +2293,7 @@
         <span>Holiday</span>
     </button>
     <button class="tab-btn" onclick="openTab('dessert', this)">
-        <span>Dessert</span>
+        <span>Bread</span>
     </button>
 </nav>
 
@@ -2413,7 +2571,7 @@
         }
 
         let baseName = cleanText
-            .replace(/^([\d\.\/]+)\s*(?:g|kg|ml|l|tbsp|tsp|cup|cups|tin|tins|head|heads|bulb|bulbs|x|slice|slices|cloves|clove)?\b/i, '')
+            .replace(/^([\d\.\/]+)\s*(?:g|kg|ml|l|tbsp|tsp|cup|cups|tin|tins|head|heads|bulb|bulbs|x|slice|slices|slices|cloves|clove|bunch)?\b/i, '')
             .replace(/\b(diced|sliced|cubed|shredded|batons|wedges|thin|grated|cooked and cooled|cooked|beaten)\b/i, '')
             .trim();
         baseName = baseName.replace(/\b\w/g, c => c.toUpperCase()) || rawText;
@@ -2447,13 +2605,15 @@
             'beef mince': 'beef mince',
             'bacon': 'bacon',
             'smoked bacon lardons': 'lardons',
-            'smoked lardons': 'lardons'
+            'smoked lardons': 'lardons',
+            'apple': 'apples',
+            'banana': 'bananas'
         };
 
         if (map[name]) {
             name = map[name];
         } else {
-            if (name.endsWith('s') && !name.endsWith('ss')) {
+            if (name.endsWith('s') && !name.endsWith('ss') && !name.endsWith('pois')) {
                 name = name.slice(0, -1);
             }
         }
@@ -2527,7 +2687,7 @@
 
     function resetSingleWeek(weekId) {
         triggerHaptic();
-        const menuNames = { week1: 'Quick', week2: 'Comfort', holiday: 'Holiday', dessert: 'Dessert' };
+        const menuNames = { week1: 'Quick', week2: 'Comfort', holiday: 'Holiday', dessert: 'Bread' };
         const menuName = menuNames[weekId] || 'Menu';
         if (confirm(`Reset all checkboxes for ${menuName}?`)) {
             const weekTab = document.getElementById(weekId);
@@ -2551,13 +2711,13 @@
     }
 
     function renderWeeklySummaries() {
-        const weeks = ['week1', 'week2', 'holiday', 'dessert'];
+        const weeks = ['week1', 'week2', 'holiday'];
         
         weeks.forEach((weekId) => {
             const weekTab = document.getElementById(weekId);
             if (!weekTab) return;
 
-            const prefixes = { week1: 'w1', week2: 'w2', holiday: 'holiday', dessert: 'dessert' };
+            const prefixes = { week1: 'w1', week2: 'w2', holiday: 'holiday' };
             const prefix = prefixes[weekId];
             const categories = {
                 meat: document.getElementById(`${prefix}_summary_meat`),
@@ -2645,7 +2805,6 @@
         const autoCheckId = `${weekId === 'week1' ? 'w1' : weekId === 'week2' ? 'w2' : weekId}_auto_summary_${cat}_${baseName.replace(/\s+/g, '_').toLowerCase()}`;
         localStorage.setItem(autoCheckId, isChecked);
         
-        // Visually toggle line-through on the summary item span
         const cb = document.getElementById(autoCheckId);
         if (cb && cb.nextElementSibling) {
             cb.nextElementSibling.style.textDecoration = isChecked ? 'line-through' : 'none';
@@ -2666,7 +2825,7 @@
         };
 
         Object.values(categories).forEach(c => c.ul.innerHTML = '');
-        const checkedIngredients = document.querySelectorAll('.summary-auto-check:checked, .ing-check[id^="lunch_"]:checked, .ing-check[id^="staple_"]:checked, .ing-check[id^="clean_"]:checked');
+        const checkedIngredients = document.querySelectorAll('.summary-auto-check:checked, .ing-check[id^="bread_"]:checked, .ing-check[id^="lunch_"]:checked, .ing-check[id^="staple_"]:checked, .ing-check[id^="clean_"]:checked');
         const customExtras = getCustomExtras();
         const emptyState = document.getElementById('shopping_empty');
 
