@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#1a252f">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,10 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Meal Planner">
     <title>Meal Planner</title>
 
-    <meta name="description" content="Meal menus, a combined shopping list and cooking cheat sheets.">
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <style>
         :root {
@@ -31,11 +28,6 @@
             
             --sat: env(safe-area-inset-top, 0px);
             --sab: env(safe-area-inset-bottom, 0px);
-
-            /* Text size: 0.75 = 25% smaller than before. Raise it (e.g. 0.85) to make text bigger.
-               --fs-min stops small labels shrinking below a readable size. */
-            --fs: 0.75;
-            --fs-min: 0.6875rem;
         }
 
         body.dark-mode {
@@ -50,6 +42,83 @@
             --subcard-bg: #0f172a;
             --box-bg: #334155;
             --box-text: #f8fafc;
+        }
+
+        /* Seasonal Auto-Themes (Spring: Mar-May, Summer: Jun-Aug, Autumn: Sep-Nov, Winter: Dec-Feb) */
+        body[data-season="spring"] {
+            --bg-color: #f6fbf7;
+            --accent-color: #16a34a;
+            --accent-active: #15803d;
+            --nav-bg: #14281d;
+            --subcard-bg: #f4faf6;
+            --box-bg: #ecfdf5;
+        }
+        body[data-season="spring"].dark-mode {
+            --bg-color: #0b1610;
+            --card-bg: #13251b;
+            --accent-color: #22c55e;
+            --accent-active: #16a34a;
+            --border-color: #1e3a2a;
+            --nav-bg: #070f0a;
+            --subcard-bg: #0b1610;
+            --box-bg: #1a3325;
+        }
+
+        body[data-season="summer"] {
+            --bg-color: #fffaf5;
+            --accent-color: #ea580c;
+            --accent-active: #c2410c;
+            --nav-bg: #0f2942;
+            --subcard-bg: #fff8f1;
+            --box-bg: #ffedd5;
+        }
+        body[data-season="summer"].dark-mode {
+            --bg-color: #0a1929;
+            --card-bg: #11263c;
+            --accent-color: #fb923c;
+            --accent-active: #f97316;
+            --border-color: #1e3a5f;
+            --nav-bg: #06101b;
+            --subcard-bg: #0a1929;
+            --box-bg: #193554;
+        }
+
+        body[data-season="autumn"] {
+            --bg-color: #f8fafc;
+            --accent-color: #e67e22;
+            --accent-active: #d35400;
+            --nav-bg: #1a252f;
+            --subcard-bg: #f8fafc;
+            --box-bg: #f1f5f9;
+        }
+        body[data-season="autumn"].dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #f39c12;
+            --accent-active: #e67e22;
+            --border-color: #334155;
+            --nav-bg: #0b131b;
+            --subcard-bg: #0f172a;
+            --box-bg: #334155;
+        }
+
+        body[data-season="winter"] {
+            --bg-color: #f4f8fc;
+            --accent-color: #0284c7;
+            --accent-active: #0369a1;
+            --nav-bg: #172536;
+            --subcard-bg: #f0f7ff;
+            --box-bg: #e0f2fe;
+        }
+        body[data-season="winter"].dark-mode {
+            --bg-color: #09111c;
+            --card-bg: #132032;
+            --accent-color: #38bdf8;
+            --accent-active: #0ea5e9;
+            --border-color: #1e334d;
+            --nav-bg: #050a12;
+            --subcard-bg: #09111c;
+            --box-bg: #1a2c44;
         }
 
         * {
@@ -70,7 +139,8 @@
             padding-top: var(--sat);
             padding-bottom: calc(75px + var(--sab));
             line-height: 1.5;
-            font-size: max(var(--fs-min), calc(1rem * var(--fs)));
+            -webkit-user-select: none;
+            user-select: none;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -82,6 +152,7 @@
             top: 0;
             z-index: 100;
             box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: background-color 0.25s ease;
         }
 
         .header-actions {
@@ -98,7 +169,7 @@
             border: 1px solid rgba(255, 255, 255, 0.25);
             padding: 0.45rem 0.1rem;
             border-radius: 8px;
-            font-size: max(var(--fs-min), calc(0.7rem * var(--fs)));
+            font-size: 0.7rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -134,13 +205,14 @@
             height: calc(65px + var(--sab));
             z-index: 1000;
             box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            transition: background-color 0.25s ease;
         }
 
         .tab-btn {
             background: none;
             border: none;
             color: #94a3b8;
-            font-size: max(var(--fs-min), calc(0.75rem * var(--fs)));
+            font-size: 0.75rem;
             font-weight: 600;
             padding: 0.4rem 0.1rem;
             border-radius: 10px;
@@ -182,7 +254,7 @@
         }
 
         .section-title {
-            font-size: max(var(--fs-min), calc(1.25rem * var(--fs)));
+            font-size: 1.25rem;
             font-weight: 800;
             margin: 0;
             color: var(--text-color);
@@ -198,7 +270,7 @@
             padding: 0.45rem 0.85rem;
             border-radius: 8px;
             cursor: pointer;
-            font-size: max(var(--fs-min), calc(0.8rem * var(--fs)));
+            font-size: 0.8rem;
             font-weight: 600;
             box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
             transition: background-color 0.15s ease;
@@ -240,7 +312,7 @@
             padding: 0.6rem 0.75rem;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+            font-size: 0.95rem;
             outline: none;
             background-color: var(--subcard-bg);
             color: var(--text-color);
@@ -255,7 +327,7 @@
             padding: 0.6rem 0.5rem;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            font-size: max(var(--fs-min), calc(0.85rem * var(--fs)));
+            font-size: 0.85rem;
             outline: none;
             background-color: var(--subcard-bg);
             color: var(--text-color);
@@ -268,7 +340,7 @@
             padding: 0.6rem 1rem;
             border-radius: 8px;
             font-weight: 700;
-            font-size: max(var(--fs-min), calc(0.9rem * var(--fs)));
+            font-size: 0.9rem;
             cursor: pointer;
             transition: background 0.15s ease;
         }
@@ -278,22 +350,23 @@
         }
 
         .share-btn {
-            background-color: #0284c7;
+            background-color: var(--accent-color);
             color: white;
             border: none;
             padding: 0.5rem 0.85rem;
             border-radius: 8px;
             font-weight: 600;
-            font-size: max(var(--fs-min), calc(0.85rem * var(--fs)));
+            font-size: 0.85rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
             margin-bottom: 0.75rem;
+            transition: background 0.15s ease;
         }
 
         .share-btn:active {
-            background-color: #0369a1;
+            background-color: var(--accent-active);
         }
 
         .select-all-btn {
@@ -302,7 +375,7 @@
             border: 1px solid var(--border-color);
             padding: 0.4rem 0.75rem;
             border-radius: 6px;
-            font-size: max(var(--fs-min), calc(0.8rem * var(--fs)));
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             flex-grow: 1;
@@ -314,7 +387,7 @@
             border: 1px solid #FCA5A5;
             padding: 0.4rem 0.75rem;
             border-radius: 6px;
-            font-size: max(var(--fs-min), calc(0.8rem * var(--fs)));
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
         }
@@ -329,7 +402,7 @@
             background: none;
             border: none;
             color: #ef4444;
-            font-size: max(var(--fs-min), calc(1.1rem * var(--fs)));
+            font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
             padding: 0 0.4rem;
@@ -383,7 +456,7 @@
 
         .modal-header h2 {
             margin: 0;
-            font-size: max(var(--fs-min), calc(1.15rem * var(--fs)));
+            font-size: 1.15rem;
             font-weight: 800;
             color: var(--accent-color);
         }
@@ -392,7 +465,7 @@
             background: none;
             border: none;
             color: var(--muted-color);
-            font-size: max(var(--fs-min), calc(1.5rem * var(--fs)));
+            font-size: 1.5rem;
             cursor: pointer;
             line-height: 1;
             padding: 0;
@@ -422,20 +495,20 @@
 
         .cheat-title {
             font-weight: 700;
-            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+            font-size: 0.95rem;
         }
 
         .cheat-badge {
             background-color: var(--accent-color);
             color: white;
-            font-size: max(var(--fs-min), calc(0.75rem * var(--fs)));
+            font-size: 0.75rem;
             font-weight: 700;
             padding: 0.15rem 0.5rem;
             border-radius: 12px;
         }
 
         .cheat-desc {
-            font-size: max(var(--fs-min), calc(0.85rem * var(--fs)));
+            font-size: 0.85rem;
             color: var(--muted-color);
             margin: 0;
         }
@@ -463,7 +536,7 @@
         }
 
         .calc-field label {
-            font-size: max(var(--fs-min), calc(0.75rem * var(--fs)));
+            font-size: 0.75rem;
             font-weight: 700;
             color: var(--muted-color);
             text-transform: uppercase;
@@ -473,7 +546,7 @@
             padding: 0.5rem;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+            font-size: 0.95rem;
             font-weight: 600;
             background-color: var(--subcard-bg);
             color: var(--text-color);
@@ -502,14 +575,14 @@
         }
 
         .calc-res-label {
-            font-size: max(var(--fs-min), calc(0.7rem * var(--fs)));
+            font-size: 0.7rem;
             color: var(--muted-color);
             text-transform: uppercase;
             font-weight: 700;
         }
 
         .calc-res-value {
-            font-size: max(var(--fs-min), calc(1.15rem * var(--fs)));
+            font-size: 1.15rem;
             font-weight: 800;
             color: var(--accent-color);
         }
@@ -541,7 +614,7 @@
 
         .category-card h3 {
             margin: 0 0 0.5rem 0;
-            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+            font-size: 0.95rem;
             color: var(--accent-color);
             text-transform: uppercase;
             letter-spacing: 0.03em;
@@ -565,7 +638,7 @@
             gap: 0.75rem;
             width: 100%;
             cursor: pointer;
-            font-size: max(var(--fs-min), calc(0.95rem * var(--fs)));
+            font-size: 0.95rem;
             -webkit-user-select: none;
             user-select: none;
         }
@@ -634,7 +707,7 @@
 
         .shopping-header .section-title {
             margin: 0;
-            font-size: max(var(--fs-min), calc(1.05rem * var(--fs)));
+            font-size: 1.05rem;
         }
 
         .shopping-body {
@@ -679,7 +752,7 @@
         }
 
         .meal-title {
-            font-size: max(var(--fs-min), calc(1.02rem * var(--fs)));
+            font-size: 1.02rem;
             font-weight: 700;
             margin: 0;
             line-height: 1.35;
@@ -718,7 +791,7 @@
             padding: 0.75rem;
             margin-top: 0.75rem;
             margin-bottom: 0.75rem;
-            font-size: max(var(--fs-min), calc(0.88rem * var(--fs)));
+            font-size: 0.88rem;
             color: var(--box-text);
             -webkit-user-select: text;
             user-select: text;
@@ -746,38 +819,9 @@
         .instructions-list li {
             display: list-item;
             margin-bottom: 0.5rem;
-            font-size: max(var(--fs-min), calc(0.92rem * var(--fs)));
+            font-size: 0.92rem;
             line-height: 1.45;
         }
-
-        /* --- accessibility / usability additions --- */
-        button, .header-btn, .tab-btn, .meal-header-clickable, .shopping-header, .chevron {
-            -webkit-user-select: none;
-            user-select: none;
-        }
-        :focus-visible {
-            outline: 3px solid var(--accent-color);
-            outline-offset: 2px;
-        }
-        .meal-header-clickable, .shopping-header { cursor: pointer; }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-
-        /* iOS Safari zooms the page when you focus a field whose text is under 16px,
-           so keep fields at 16px on iOS only. */
-        @supports (-webkit-touch-callout: none) {
-            .add-extra-input, .add-extra-select, .calc-input, .calc-select { font-size: 16px; }
-        }
-        /* Smaller glyphs, same-size tap targets (negative margins keep the layout unchanged). */
-        .modal-close { padding: 0.65rem; margin: -0.65rem; border-radius: 10px; }
-        .modal-card:focus { outline: none; }
-        .delete-item-btn { padding: 0.65rem 0.5rem; margin-block: -0.65rem; }
     </style>
 </head>
 <body>
@@ -907,7 +951,7 @@
     <div id="week1" class="tab-content">
         <div class="tab-header-row">
             <h2 class="section-title">⚡ Quick Meals</h2>
-            <button class="reset-top-btn" onclick="resetSingleWeek('week1')">Reset</button>
+            <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
         </div>
 
         <div class="shopping-card" id="shop_w1">
@@ -948,7 +992,7 @@
         <div class="meal-card" id="card_w1_d1">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d1')">
-                    <h3 class="meal-title">1. 15-Minute Smash-Meatball & Rich Tomato Spaghetti</h3>
+                    <h3 class="meal-title">1. 15-Minute Smash-Meatball & Rich Ragu Spaghetti</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -958,21 +1002,22 @@
                     <ul>
                         <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d1_i1"><span>250g Beef Mince</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i2"><span>150g Spaghetti</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i3"><span>300g Chopped Tomatoes</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i3"><span>350g Passata</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d1_i4"><span>75g Frozen Sofritto</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i5"><span>1 Beef Stock Cube</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i6"><span>1.5 tsp Honey</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i7"><span>6g Gravy Granules</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d1_i8"><span>50g Mushrooms (optional)</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i9"><span>Salt & Pepper</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i7"><span>1.5 tsp Lea & Perrins</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i8"><span>10g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d1_i9"><span>50g Mushrooms (optional)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d1_i10"><span>Salt & Pepper</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
                         <li><strong>Air Fry Meatballs:</strong> Season 250g beef mince with salt and pepper, roll into plain meatballs, and place in Zone 1 (Air Fry @ 190°C for 8–10 minutes), shaking halfway through.</li>
-                        <li><strong>Boil Spaghetti:</strong> Boil 150g spaghetti in salted water for 10–12 minutes until al dente, then drain.</li>
-                        <li><strong>Make Rich Tomato Sauce:</strong> Fry 75g frozen sofritto (and optional 50g sliced mushrooms) in a pan for 3 minutes. Add 300g chopped tomatoes, 75ml water, ¾ crumbled beef stock cube, 1½ tsp honey (or 1 tsp sugar to balance tartness), and 6g (1½ tsp) beef gravy granules. Simmer for 7–8 minutes until thick and glossy.</li>
-                        <li><strong>Combine & Serve:</strong> Toss the drained spaghetti and air-fried meatballs straight into the rich tomato sauce to coat evenly.</li>
+                        <li><strong>Boil Spaghetti:</strong> Boil 150g spaghetti in salted water for 10–12 minutes until al dente, reserving 50ml pasta water before draining.</li>
+                        <li><strong>Make Rich Ragu Sauce:</strong> Fry 75g frozen sofritto (and optional 50g sliced mushrooms) in 1 tsp oil for 3 minutes. Stir in 350g passata, 100ml water (including the reserved pasta water), 1 crumbled beef Oxo cube, 1½ tsp honey, 1½ tsp Lea & Perrins, and 10g (1 tbsp) beef gravy granules. Simmer for 7–8 minutes until thick, dark, and glossy.</li>
+                        <li><strong>Combine & Serve:</strong> Toss the drained spaghetti and air-fried meatballs straight into the rich ragu sauce to coat evenly.</li>
                     </ol>
                 </div>
             </div>
@@ -983,7 +1028,7 @@
         <div class="meal-card" id="card_w1_d2">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d2')">
-                    <h3 class="meal-title">2. Crispy Diced Chicken & Sticky Honey-Soy Rice</h3>
+                    <h3 class="meal-title">2. Crispy Chicken & Generous Honey-Soy Bisto Sauce with Rice, Peas & Sweetcorn</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -991,20 +1036,24 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i1"><span>255g Frozen Diced Chicken</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i2"><span>135g White Rice</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i3"><span>120g Frozen Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i4"><span>1.5 tbsp Honey</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i5"><span>1.5 tbsp Soy Sauce</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i6"><span>1 tsp Oil</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i7"><span>Salt & Pepper</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i1"><span>300g Frozen Chicken Breast (or 255g Frozen Diced Chicken)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i2"><span>100g White Rice</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i3"><span>100g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d2_i4"><span>100g Sweetcorn</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i5"><span>1 Chicken Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i6"><span>12g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i7"><span>1.5 tbsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i8"><span>1 tbsp Soy Sauce</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i9"><span>1 tsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d2_i10"><span>Salt & Pepper</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Air Fry Chicken:</strong> Toss 255g frozen diced chicken in a splash of oil, salt, and pepper. Place in Zone 1 (Air Fry @ 190°C for 12–14 minutes), shaking at 7 minutes until golden and crisp.</li>
-                        <li><strong>Boil Rice & Peas:</strong> Boil 135g white rice for 10–12 minutes, throwing 120g frozen peas into the boiling water for the final 3 minutes.</li>
-                        <li><strong>Glaze & Serve:</strong> Drain the rice and peas well, return to the pan off the heat, and toss together with the crispy chicken, 1½ tbsp honey, and 1½ tbsp dark soy sauce until sticky and coated.</li>
+                        <li><strong>Air Fry Chicken:</strong> Toss chicken in 1 tsp oil, salt, and pepper. Place in Zone 1: Air Fry @ 180°C for 20–22 minutes for whole breasts (flip at 10 mins, rest 3 mins, then dice—or pop diced pieces back in for 2–3 mins if needed) or @ 190°C for 12–14 minutes for frozen diced chicken.</li>
+                        <li><strong>Boil Rice & Veg:</strong> Boil 100g white rice in 500ml–600ml salted water for 10 minutes, dropping 100g frozen peas and 100g frozen sweetcorn into the boiling water for the final 3 minutes, then drain well in a colander.</li>
+                        <li><strong>Make Generous Honey-Soy Sauce:</strong> Whisk 12g (1 tbsp) chicken gravy granules with 2 tbsp cold water until smooth. Dissolve 1 crumbled chicken Oxo cube in 150ml boiling water with 1½ tbsp honey and 1 tbsp dark soy sauce, pour into a pan, whisk in the Bisto slurry, and bubble for 60–90 seconds until thick and glossy.</li>
+                        <li><strong>Toss & Serve:</strong> Fold the drained rice, peas, sweetcorn, and diced chicken (plus any board resting juices) straight through the hot sauce until coated.</li>
                     </ol>
                 </div>
             </div>
@@ -1015,7 +1064,7 @@
         <div class="meal-card" id="card_w1_d3">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d3')">
-                    <h3 class="meal-title">3. Lincolnshire Sausage & Mushroom-Onion Pasta</h3>
+                    <h3 class="meal-title">3. Lincolnshire Sausage & Rich Mushroom-Onion Gravy Pasta</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1027,16 +1076,18 @@
                         <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i2"><span>150g Pasta (Quick-Cook Fusilli or Rigatoni)</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d3_i3"><span>100g Mushrooms</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d3_i4"><span>60g Frozen Red Onion</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i5"><span>11g Gravy Granules</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i6"><span>1 tsp Oil</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i5"><span>15g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i6"><span>1 Beef Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i7"><span>1.5 tsp Lea & Perrins</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d3_i8"><span>1 tsp Oil</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
                         <li><strong>Air Fry Sausages:</strong> Place 4 Lincolnshire sausages in Zone 1 (Air Fry @ 180°C for 12 minutes) until browned and cooked through, then slice into coins.</li>
                         <li><strong>Boil Pasta:</strong> Boil 150g quick-cook fusilli (3–5 minutes) or rigatoni (10–12 minutes) in salted water, then drain.</li>
-                        <li><strong>Make Mushroom & Onion Gravy:</strong> Fry 60g frozen red onion and 100g sliced mushrooms in a splash of oil for 5 minutes until softened. Whisk in 225ml water and 11g (1½ tbsp) beef gravy granules, then simmer for 3 minutes until glossy.</li>
-                        <li><strong>Combine & Serve:</strong> Toss the drained pasta and sliced sausage coins straight into the rich mushroom-onion gravy.</li>
+                        <li><strong>Make Rich Mushroom & Onion Gravy:</strong> Fry 60g frozen red onion and 100g sliced mushrooms in 1 tsp oil for 5 minutes until softened. Whisk in 275ml boiling water, 1 crumbled beef Oxo cube, 1½ tsp Lea & Perrins, and 15g (2 tbsp) beef gravy granules, then simmer for 3 minutes until thick and glossy.</li>
+                        <li><strong>Combine & Serve:</strong> Toss the drained pasta and sliced sausage coins straight into the generous mushroom-onion gravy.</li>
                     </ol>
                 </div>
             </div>
@@ -1047,7 +1098,7 @@
         <div class="meal-card" id="card_w1_d4">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d4')">
-                    <h3 class="meal-title">4. Air-Fried Lincolnshire Sausages, Chips, Peas & Gravy</h3>
+                    <h3 class="meal-title">4. Air-Fried Lincolnshire Sausages, Mash, Peas & Loads of Onion Gravy</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1056,17 +1107,22 @@
                     <strong>Ingredients:</strong>
                     <ul>
                         <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d4_i1"><span>4 Pork Sausages</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i2"><span>250g Frozen Chips</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d4_i2"><span>500g Potatoes</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i3"><span>120g Frozen Peas</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d4_i4"><span>15g Gravy Granules</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i5"><span>60g Frozen Red Onion</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d4_i5"><span>1 Beef Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i6"><span>60g Frozen Red Onion</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d4_i7"><span>30ml Milk</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d4_i8"><span>1 tsp Lea & Perrins</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d4_i9"><span>Salt & Pepper</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Air Fry Sausages & Chips:</strong> Place the remaining 4 Lincolnshire sausages in Zone 1 (Air Fry @ 180°C for 14 minutes) alongside 250g frozen chips in Zone 2 (Air Fry @ 200°C for 15 minutes). Start chips 2 minutes earlier if sharing one basket.</li>
-                        <li><strong>Boil Peas:</strong> Boil 120g frozen peas in water for 3 minutes until tender, then drain.</li>
-                        <li><strong>Make Onion Gravy & Serve:</strong> Soften 60g frozen red onion in a small pan for 3 minutes, whisk in 225ml boiling water and 15g (2 tbsp) beef gravy granules, and simmer for 2 minutes until thick. Serve over the sausages, chips, and peas.</li>
+                        <li><strong>Boil Potatoes for Mash:</strong> Peel and dice 500g potatoes into small, even 2–3cm chunks so they cook fast; cover with boiling salted water and boil rapidly for 12–14 minutes until fork-tender.</li>
+                        <li><strong>Air Fry Sausages:</strong> Meanwhile, place the remaining 4 Lincolnshire sausages in Zone 1 (Air Fry @ 180°C for 14 minutes), turning halfway through.</li>
+                        <li><strong>Boil Peas & Make Onion Gravy:</strong> Boil 120g frozen peas in water for 3 minutes, then drain. Soften 60g frozen red onion in a pan for 3 minutes, whisk in 275ml boiling water, 1 crumbled beef Oxo cube, 1 tsp Lea & Perrins, and 15g (2 tbsp) beef gravy granules, and simmer for 2–3 minutes until thick and glossy.</li>
+                        <li><strong>Mash & Serve:</strong> Drain the potatoes well, steam dry for 30 seconds, and mash with 30ml milk, salt, and black pepper until smooth. Serve drowned in the onion gravy alongside the sausages and peas.</li>
                     </ol>
                 </div>
             </div>
@@ -1077,7 +1133,7 @@
         <div class="meal-card" id="card_w1_d5">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d5')">
-                    <h3 class="meal-title">5. Sticky Honey-Soy Beef, Sofritto & Pea Bowl</h3>
+                    <h3 class="meal-title">5. Sticky Honey-Soy & Oxo Beef, Sofritto & Pea Rice Bowl</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1086,18 +1142,21 @@
                     <strong>Ingredients:</strong>
                     <ul>
                         <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d5_i1"><span>250g Beef Mince</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i2"><span>135g White Rice</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i2"><span>120g White Rice</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d5_i3"><span>75g Frozen Sofritto</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d5_i4"><span>75g Frozen Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i5"><span>1.5 tbsp Honey</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i6"><span>1.5 tbsp Soy Sauce</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d5_i4"><span>100g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i5"><span>1 Beef Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i6"><span>12g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i7"><span>1.5 tbsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i8"><span>1.5 tbsp Soy Sauce</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d5_i9"><span>1 tsp Rice Vinegar</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Boil Rice & Peas:</strong> Boil 135g white rice for 10–12 minutes, throwing 75g frozen peas into the boiling water for the final 3 minutes, then drain well.</li>
-                        <li><strong>Brown Beef & Sofritto:</strong> Meanwhile, fry the second 250g pack of beef mince and 75g frozen sofritto together in a pan over medium-high heat for 6–7 minutes until browned, then drain any excess fat.</li>
-                        <li><strong>Glaze & Serve:</strong> Stir 1½ tbsp honey, 1½ tbsp dark soy sauce, and a splash of water into the beef, bubble for 2 minutes until sticky, and serve spooned over the rice and peas.</li>
+                        <li><strong>Boil Rice & Peas:</strong> Boil 120g white rice in 500ml–600ml salted water for 10 minutes, throwing 100g frozen peas into the boiling water for the final 3 minutes, then drain well.</li>
+                        <li><strong>Brown Beef & Sofritto:</strong> Meanwhile, fry 250g beef mince and 75g frozen sofritto together in a pan over medium-high heat for 6–7 minutes until browned, then drain any excess fat.</li>
+                        <li><strong>Make Sticky Beef Sauce & Serve:</strong> Whisk 12g (1 tbsp) beef gravy granules with 2 tbsp cold water until smooth. Add 175ml boiling water, 1 crumbled beef Oxo cube, 1½ tbsp honey, 1½ tbsp dark soy sauce, and 1 tsp white rice vinegar to the beef, stir in the Bisto slurry, and bubble for 90 seconds until thick and glossy. Serve spooned generously over the rice and peas.</li>
                     </ol>
                 </div>
             </div>
@@ -1108,7 +1167,7 @@
         <div class="meal-card" id="card_w1_d6">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d6')">
-                    <h3 class="meal-title">6. Bacon Lardon & Mushroom Pasta (2 Sauce Choices)</h3>
+                    <h3 class="meal-title">6. Bacon Lardon & Mushroom Pasta (2 Saucy Options)</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1118,18 +1177,18 @@
                     <ul>
                         <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i1"><span>150g Pasta (Quick-Cook Fusilli or Rigatoni)</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d6_i2"><span>125g Smoked Lardons</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d6_i3"><span>120g Mushrooms (75g if Opt. 2)</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i4"><span>1 Chicken Stock Cube (Opt. 1)</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d6_i5"><span>10g Butter (Opt. 1)</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i6"><span>100g Chopped Tomatoes (Opt. 2)</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i7"><span>Dried Herbs (Opt. 2)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="produce" id="w1_d6_i3"><span>100g Mushrooms</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i4"><span>1 Chicken Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i5"><span>12g Gravy Granules (Opt. 1)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i6"><span>200g Passata (Opt. 2)</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d6_i7"><span>1 tsp Honey & Dried Herbs (Opt. 2)</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
                         <li><strong>Boil Pasta:</strong> Boil 150g quick-cook fusilli (3–5 minutes) or rigatoni (10–12 minutes) in salted water, saving 100ml of the starchy pasta water before draining.</li>
-                        <li><strong>Option 1 — Chicken Stock Glaze:</strong> Fry 125g bacon lardons for 4–5 minutes until crisp, add 120g sliced mushrooms for 3 minutes, crumble in ¾ chicken stock cube with the 100ml pasta water, bubble for 60 seconds, swirl in 10g butter off the heat, and toss with the pasta.</li>
-                        <li><strong>Option 2 — Tomato & Herb Sauce (Finishes Tin):</strong> Fry 125g bacon lardons for 4–5 minutes, add 75g sliced mushrooms for 2–3 minutes, pour in the remaining 100g chopped tomatoes, ¾ tsp mixed dried herbs, and 100ml pasta water; simmer for 4 minutes and toss with the pasta.</li>
+                        <li><strong>Option 1 — Velvety Chicken-Umami Gravy:</strong> Fry 125g bacon lardons for 4–5 minutes until crisp, add 100g sliced mushrooms for 3 minutes. Whisk 12g (1 tbsp) chicken gravy granules with 2 tbsp cold water, add to the pan with 150ml boiling water, the 100ml pasta water, and 1 crumbled chicken Oxo cube; bubble for 2 minutes until velvety and toss with the pasta.</li>
+                        <li><strong>Option 2 — Rich Tomato, Lardon & Herb Ragu:</strong> Fry 125g bacon lardons for 4–5 minutes, add 100g sliced mushrooms for 3 minutes, pour in 200g passata, the 100ml pasta water, 1 crumbled chicken Oxo cube, 1 tsp honey, and ¾ tsp mixed dried herbs; simmer for 4 minutes until thick and glossy, then toss with the pasta.</li>
                     </ol>
                 </div>
             </div>
@@ -1140,7 +1199,7 @@
         <div class="meal-card" id="card_w1_d7">
             <div class="meal-header">
                 <div class="meal-header-clickable" onclick="toggleCard('card_w1_d7')">
-                    <h3 class="meal-title">7. Crispy Bacon Lardon, Egg & Pea Fried Rice</h3>
+                    <h3 class="meal-title">7. Crispy Bacon Lardon, Egg & Pea Fried Rice with Savoury Soy-Oxo Sauce</h3>
                     <span class="chevron"></span>
                 </div>
             </div>
@@ -1148,19 +1207,22 @@
                 <div class="ingredients-box">
                     <strong>Ingredients:</strong>
                     <ul>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d7_i1"><span>135g White Rice</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d7_i1"><span>120g White Rice</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="meat" id="w1_d7_i2"><span>125g Smoked Lardons</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i3"><span>2 Eggs</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i4"><span>75g Frozen Sofritto</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i5"><span>75g Frozen Peas</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d7_i6"><span>1.5 tbsp Soy Sauce</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="w1_d7_i5"><span>100g Frozen Peas</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d7_i6"><span>1 Chicken Stock Cube</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d7_i7"><span>8g Gravy Granules</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d7_i8"><span>1.5 tbsp Soy Sauce</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="w1_d7_i9"><span>1 tsp Honey</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
                     <ol>
-                        <li><strong>Boil Rice & Peas:</strong> Boil 135g white rice for 10 minutes, throwing 75g frozen peas into the water for the final 2 minutes, then drain well.</li>
-                        <li><strong>Crisp Lardons & Sofritto:</strong> Meanwhile, fry the second 125g pack of bacon lardons in a large frying pan for 4 minutes until crisp, then add 75g frozen sofritto and fry for 3 minutes until softened.</li>
-                        <li><strong>Scramble Eggs & Toss:</strong> Push the bacon and sofritto to one side of the pan, pour in 2 beaten eggs, and scramble for 45 seconds until just set. Toss in the drained rice, peas, and 1½ tbsp dark soy sauce over high heat for 2 minutes until piping hot.</li>
+                        <li><strong>Boil Rice & Peas:</strong> Boil 120g white rice in 500ml–600ml salted water for 10 minutes, throwing 100g frozen peas into the water for the final 3 minutes, then drain well.</li>
+                        <li><strong>Crisp Lardons & Scramble Eggs:</strong> Fry 125g bacon lardons in a large pan for 4 minutes until crisp, add 75g frozen sofritto for 3 minutes, push to one side, and scramble 2 beaten eggs for 45 seconds until just set.</li>
+                        <li><strong>Add Savoury Sauce & Toss:</strong> Whisk 8g (2 tsp) chicken gravy granules with 1 tbsp cold water. Dissolve 1 crumbled chicken Oxo cube in 135ml boiling water with 1½ tbsp dark soy sauce and 1 tsp honey, pour into the pan with the Bisto slurry, bubble for 60 seconds until glossy, and toss the drained rice and peas straight through until saucy and piping hot.</li>
                     </ol>
                 </div>
             </div>
@@ -1172,7 +1234,7 @@
     <div id="week2" class="tab-content">
         <div class="tab-header-row">
             <h2 class="section-title">🍲 Comfort Meals</h2>
-            <button class="reset-top-btn" onclick="resetSingleWeek('week2')">Reset</button>
+            <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
         </div>
 
         <div class="shopping-card" id="shop_w2">
@@ -1464,7 +1526,7 @@
     <div id="holiday" class="tab-content">
         <div class="tab-header-row">
             <h2 class="section-title">🏕️ Holiday Meals</h2>
-            <button class="reset-top-btn" onclick="resetSingleWeek('holiday')">Reset</button>
+            <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
         </div>
 
         <div class="shopping-card" id="shop_holiday">
@@ -1710,7 +1772,7 @@
     <div id="dessert" class="tab-content">
         <div class="tab-header-row">
             <h2 class="section-title">🍞 Bread & Sourdough</h2>
-            <button class="reset-top-btn" onclick="resetSingleWeek('dessert')">Reset</button>
+            <button class="reset-top-btn" onclick="clearAllCheckboxes()">Reset</button>
         </div>
 
         <h2 class="section-title" style="margin-bottom:0.75rem;">Air Fryer Bread Recipes</h2>
@@ -1877,8 +1939,7 @@
                     <ul>
                         <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i1"><span>150g Self-Raising Flour (+ rolling)</span></label></li>
                         <li><label><input type="checkbox" class="ing-check" data-cat="chilled" id="bread_d6_i2"><span>145g Natural Greek-Style Yogurt (or thick soya yogurt)</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i3"><span>2 tsp Olive/Veg Oil</span></label></li>
-                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i3b"><span>½ tsp Honey</span></label></li>
+                        <li><label><input type="checkbox" class="ing-check" data-cat="pantry" id="bread_d6_i3"><span>2 tsp Olive/Veg Oil + ½ tsp Honey</span></label></li>
                     </ul>
                 </div>
                 <div class="instructions-list">
@@ -2345,7 +2406,22 @@
     }
 
     function showNetworkToast(message) {
-        showToast(message);
+        let toast = document.getElementById('network_toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'network_toast';
+            toast.style.cssText = `
+                position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+                background: var(--nav-bg); color: #fff; padding: 0.5rem 1rem;
+                border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+                z-index: 3000; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                transition: opacity 0.3s ease; opacity: 0; pointer-events: none;
+            `;
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.style.opacity = '1';
+        setTimeout(() => { toast.style.opacity = '0'; }, 2500);
     }
 
     window.addEventListener('online', () => showNetworkToast('Back online 🌐'));
@@ -2359,41 +2435,41 @@
 
     function openAirFryerCheat() {
         triggerHaptic();
-        openModal('air_fryer_modal');
+        document.getElementById('air_fryer_modal').classList.add('active');
         calculateAirFryer();
     }
 
     function closeAirFryerCheat(event) {
-        closeModal('air_fryer_modal');
+        document.getElementById('air_fryer_modal').classList.remove('active');
     }
 
     function openCookingCheat() {
         triggerHaptic();
-        openModal('cooking_modal');
+        document.getElementById('cooking_modal').classList.add('active');
         calculateRiceWater();
     }
 
     function closeCookingCheat(event) {
-        closeModal('cooking_modal');
+        document.getElementById('cooking_modal').classList.remove('active');
     }
 
     function openSauceCheat() {
         triggerHaptic();
-        openModal('sauce_modal');
+        document.getElementById('sauce_modal').classList.add('active');
     }
 
     function closeSauceCheat(event) {
-        closeModal('sauce_modal');
+        document.getElementById('sauce_modal').classList.remove('active');
     }
 
     function openOvenCheat() {
         triggerHaptic();
-        openModal('oven_modal');
+        document.getElementById('oven_modal').classList.add('active');
         calculateAirFryer();
     }
 
     function closeOvenCheat(event) {
-        closeModal('oven_modal');
+        document.getElementById('oven_modal').classList.remove('active');
     }
 
     const GAS_TO_CONVENTIONAL = {
@@ -2488,6 +2564,27 @@
         resTime.textContent = `${config.cookMins}m + ${config.restMins}m rest`;
     }
 
+    function getCurrentSeason() {
+        const month = new Date().getMonth(); // 0 = Jan, 11 = Dec
+        if (month >= 2 && month <= 4) return 'spring';   // Mar, Apr, May
+        if (month >= 5 && month <= 7) return 'summer';   // Jun, Jul, Aug
+        if (month >= 8 && month <= 10) return 'autumn';  // Sep, Oct, Nov
+        return 'winter';                                 // Dec, Jan, Feb
+    }
+
+    function applySeasonalTheme() {
+        const season = getCurrentSeason();
+        document.body.setAttribute('data-season', season);
+
+        requestAnimationFrame(() => {
+            const navBg = getComputedStyle(document.body).getPropertyValue('--nav-bg').trim();
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme && navBg) {
+                metaTheme.setAttribute('content', navBg);
+            }
+        });
+    }
+
     function toggleTheme() {
         triggerHaptic();
         const body = document.body;
@@ -2497,6 +2594,7 @@
         const isDark = body.classList.contains('dark-mode');
         localStorage.setItem('theme_mode', isDark ? 'dark' : 'light');
         btn.innerHTML = isDark ? '<span>☀️ Day</span>' : '<span>🌙 Night</span>';
+        applySeasonalTheme();
     }
 
     function applySavedTheme() {
@@ -2513,6 +2611,7 @@
             document.body.classList.remove('dark-mode');
             if (btn) btn.innerHTML = '<span>🌙 Night</span>';
         }
+        applySeasonalTheme();
     }
 
     function openTab(weekId, element) {
@@ -2521,14 +2620,12 @@
         contents.forEach(content => content.classList.remove('active'));
 
         const buttons = document.querySelectorAll('.tab-btn');
-        buttons.forEach(btn => { btn.classList.remove('active'); btn.removeAttribute('aria-current'); });
+        buttons.forEach(btn => btn.classList.remove('active'));
 
         document.getElementById(weekId).classList.add('active');
         element.classList.add('active');
-        element.setAttribute('aria-current', 'page');
-
-        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleCard(cardId) {
@@ -2538,14 +2635,13 @@
             card.classList.toggle('open');
             const isOpen = card.classList.contains('open');
             localStorage.setItem('collapse_' + cardId, isOpen);
-            card.querySelectorAll('[aria-expanded]').forEach(h => h.setAttribute('aria-expanded', String(isOpen)));
         }
     }
 
     const DAY_NAMES = { d1: 'Mon', d2: 'Tue', d3: 'Wed', d4: 'Thu', d5: 'Fri', d6: 'Sat', d7: 'Sun', d8: 'Sun' };
 
     function parseIngredientDetails(rawText) {
-        let cleanText = normaliseFractions(rawText).replace(/\s*\(.*?\)/g, '').trim();
+        let cleanText = rawText.replace(/\s*\(.*?\)/g, '').trim();
         const matchUnit = cleanText.match(/^([\d\.\/]+)\s*(g|kg|ml|l|tbsp|tsp|cup|cups)\b/i);
         let amount = 0;
         let unit = 'g';
@@ -2597,15 +2693,15 @@
 
         let baseName = cleanText
             .replace(/^([\d\.\/]+)\s*(?:g|kg|ml|l|tbsp|tsp|cup|cups|tin|tins|head|heads|bulb|bulbs|x|slice|slices|slices|cloves|clove|bunch)?\b/i, '')
-            .replace(/(^|[^-\w])(diced|sliced|cubed|shredded|batons|wedges|thin|grated|cooked and cooled|cooked|beaten)\b(?!-)/i, '$1')
+            .replace(/\b(diced|sliced|cubed|shredded|batons|wedges|thin|grated|cooked and cooled|cooked|beaten)\b/i, '')
             .trim();
-        baseName = baseName.replace(/\s+/g, ' ').trim().replace(/\b\w/g, c => c.toUpperCase()) || rawText;
+        baseName = baseName.replace(/\b\w/g, c => c.toUpperCase()) || rawText;
         
         return { baseName, amount, unit };
     }
 
     function getNormalizedKey(cat, baseName) {
-        let name = baseName.toLowerCase().replace(/\s+/g, ' ').trim();
+        let name = baseName.toLowerCase().trim();
         
         const map = {
             'baking potato': 'potatoes',
@@ -2623,6 +2719,7 @@
             'garlic clove': 'garlic',
             'cloves garlic': 'garlic',
             'chicken breast': 'chicken',
+            'frozen chicken breast': 'chicken',
             'chicken thigh': 'chicken',
             'chicken thighs': 'chicken',
             'chicken breast or thighs': 'chicken',
@@ -2635,11 +2732,12 @@
             'banana': 'bananas'
         };
 
-        if (map[name]) name = map[name];
-        if (name.endsWith('oes')) {
-            name = name.slice(0, -2);            // tomatoes -> tomato, potatoes -> potato
-        } else if (name.endsWith('s') && !name.endsWith('ss') && !name.endsWith('pois')) {
-            name = name.slice(0, -1);
+        if (map[name]) {
+            name = map[name];
+        } else {
+            if (name.endsWith('s') && !name.endsWith('ss') && !name.endsWith('pois')) {
+                name = name.slice(0, -1);
+            }
         }
 
         return cat + '_' + name;
@@ -2700,14 +2798,11 @@
     function toggleSelectAll(weekId) {
         triggerHaptic();
         const weekTab = document.getElementById(weekId);
-        if (!weekTab) return;
-        // The weekly summary ticks are what feed the shopping list.
-        const summary = weekTab.querySelectorAll('.summary-auto-check');
-        const targets = summary.length ? summary : weekTab.querySelectorAll('.meal-card .ing-check');
-        const allChecked = Array.from(targets).every(cb => cb.checked);
-        targets.forEach(cb => {
+        const checkboxes = weekTab.querySelectorAll('.meal-card .ing-check');
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        checkboxes.forEach(cb => {
             cb.checked = !allChecked;
-            localStorage.setItem(cb.id, String(!allChecked));
+            localStorage.setItem(cb.id, !allChecked);
         });
         renderShoppingTab();
     }
@@ -2716,16 +2811,15 @@
         triggerHaptic();
         const menuNames = { week1: 'Quick', week2: 'Comfort', holiday: 'Holiday', dessert: 'Bread' };
         const menuName = menuNames[weekId] || 'Menu';
-        const weekTab = document.getElementById(weekId);
-        if (!weekTab) return;
-        const snapshot = snapshotStorage();
-        // Clear both the meal-card ticks and the summary ticks that feed the shopping list.
-        weekTab.querySelectorAll('.ing-check, .summary-auto-check').forEach(cb => {
-            cb.checked = false;
-            localStorage.removeItem(cb.id);
-        });
-        renderShoppingTab();
-        showToast(`${menuName} selections cleared`, 'Undo', () => restoreStorage(snapshot));
+        if (confirm(`Reset all checkboxes for ${menuName}?`)) {
+            const weekTab = document.getElementById(weekId);
+            const checkboxes = weekTab.querySelectorAll('.ing-check');
+            checkboxes.forEach(cb => {
+                cb.checked = false;
+                localStorage.removeItem(cb.id);
+            });
+            renderShoppingTab();
+        }
     }
 
     function resetStapleGroup(prefix) {
@@ -2968,18 +3062,14 @@
         });
 
         if (!hasItems) {
-            showToast('Shopping list is currently empty');
+            alert('Shopping list is currently empty!');
             return;
         }
 
         if (navigator.share) {
             navigator.share({ title: 'Shopping List', text: textList }).catch(() => {});
         } else {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(textList).then(() => showToast(`Copied ${itemCount} items to clipboard`)).catch(() => showToast('Couldn’t copy the list'));
-            } else {
-                showToast('Copying isn’t supported here');
-            }
+            navigator.clipboard.writeText(textList).then(() => alert(`Copied ${itemCount} items to clipboard!`)).catch(() => alert('Failed to copy.'));
         }
     }
 
@@ -3016,158 +3106,13 @@
 
     function clearAllCheckboxes() {
         triggerHaptic();
-        const snapshot = snapshotStorage();
-        // Keep the theme and which cards are expanded; clear everything else.
-        Object.keys(snapshot)
-            .filter(k => !/^(theme_mode|collapse_)/.test(k))
-            .forEach(k => localStorage.removeItem(k));
-        document.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
-        renderShoppingTab();
-        showToast('Shopping list cleared', 'Undo', () => restoreStorage(snapshot));
-    }
-
-    // ------------------------------------------------------------------
-    // Additions: toasts + undo, modal handling, accessibility, fractions
-    // ------------------------------------------------------------------
-    let toastTimer = null;
-
-    function showToast(message, actionLabel, onAction, duration) {
-        let toast = document.getElementById('app_toast');
-        if (!toast) {
-            toast = document.createElement('div');
-            toast.id = 'app_toast';
-            toast.setAttribute('role', 'status');
-            toast.setAttribute('aria-live', 'polite');
-            toast.style.cssText = 'position:fixed;left:50%;bottom:calc(80px + var(--sab));transform:translateX(-50%);' +
-                'max-width:calc(100% - 2rem);display:flex;align-items:center;gap:0.75rem;background:var(--nav-bg);' +
-                'color:#fff;padding:0.55rem 1rem;border-radius:20px;font-size:max(var(--fs-min), calc(0.85rem * var(--fs)));font-weight:600;z-index:3000;' +
-                'box-shadow:0 4px 12px rgba(0,0,0,0.25);transition:opacity 0.3s ease;opacity:0;pointer-events:none;';
-            document.body.appendChild(toast);
+        if (confirm('Reset all checked items, custom items, and clear shopping list?')) {
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+            localStorage.clear();
+            applySavedTheme();
+            renderShoppingTab();
         }
-        toast.textContent = '';
-        const msg = document.createElement('span');
-        msg.textContent = message;
-        toast.appendChild(msg);
-
-        const hasAction = !!(actionLabel && onAction);
-        if (hasAction) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.textContent = actionLabel;
-            btn.style.cssText = 'background:none;border:0;color:var(--accent-color);font:inherit;font-weight:800;' +
-                'text-decoration:underline;padding:0.25rem 0.1rem;cursor:pointer;';
-            btn.addEventListener('click', () => {
-                clearTimeout(toastTimer);
-                toast.style.opacity = '0';
-                toast.style.pointerEvents = 'none';
-                onAction();
-            });
-            toast.appendChild(btn);
-        }
-        toast.style.opacity = '1';
-        toast.style.pointerEvents = hasAction ? 'auto' : 'none';
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-            toast.style.opacity = '0';
-            toast.style.pointerEvents = 'none';
-        }, duration || (hasAction ? 3000 : 2500));
     }
-
-    function snapshotStorage() {
-        const snap = {};
-        for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            snap[k] = localStorage.getItem(k);
-        }
-        return snap;
-    }
-
-    function syncCheckboxesFromStorage() {
-        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-            if (cb.id) cb.checked = localStorage.getItem(cb.id) === 'true';
-        });
-    }
-
-    function restoreStorage(snap) {
-        localStorage.clear();
-        Object.keys(snap).forEach(k => localStorage.setItem(k, snap[k]));
-        syncCheckboxesFromStorage();
-        applySavedTheme();
-        renderShoppingTab();
-    }
-
-    let lastFocusBeforeModal = null;
-
-    function openModal(id) {
-        const overlay = document.getElementById(id);
-        if (!overlay) return;
-        lastFocusBeforeModal = document.activeElement;
-        overlay.classList.add('active');
-        const card = overlay.querySelector('.modal-card');
-        if (card) { card.setAttribute('tabindex', '-1'); card.focus(); }   // focus the dialog itself
-    }
-
-    function closeModal(id) {
-        const overlay = document.getElementById(id);
-        if (!overlay) return;
-        overlay.classList.remove('active');
-        if (lastFocusBeforeModal && lastFocusBeforeModal.focus) lastFocusBeforeModal.focus();
-        lastFocusBeforeModal = null;
-    }
-
-    document.addEventListener('keydown', (e) => {
-        const open = document.querySelector('.modal-overlay.active');
-        if (!open) return;
-        if (e.key === 'Escape') { closeModal(open.id); return; }
-        if (e.key === 'Tab') {                       // keep keyboard focus inside the open dialog
-            const f = open.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-            if (!f.length) return;
-            const first = f[0], last = f[f.length - 1];
-            const dialog = open.querySelector('.modal-card');
-            if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { e.preventDefault(); last.focus(); }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        }
-    });
-
-    function enhanceAccessibility() {
-        document.querySelectorAll('.meal-header-clickable, .shopping-header').forEach(h => {
-            const card = h.closest('.meal-card, .shopping-card');
-            h.setAttribute('role', 'button');
-            h.setAttribute('tabindex', '0');
-            h.setAttribute('aria-expanded', String(!!card && card.classList.contains('open')));
-            h.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); }
-            });
-        });
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            const card = overlay.querySelector('.modal-card');
-            const title = overlay.querySelector('.modal-header h2');
-            if (!card) return;
-            card.setAttribute('role', 'dialog');
-            card.setAttribute('aria-modal', 'true');
-            if (title) {
-                title.id = title.id || (overlay.id + '_title');
-                card.setAttribute('aria-labelledby', title.id);
-            }
-        });
-        document.querySelectorAll('.modal-close').forEach(b => b.setAttribute('aria-label', 'Close'));
-        const nav = document.querySelector('.bottom-nav');
-        if (nav) nav.setAttribute('aria-label', 'Main sections');
-        const active = document.querySelector('.tab-btn.active');
-        if (active) active.setAttribute('aria-current', 'page');
-    }
-
-    // "½ tsp", "1½ cups", "1 1/2 cups" -> decimals so quantities parse correctly
-    function normaliseFractions(text) {
-        const FR = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125 };
-        const fmt = (n) => String(+n.toFixed(2));
-        return text
-            .replace(/(\d+)\s*([½¼¾⅓⅔⅛])/g, (_, n, f) => fmt(parseInt(n, 10) + FR[f]))
-            .replace(/[½¼¾⅓⅔⅛]/g, (f) => fmt(FR[f]))
-            .replace(/(\d+)\s+(\d+)\/(\d+)/g, (_, w, a, b) => fmt(parseInt(w, 10) + a / b));
-    }
-
-    document.addEventListener('DOMContentLoaded', enhanceAccessibility);
 </script>
 
 </body>
